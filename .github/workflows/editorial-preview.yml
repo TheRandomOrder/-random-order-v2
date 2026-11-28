@@ -1,7 +1,7 @@
 name: Editorial preview checks
 on:
   push:
-    branches: [dev/v2-1-editorial-templates]
+    branches: [dev/v2-1-editorial-templates, release/v2.2-rc]
     paths:
       - 'src/**'
       - 'astro.config.mjs'
@@ -38,6 +38,7 @@ jobs:
           python3 -m http.server 4321 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/server.log" 2>&1 &
           node scripts/editorial-browser.cjs
           node scripts/connected-browser.cjs
+          node scripts/release-browser.cjs
       - name: Verify all four routes on the Astro development server
         run: |
           npm run dev -- --host 127.0.0.1 --port 4327 > "$RUNNER_TEMP/astro.log" 2>&1 &

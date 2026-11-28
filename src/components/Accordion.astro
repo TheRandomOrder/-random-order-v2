@@ -1,0 +1,23 @@
+---
+interface Props { items: {question: string; answer: string}[] }
+const {items} = Astro.props;
+---
+<div class="accordion">
+  {items.map(({question, answer}) => (
+    <details>
+      <summary class="type-body">{question}<span aria-hidden="true" class="indicator"></span></summary>
+      <p class="type-body-small">{answer}</p>
+    </details>
+  ))}
+</div>
+<style>
+  details { border-block-start: 1px solid currentColor; }
+  details:last-child { border-block-end: 1px solid currentColor; }
+  summary { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 44px; padding-block: 20px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  .indicator::after { content: '+'; }
+  details[open] .indicator::after { content: '−'; }
+  p { max-width: 65ch; padding-block-end: 20px; }
+</style>

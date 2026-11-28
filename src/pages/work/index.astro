@@ -4,29 +4,24 @@ import {workSections} from '../../data/work';
 import WorkViewSwitch from '../../components/WorkViewSwitch.astro';
 import CategoryNav from '../../components/CategoryNav.astro';
 import WorkIndexCard from '../../components/WorkIndexCard.astro';
-import WorkHeroCarousel from '../../components/WorkHeroCarousel.astro';
 import '../../styles/work-magazine.css';
 
 const intro = 'A selection of work spanning brand identity, product design, creative direction, visual systems and experimentation. Different disciplines, approaches and scales, connected by a shared commitment to original thinking, thoughtful execution and the craft of making.';
-const featuredHeroSlides = [
-  {title:'Superbalist', headline:'The Art of Direction', href:'/work/superbalist/', image:'/assets/work-v2/hero-superbalist-figma.png', description:'Considering every unseen pixel to elevate the product', treatment:'direction', durationMs:8000},
-  {title:'Cozy Heaven', headline:'Comfort', href:'/work/cozy-heaven/', image:'/assets/work-a/comfort-forest.jpg', description:'Considering every unseen pixel to elevate the product', treatment:'comfort', durationMs:9000},
-  {title:'Metalab', headline:'Time', href:'/work/metalab/', image:'/assets/work-a/time-illustration.jpg', description:'Considering every unseen pixel to elevate the product', treatment:'time', durationMs:10000}
-];
 ---
 <Base title="Selected Work — Random Order" description={intro}>
-  <WorkHeroCarousel slides={featuredHeroSlides} />
-
-  <CategoryNav />
-  <section id="all" class="work-v2-selected wrap" aria-labelledby="work-v2-selected-title">
+  <header class="wrap curated-intro">
+    <h1 class="type-display">CURATED</h1>
+    <p class="type-body-large">{intro}</p>
+  </header>
+  <CategoryNav filter />
+  <section id="all" class="work-v2-selected wrap curated-index" aria-label="Curated projects">
     <div class="work-v2-index-header">
-      <h2 id="work-v2-selected-title">A few things we’ve built lately</h2>
       <WorkViewSwitch controls="work-v2-visual" />
     </div>
     <div class="work-v2-cards" id="work-v2-visual" data-work-index data-view="visual">
       {workSections.map(section=><section class="work-v2-group" id={section.id} data-category-section aria-labelledby={`${section.id}-title`}>
-        <div class="work-section-heading"><h3 id={`${section.id}-title`}>{section.label}</h3><span class="work-v2-eyebrow">{section.cards.length} {section.cards.length===1?'project':'projects'}</span></div>
-        {section.cards.map(card=><WorkIndexCard card={card} />)}
+        <div class="work-section-heading"><h2 class="type-h2" id={`${section.id}-title`}>{section.label}</h2><span class="work-v2-eyebrow">{section.cards.length} {section.cards.length===1?'project':'projects'}</span></div>
+        {section.cards.map(card=><WorkIndexCard card={card} level="h3" featured={card.id === "superbalist" || card.id === "bagme"} />)}
       </section>)}
     </div>
   </section>
@@ -57,7 +52,7 @@ const featuredHeroSlides = [
   document.querySelectorAll<HTMLElement>('a.work-v2-card').forEach(card=>{
     card.addEventListener('pointerenter',event=>{
       if(index?.dataset.view!=='list' && event.pointerType==='mouse' && matchMedia('(pointer:fine)').matches){
-        cursor.querySelector('strong')!.textContent=card.querySelector('h4')?.textContent??'';
+        cursor.querySelector('strong')!.textContent=card.querySelector('h3')?.textContent??'';
         cursor.classList.add('is-visible');
       }
     });

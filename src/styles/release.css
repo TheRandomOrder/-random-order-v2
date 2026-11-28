@@ -1,0 +1,128 @@
+/* Canonical release roles. The experiments retain their own foundations. */
+@font-face {
+  font-family: 'Big Shoulders';
+  src: url('/fonts/big-shoulders.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.release {
+  --font-display: 'Big Shoulders', sans-serif;
+  --featured-columns: minmax(0, 772fr) minmax(0, 540fr);
+  --featured-ratio: 772 / 412;
+  --font-mono: 'Geist Mono', monospace;
+  --size-display: clamp(3rem, 1.95rem + 5.25vw, 8.25rem);
+  --size-h1: clamp(2.75rem, 2.2rem + 2.75vw, 5.5rem);
+  --size-h2: clamp(2.125rem, 1.7rem + 2.125vw, 4.25rem);
+  --size-h3: clamp(1.75rem, 1.55rem + 1vw, 2.75rem);
+  --size-h4: clamp(1.375rem, 1.325rem + .25vw, 1.625rem);
+  --size-body-large: clamp(1.125rem, 1.075rem + .25vw, 1.375rem);
+  --size-body: clamp(1rem, .975rem + .125vw, 1.125rem);
+  --size-body-small: 1rem;
+  --size-label: .75rem;
+  --size-editorial: clamp(2rem, 1.8rem + 1vw, 3rem);
+  --size-editorial-display: var(--size-display);
+  --size-numerical: var(--size-h1);
+  --text-hero: var(--size-display);
+  --text-h1: var(--size-h1);
+  --text-h2: var(--size-h3); /* Legacy card title alias */
+}
+
+.release .type-display,
+.release .hero h1,
+.release .about-hero h1,
+.release .magazine-v2-intro h1 {
+  font: 700 var(--size-display)/1 var(--font-display);
+  letter-spacing: 0;
+}
+
+.release .type-h1,
+.release .display,
+.release .project-header h1 {
+  font: 700 var(--size-h1)/1 var(--font-display);
+  letter-spacing: 0;
+}
+
+.release .type-h2,
+.release .magazine-v2-stories h2,
+.release .work-v2-magazine > h2 {
+  font: 700 var(--size-h2)/1.05 var(--font-display);
+  letter-spacing: .01em;
+}
+
+.release .type-h3,
+.release .section-title,
+.release .work-v2-card-copy h3,
+.release .work-v2-further-grid figcaption,
+.release .work-v2-further-grid a span {
+  font: 700 var(--size-h3)/1.09091 var(--font-display);
+  letter-spacing: 0;
+}
+
+.release .type-h4,
+.release .studio-principles h3 {
+  font: 700 var(--size-h4)/1.07692 var(--font-display);
+  letter-spacing: 0;
+}
+
+.release .type-body-large,
+.release .hero-sub,
+.release .project-intro,
+.release .about-lead,
+.release .studio-story .lead {
+  font: 400 var(--size-body-large)/1.2 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.release .type-body,
+.release .magazine-v2-summary,
+.release .studio-principles p {
+  font: 400 var(--size-body)/1.2 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.release .type-body-small,
+.release .work-v2-card-intro,
+.release .project-summary {
+  font: 400 var(--size-body-small)/1.6 var(--font-sans);
+  letter-spacing: 0;
+}
+
+.release .type-label,
+.release .eyebrow,
+.release .work-v2-eyebrow,
+.release .meta {
+  font: 700 var(--size-label)/1.6 var(--font-sans);
+  letter-spacing: .08em;
+}
+
+.release .type-editorial {
+  font: italic 400 var(--size-editorial)/1.25 var(--font-accent);
+  letter-spacing: 0;
+}
+
+.release .type-editorial-display,
+.release .hero h1 em,
+.release .about-hero h1 em,
+.release .magazine-v2-intro h1 em {
+  font: italic 400 var(--size-editorial-display)/1 var(--font-accent);
+  letter-spacing: 0;
+}
+
+.release .type-numerical,
+.release .ed-media > span {
+  font: 600 var(--size-numerical)/1 var(--font-mono);
+  letter-spacing: 0;
+}
+
+
+@media (min-width: 768px) {
+  .release.home .featured-project { grid-template-columns: var(--featured-columns); }
+}
+.release.home .featured-project .media-container { aspect-ratio: var(--featured-ratio); }
+.release .mobile-menu a, .release .logo { font-weight: 700; }

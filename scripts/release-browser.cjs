@@ -1,0 +1,76 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+
+const base = process.env.RELEASE_PREVIEW_URL || 'http://127.0.0.1:4321';
+const widths = [1920, 1440, 1280, 1024, 768, 390, 320];
+const routes = ['/', '/work/', '/work/superbalist/', '/about/', '/magazine/', '/contact/'];
+
+async function testRelease() {
+  const browser = await chromium.launch();
+  try {
+    for (const width of widths) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      for (const route of routes) {
+        const response = await page.goto(new URL(route, base).href);
+        assert.equal(response.status(), 200, route);
+        await page.evaluate(() => document.fonts.ready);
+        assert.equal(await page.locator('main h1').count(), 1, route);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, route + ' overflow at ' + width);
+        if (route === '/work/') {
+          assert.equal(await page.locator('h1').innerText(), 'CURATED');
+          assert.equal(await page.locator('.work-v2-hero').count(), 0);
+          await page.locator('[data-category-nav] a[href="#product"]').click();
+          assert.equal(await page.locator('.work-v2-group:visible').count(), 1);
+          for (const view of ['list', 'visual']) {
+            const button = page.locator('[data-work-view="' + view + '"]');
+            await button.click();
+            assert.equal(await button.getAttribute('aria-pressed'), 'true');
+            assert.equal(await page.locator('#project-superbalist .work-v2-card-media').isVisible(), view === 'visual');
+          }
+          await page.locator('#project-superbalist').click();
+          assert.equal(new URL(page.url()).pathname, '/work/superbalist/');
+          await page.goBack();
+          await page.locator('[data-category-nav] a[href="#all"]').click();
+          assert.equal(await page.locator('.work-v2-group:visible').count(), 7);
+        }
+        if (route === '/about/') {
+          const rows = page.locator('.accordion details');
+          assert.equal(await rows.count(), 7);
+          for (const row of await rows.all()) {
+            const summary = row.locator('summary');
+            await summary.focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await row.locator('p').isVisible(), true);
+            await page.keyboard.press('Space');
+            assert.equal(await row.locator('p').isVisible(), false);
+          }
+          if (width < 768) {
+            await page.locator('.nav-toggle').click();
+            assert.equal(await page.locator('.mobile-menu').getAttribute('aria-hidden'), 'false');
+            await page.keyboard.press('Escape');
+            assert.equal(await page.locator('.nav-toggle').getAttribute('aria-expanded'), 'false');
+          }
+        }
+        if (route === '/') {
+          const video = page.locator('.hero video');
+          assert.equal(await video.evaluate(el => el.paused), true);
+          const toggle = page.locator('.hero .media-toggle');
+          await toggle.click();
+          await page.waitForFunction(() => document.querySelector('.hero video').currentTime > 0);
+          await toggle.click();
+          assert.equal(await video.evaluate(el => el.paused), true);
+        }
+        if (['/about/', '/work/'].includes(route) && [320, 1920].includes(width)) {
+          await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')});
+          const issues = await page.evaluate(async () => (await axe.run(document, {
+            runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa']},
+          })).violations.map(v => ({id: v.id, elements: v.nodes.map(n => n.target)})));
+          assert.deepEqual(issues, [], route + ' at ' + width + ': ' + JSON.stringify(issues));
+        }
+      }
+      console.log('Passed six connected pages at ' + width + 'px');
+      await page.close();
+    }
+  } finally { await browser.close(); }
+}
+testRelease().catch(error => { console.error(error); process.exitCode = 1; });

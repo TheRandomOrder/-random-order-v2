@@ -42,3 +42,17 @@
  .about-body .studio-portraits figcaption{font-size:13px;margin-top:12px}
  .about-body .page-content>section:not(.studio-story){padding-block:56px}
 }
+
+/* About frame 2771:3486. Keep the paired line in normal reading order. */
+.release .about-hero { position: static; min-height: clamp(38rem, 57.1vw, 68.5rem); padding-block: clamp(9rem, 13.3vw, 16rem) clamp(4rem, 6vw, 7rem); background: #b4b4b6; color: var(--color-ink); }
+.release .about-hero .wrap { max-width: var(--container-max); }
+.release .about-hero .eyebrow { color: #182a86; }
+.release .about-hero em { display: inline-block; }
+.release .about-lead { max-width: 885px; color: inherit; }
+.release .about-body { background: white; color: var(--color-ink); }
+.release .about-body .eyebrow { color: #2e42e0; }
+.release .about-body .studio-principles p, .release .about-body .capability p { color: var(--color-ink-soft); }
+.release .about-body .btn { color: white; background: var(--color-ink); }
+.release .about-body .btn--ghost { background: transparent; color: var(--color-ink); }
+.studio-thinking h2, .studio-faq h2 { margin-block: 12px clamp(24px, 3vw, 56px); }
+.release .about-body .studio-portraits img { height: auto; }
