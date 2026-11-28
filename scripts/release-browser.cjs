@@ -6,7 +6,7 @@ const widths = [1920, 1440, 1280, 1024, 768, 390, 320];
 const routes = ['/', '/work/', '/work/superbalist/', '/about/', '/magazine/', '/contact/'];
 
 async function testRelease() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: 'chrome' });
   const failures = [];
   try {
     for (const width of widths) {
@@ -21,6 +21,14 @@ async function testRelease() {
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, route + ' overflow at ' + width);
           if (route === '/work/') {
             assert.equal(await page.locator('h1').innerText(), 'CURATED');
+            const display = await page.locator('h1').evaluate(el => {
+              const {fontFamily, fontSize, fontWeight, lineHeight} = getComputedStyle(el);
+              return {fontFamily, fontSize, fontWeight, lineHeight};
+            });
+            assert.match(display.fontFamily, /Big Shoulders/);
+            assert.equal(display.fontWeight, '700');
+            if (width === 1920) assert.equal(display.fontSize, '132px');
+            assert.equal(display.fontSize, display.lineHeight);
             assert.equal(await page.locator('.work-v2-hero').count(), 0);
             await page.locator('[data-category-nav] a[href="#product"]').click();
             assert.equal(await page.locator('.work-v2-group:visible').count(), 1);
@@ -59,7 +67,17 @@ async function testRelease() {
             assert.equal(await video.evaluate(el => el.paused), true);
             const toggle = page.locator('.hero .media-toggle');
             await toggle.click();
-            await page.waitForFunction(() => document.querySelector('.hero video').currentTime > 0);
+            await page.waitForFunction(() => {
+              const film = document.querySelector('.hero video');
+              return film.currentTime > 0 || film.error;
+            }).catch(async error => {
+              const state = await video.evaluate(el => ({
+                source: el.currentSrc, paused: el.paused, ready: el.readyState,
+                network: el.networkState, error: el.error?.message, visibility: document.visibilityState,
+              }));
+              throw new Error(error.message + ' ' + JSON.stringify(state));
+            });
+            assert.ok(await video.evaluate(el => !el.error), 'Hero film decode: ' + await video.evaluate(el => el.error?.message));
             await toggle.click();
             assert.equal(await video.evaluate(el => el.paused), true);
           }

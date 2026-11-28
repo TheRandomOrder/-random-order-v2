@@ -1,15 +1,3 @@
-@font-face {
-  font-family: 'Big Shoulders';
-  src: url('/fonts/big-shoulders.ttf') format('truetype');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Geist Mono';
-  src: url('/fonts/geist-mono.ttf') format('truetype');
-  font-weight: 100 900;
-  font-display: swap;
-}
 .ed-study, .ed-index {
   --module-gap: clamp(1.5rem, 2.5vw, 3rem);
   --text-gap: clamp(1rem, 1.25vw, 1.5rem);

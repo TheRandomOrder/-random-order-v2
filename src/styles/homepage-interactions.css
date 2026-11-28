@@ -112,8 +112,6 @@
 .media-project-link{position:absolute;inset:0;z-index:5}.media-project-link:focus-visible{outline:3px solid #fff;outline-offset:-6px;box-shadow:inset 0 0 0 8px #111}
 
 /* Current Figma homepage type: leave shared case-study tokens unchanged. */
-@font-face{font-family:'Big Shoulders';src:url('/fonts/big-shoulders.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Geist Mono';src:url('/fonts/geist-mono.ttf') format('truetype');font-weight:100 900;font-display:swap}
 .home .hero h1,.home .display,.home .capability .section-title,.home .process .section-title,.home .project-hallys .section-title,.home .footer-pitch p{font-family:'Big Shoulders',sans-serif;font-weight:700}
 .home .hero h1{line-height:1.06}
 .home .display{line-height:1.045}
