@@ -1,13 +1,13 @@
 import {projects as projectCollection,projectHref} from './projects';
 import {getMedia,imageSourceSet} from './media';
-export const navigation = [{label:'Work',href:'/work/'},{label:'Magazine',href:'/magazine/'},{label:'About',href:'/about/'},{label:'Contact',href:'/contact/'}];
+export const navigation = [{label:'Work',href:'/work/'},{label:'About',href:'/about/'},{label:'Contact',href:'/contact/'}];
 // Homepage artwork follows Figma 1017:678 independently of case-study covers.
 const homeArtwork: Record<string, {image:string; video?:string; alt:string}> = {
  'superbalist':{image:'/assets/home-v2/superbalist.png',alt:'Superbalist identity displayed on three mobile screens'},
  'publicis-machine':{image:'/assets/home-v2/machine.png',alt:'Publicis Machine tennis-court campaign composition'},
  'golds-gym':{image:'/assets/home-v2/golds.png',alt:'Gold’s Gym SoCal golden fitness campaign'},
  'sussex':{image:'/assets/home-v2/sussex.png',alt:'Sussex restaurant exterior and identity'},
- 'ssuperlative':{image:'/assets/home-v2/ssuperlative-poster.png',alt:'SSUPERLATIVE blue-lit portrait'},
+ 'ssuperlative':{image:'/assets/covers/cover_ssuperlative.png',alt:'SSUPERLATIVE blue-lit portrait'},
  'earnt':{image:'/assets/home-v2/earnt.png',video:'/assets/earnt.mp4',alt:'Team EARNT illustrated campaign artwork'}
 };
 const homepageOrder = ['hallys','superbalist','publicis-machine','golds-gym','sussex','ssuperlative','earnt'];

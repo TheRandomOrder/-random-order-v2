@@ -7,10 +7,34 @@ interface Props {
 }
 const { card, level: Heading = 'h4', number, featured = false } = Astro.props;
 const Tag = card.href ? 'a' : 'article';
+
+const covers: Record<string, string> = {
+  ssuperlative: '/assets/covers/cover_ssuperlative.png',
+  muso: '/assets/covers/cover_muso.png',
+  cozy: '/assets/covers/cover_cozy_heaven.png',
+  earnt: '/assets/covers/cover_earnt.png',
+  scottusa: '/assets/covers/cover_scott.mp4'
+};
+
+const homeCovers: Record<string, string> = {
+  'publicis-machine': '/assets/home-v2/machine.png',
+  'sussex': '/assets/home-v2/sussex.png',
+  'ssuperlative': '/assets/covers/cover_ssuperlative.png',
+  'earnt': '/assets/covers/cover_earnt.png'
+};
+const cover = homeCovers[card.id] ?? covers[card.id] ?? card.image;
+const isVideo = cover?.endsWith('.mp4');
 ---
 <Tag class:list={["work-v2-card", {"is-featured": featured}]} id={`project-${card.id}`} href={card.href}>
   <span class="work-v2-card-media">
-    {card.image && <img src={card.image} alt="" width="770" height="394" loading="lazy" decoding="async" />}
+    {cover && (isVideo ? (
+      <video src={cover} autoplay muted loop playsinline
+        preload="metadata"
+        style="width:100%;height:100%;object-fit:cover;display:block;"
+      ></video>
+    ) : (
+      <img src={cover} alt="" width="770" height="394" loading="lazy" decoding="async" />
+    ))}
   </span>
   <div class="work-v2-card-copy">
     {number && <span class="eyebrow card-number">{String(number).padStart(2, '0')}</span>}

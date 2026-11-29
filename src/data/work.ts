@@ -16,7 +16,6 @@ const originalSections = [
     {id:'hotel-atelier', title:'Hotel Atelier', category:'Art Direction · Image Experiments', description:'Editorial image experiments pairing expressive styling with richly textured interiors.', image:'/assets/work-a/hotel-atelier-editorial.jpg'},
     {id:'adidas', title:'Adidas', category:'Art Direction · Graphic Design', description:'Johannesburg imagery and graphic typography brought together on a wearable canvas.', image:'/assets/work-a/adidas-editorial.jpg'},
     {id:'publicis-machine', title:'Publicis Machine', category:'Art Direction · Image Making', description:'Sunlit colour, overhead composition and everyday detail shape a playful visual story.', image:'/assets/work-a/publicis-machine-editorial.jpg'},
-    {id:'flora-co', title:'Flora&Co', category:'Art Direction · Campaign Imagery', description:'A red shoulder bag set against a cosmic backdrop, with bold type and orbiting lines.', image:'/assets/work-a/flora-co.jpg'},
     {id:'cozy', title:'Cozy Heaven', category:'Creative Direction · Image Making', description:'An intimate monochrome scene exploring character, comfort and the rituals of home.', image:'/assets/cozy-heaven.webp'},
     {id:'sneaker-lab', title:'Sneaker LAB × BSTN', category:'Art Direction · Packaging', description:'Court-side imagery connects basketball culture, graphic apparel and a collaborative brand world.', image:'/assets/work-a/sneaker-lab-bstn.jpg'}
   ]}
@@ -25,7 +24,7 @@ const originalSections = [
 export const categories = [
   {id:'brand', label:'Brand', ids:['bagme','cozy']},
   {id:'product', label:'Product', ids:['superbalist','ssuperlative']},
-  {id:'art-direction', label:'Art Direction', ids:['golds-gym','hotel-atelier','adidas','flora-co','sneaker-lab']},
+  {id:'art-direction', label:'Art Direction', ids:['golds-gym','hotel-atelier','adidas','sneaker-lab']},
   {id:'identity', label:'Identity', ids:['hallys','earnt','muso']},
   {id:'marks', label:'Marks', ids:['brandmarks']},
   {id:'typography', label:'Typography', ids:['sussex','publicis-machine']},

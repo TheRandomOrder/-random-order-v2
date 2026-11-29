@@ -6,7 +6,7 @@ export const routes = { index, home: index + 'home/', work: index + 'work/', det
 export const navigation: SiteNavigation = {
   home: routes.home, index, contact: routes.home + '#contact',
   links: [
-    { label: 'Work', href: routes.work }, { label: 'Magazine' }, { label: 'About' },
+    { label: 'Work', href: routes.work }, { label: 'About' },
     { label: 'Contact', href: routes.home + '#contact' },
   ],
 };
