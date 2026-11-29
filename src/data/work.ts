@@ -40,4 +40,3 @@ const additions = ['ssuperlative','muso','brandmarks','scottusa','gadventures'].
 export const workCards=[...originalSections.flatMap(section=>section.cards),...additions].map(card=>({
   ...card, href:projectHref(getProject(card.id)!)!
 }));
-export const workSections=categories.map(category=>({...category,cards:category.ids.map(id=>workCards.find(card=>card.id===id)!)}));

@@ -1,9 +1,7 @@
 ---
 import {categories} from '../data/work';
-interface Props { filter?: boolean }
-const { filter = false } = Astro.props;
 ---
-<nav class="category-nav" aria-label="Browse by discipline" data-category-nav data-filter={filter || undefined}>
+<nav class="category-nav" aria-label="Browse by discipline" data-category-nav>
   <div class="wrap category-nav-links">
     <a href="#all" aria-current="location">All</a>
     {categories.map(category=><a href={`#${category.id}`}>{category.label}</a>)}
@@ -14,27 +12,6 @@ const { filter = false } = Astro.props;
   if(nav){
     const links=[...nav.querySelectorAll<HTMLAnchorElement>('a')];
     const sections=links.map(link=>document.getElementById(link.hash.slice(1))).filter((node):node is HTMLElement=>!!node);
-    if (nav.hasAttribute('data-filter')) {
-      const applyFilter = () => {
-        const selected = sections.find(section => '#' + section.id === location.hash)?.id ?? 'all';
-        sections.filter(section => section.id !== 'all').forEach(section => {
-          section.hidden = selected !== 'all' && section.id !== selected;
-        });
-        links.forEach(link => {
-          if (link.hash === '#' + selected) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      };
-      links.forEach(link => link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-        applyFilter();
-      }));
-      window.addEventListener('popstate', applyFilter);
-      window.addEventListener('hashchange', applyFilter);
-      applyFilter();
-    } else {
     let queued=false;
     const update=()=>{
       queued=false;
@@ -52,6 +29,5 @@ const { filter = false } = Astro.props;
       if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}
     }));
     update();
-    }
   }
 </script>

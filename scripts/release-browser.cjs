@@ -30,19 +30,23 @@ async function testRelease() {
             if (width === 1920) assert.equal(display.fontSize, '132px');
             assert.equal(display.fontSize, display.lineHeight);
             assert.equal(await page.locator('.work-v2-hero').count(), 0);
-            await page.locator('[data-category-nav] a[href="#product"]').click();
-            assert.equal(await page.locator('.work-v2-group:visible').count(), 1);
+            assert.equal(await page.locator('[data-category-nav]').count(), 0);
+            const cards = page.locator('[data-work-index] a.work-v2-card:visible');
+            const destinations = () => cards.evaluateAll(items => items.map(item => item.pathname));
+            const collection = await destinations();
+            assert.equal(new Set(collection).size, 18);
             for (const view of ['list', 'visual']) {
               const button = page.locator('[data-work-view="' + view + '"]');
               await button.click();
+              assert.deepEqual(await destinations(), collection);
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
               assert.equal(await button.getAttribute('aria-pressed'), 'true');
               assert.equal(await page.locator('#project-superbalist .work-v2-card-media').isVisible(), view === 'visual');
             }
             await page.locator('#project-superbalist').click();
             assert.equal(new URL(page.url()).pathname, '/work/superbalist/');
             await page.goBack();
-            await page.locator('[data-category-nav] a[href="#all"]').click();
-            assert.equal(await page.locator('.work-v2-group:visible').count(), 7);
+
           }
           if (route === '/about/') {
             const rows = page.locator('.accordion details');

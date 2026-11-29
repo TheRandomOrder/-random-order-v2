@@ -1,7 +1,7 @@
 ---
 interface Props {
   card: { id: string; title: string; category: string; description?: string; image?: string; href?: string; unavailable?: string };
-  level?: 'h3' | 'h4';
+  level?: 'h2' | 'h3' | 'h4';
   number?: number;
   featured?: boolean;
 }
@@ -15,7 +15,7 @@ const Tag = card.href ? 'a' : 'article';
   <div class="work-v2-card-copy">
     {number && <span class="eyebrow card-number">{String(number).padStart(2, '0')}</span>}
     <span class="work-v2-eyebrow work-v2-card-category">{card.category}</span>
-    <Heading>{card.title}</Heading>
+    <Heading class={Heading === "h2" ? "type-h3" : undefined}>{card.title}</Heading>
     {card.description && <span class="work-v2-card-intro">{card.description}</span>}
     {card.href ? <span class="work-card-action">See the work</span> : card.unavailable && <span class="card-status">{card.unavailable}</span>}
   </div>

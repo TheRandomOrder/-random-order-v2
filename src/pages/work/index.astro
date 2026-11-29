@@ -1,10 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import {workSections} from '../../data/work';
+import {workCards} from '../../data/work';
 import WorkViewSwitch from '../../components/WorkViewSwitch.astro';
-import CategoryNav from '../../components/CategoryNav.astro';
 import WorkIndexCard from '../../components/WorkIndexCard.astro';
 import '../../styles/work-magazine.css';
+
+const featuredIds = ['superbalist', 'bagme'];
+const collection = [
+  ...featuredIds.flatMap(id => workCards.filter(card => card.id === id)),
+  ...workCards.filter(card => !featuredIds.includes(card.id)),
+];
 
 const intro = 'A selection of work spanning brand identity, product design, creative direction, visual systems and experimentation. Different disciplines, approaches and scales, connected by a shared commitment to original thinking, thoughtful execution and the craft of making.';
 ---
@@ -13,16 +18,14 @@ const intro = 'A selection of work spanning brand identity, product design, crea
     <h1 class="type-display">CURATED</h1>
     <p class="type-body-large">{intro}</p>
   </header>
-  <CategoryNav filter />
   <section id="all" class="work-v2-selected wrap curated-index" aria-label="Curated projects">
     <div class="work-v2-index-header">
       <WorkViewSwitch controls="work-v2-visual" />
     </div>
     <div class="work-v2-cards" id="work-v2-visual" data-work-index data-view="visual">
-      {workSections.map(section=><section class="work-v2-group" id={section.id} data-category-section aria-labelledby={`${section.id}-title`}>
-        <div class="work-section-heading"><h2 class="type-h2" id={`${section.id}-title`}>{section.label}</h2><span class="work-v2-eyebrow">{section.cards.length} {section.cards.length===1?'project':'projects'}</span></div>
-        {section.cards.map(card=><WorkIndexCard card={card} level="h3" featured={card.id === "superbalist" || card.id === "bagme"} />)}
-      </section>)}
+      {collection.map(card => (
+        <WorkIndexCard {card} level="h2" featured={featuredIds.includes(card.id)} />
+      ))}
     </div>
   </section>
 
@@ -52,7 +55,7 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   document.querySelectorAll<HTMLElement>('a.work-v2-card').forEach(card=>{
     card.addEventListener('pointerenter',event=>{
       if(index?.dataset.view!=='list' && event.pointerType==='mouse' && matchMedia('(pointer:fine)').matches){
-        cursor.querySelector('strong')!.textContent=card.querySelector('h3')?.textContent??'';
+        cursor.querySelector('strong')!.textContent=card.querySelector('h2')?.textContent??'';
         cursor.classList.add('is-visible');
       }
     });

@@ -25,7 +25,7 @@ The old --text-h2 alias retains its card-title function. Use type-h3 for new car
 
 ## Composition and content
 
-Work 2837:5862 and 3054:3488 share CURATED, the introductory deck and view controls. Superbalist and BAGMEE use the featured study's 772:412 media in a 1344px split. Other records use the interactive archive study's 4:3 tiles, in three, two or one column. List and Grid use the same records, links and selected discipline. All shows all seven disciplines. Normal fragment links still work without JavaScript. No introductory carousel.
+Work 2837:5862 and 3054:3488 share CURATED, the introductory deck and view controls. Superbalist and BAGMEE use the featured study's 772:412 media in a 1344px split. Other records use the interactive archive study's 4:3 tiles, in three, two or one column. List and Grid show the same complete sequence. Discipline metadata stays on each card. No introductory carousel.
 
 Figma Featured and Archive map to the existing WorkIndexCard. Home retains FeaturedProject and its media player, overlay and keyboard interactions. Home and Work share featured proportions. Title, category, description, image and href keep their existing meanings. The shared Base, Header, MobileMenu, Footer, WorkViewSwitch and CategoryNav continue to serve their existing callers.
 
@@ -35,4 +35,4 @@ Superbalist’s modular neutral study remains available in preview at /dev/templ
 
 ## Validation
 
-Run npm run check, npm test, npm run build and npm run test:site. Repeat the build and output checks with VERCEL_ENV=preview. The release-browser.cjs check covers six canonical routes at 1920, 1440, 1280, 1024, 768, 390 and 320px, media controls, FAQ keyboard interaction, filtering, Grid/List, menu focus and automated accessibility checks. The existing experimental checks run separately.
+Run npm run check, npm test, npm run build and npm run test:site. Repeat the build and output checks with VERCEL_ENV=preview. The release-browser.cjs check covers six canonical routes at 1920, 1440, 1280, 1024, 768, 390 and 320px, media controls, FAQ keyboard interaction, collection order, Grid/List, menu focus and automated accessibility checks. The existing experimental checks run separately.
