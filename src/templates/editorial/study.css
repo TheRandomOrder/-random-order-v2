@@ -7,7 +7,7 @@
 }
 .ed-study .project-header {
   display: grid;
-  align-content: center;
+  align-content: start;
   min-height: clamp(36rem, 56.25vw, 67.5rem);
   padding-block: clamp(8rem, 12vw, 14rem) clamp(4rem, 5vw, 6rem);
   background: #000;
@@ -31,7 +31,7 @@
 }
 .ed-flow > * { grid-column: copy; min-width: 0; }
 .ed-flow > .ed-bleed { grid-column: bleed; }
-.ed-media.ed-bleed + .ed-group:has(.ed-display) { padding-top: clamp(2rem, 3.65vw, 4.375rem); }
+:is(.ed-media, .ed-study-image).ed-bleed + .ed-group:has(.ed-display) { padding-top: clamp(2rem, 3.65vw, 4.375rem); }
 .ed-group, .ed-stack, .ed-statement, .ed-quote { display: grid; gap: var(--text-gap); align-content: start; }
 .ed-display { font: 700 var(--text-h1)/1.045 'Big Shoulders', var(--font-display); text-transform: uppercase; }
 .ed-editorial { font: 400 clamp(2.25rem, 3.34vw, 4rem)/1.09 var(--font-display); }
@@ -97,4 +97,35 @@
   .ed-study .project-header { min-height: 0; padding-block: 9rem 4rem; }
   .ed-study .project-metadata { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ed-related .ed-rail { gap: var(--text-gap); }
+}
+
+
+/* Stage transition prototype */
+.ed-study .project-header {
+  min-height: 0;
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .release .ed-study .project-header[data-entrance] {
+    animation: stage-retract 1300ms
+      cubic-bezier(.22,1,.36,1) both;
+  }
+}
+
+@keyframes stage-retract {
+  from {
+    padding-bottom: clamp(180px, 24vh, 320px);
+  }
+  to {
+    padding-bottom: clamp(48px, 6vw, 96px);
+  }
+}
+
+/* Keep the statement eyebrow in the canonical label role. */
+.ed-study :is(.ed-display, .ed-editorial, .ed-card, .ed-group h3, .ed-rail-card h3, .project-navigation-title),
+.ed-study .ed-statement > p:last-child {
+  font-family: 'Big Shoulders', var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
 }

@@ -224,5 +224,33 @@
 .testimonial-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #aaa;border-radius:50%;background:transparent;color:#0a0a0a;font:400 22px/1 var(--font-sans);cursor:pointer;transition:background .2s ease,color .2s ease}
 .testimonial-arrow:hover{background:#0a0a0a;color:#fff}
 .testimonial-arrow:focus-visible{outline:2px solid #0a0a0a;outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){.testimonial-carousel.is-cued .testimonial-slide.is-active blockquote{animation:testimonial-nudge 850ms var(--ease-out) 1}@keyframes testimonial-nudge{0%,100%{transform:translateX(0)}45%{transform:translateX(12px)}}}
 @media(max-width:767px){.testimonial-slides,.testimonial-slide{min-height:360px}.testimonial-slide{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:24px}.testimonial-slide figcaption{grid-column:1;flex-direction:row;align-items:center;gap:14px}.testimonial-slide blockquote{grid-column:1}.testimonial-navigation{margin-top:24px;justify-content:center}}
+
+/* Release homepage card rhythm */
+.release.home .selected {
+  padding-top: clamp(3rem, 4.6vw, 5.5rem);
+}
+.release.home .selected .wrap {
+  align-items: start;
+  gap: clamp(1.75rem, 2.92vw, 3.5rem);
+}
+
+/* Equal spacing around homepage card dividers */
+.release.home .work-list {
+  gap: 0;
+}
+
+@media (max-width: 767px) {
+  .release.home .featured-project {
+    border-top: 1px solid var(--color-border);
+    padding-block: 20px;
+  }
+}
+
+/* Stack studio statistics on mobile */
+@media (max-width: 767px) {
+  .release.home .trusted .trusted-lower .trusted-statistics-list {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

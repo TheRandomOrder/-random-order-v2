@@ -1,3 +1,4 @@
+import { superbalistComposition } from '../templates/editorial/superbalist';
 // Artwork rendered from the V2.2 Figma Templates frames. No legacy media fallback.
 import type { EditorialImage, Module } from '../templates/editorial/model';
 
@@ -13,18 +14,24 @@ const covers: Partial<Record<string, EditorialImage>> = {
 export const studyCover = (id: string) => covers[id];
 
 export const studies: Partial<Record<string, Module[]>> = {
-  superbalist: [
-    { kind: 'media', height: 688, bleed: true, image: image('superbalist-opening', 'Fashion and beauty screens on an orange field', 1344, 482) },
-    { kind: 'heading', eyebrow: 'Product design', heading: 'Superbalist product design systems', role: 'display' },
-    { kind: 'mediaGrid', height: 412, weights: [1, 1, 1], images: [
+  superbalist: superbalistComposition({
+    opening: image('superbalist-opening', 'Fashion and beauty screens on an orange field', 1344, 482),
+    openingPanels: [
       image('superbalist-panel-1', 'Purple shopping interface on a pink field', 416, 413),
       image('superbalist-panel-2', 'White interface symbols on black', 416, 413),
       image('superbalist-panel-3', 'Fashion and beauty interfaces side by side', 416, 413),
-    ] },
-    { kind: 'heading', eyebrow: 'Identity into interface', heading: 'Visual systems', divider: true },
-    { kind: 'media', height: 412, image: image('superbalist-interface', 'Four reference sheets exploring the construction of the letter S', 1344, 483) },
-    { kind: 'media', height: 688, image: image('superbalist-system', 'Grid comparing variations of the Superbalist S mark', 1344, 567) },
-  ],
+    ],
+    pairedFields: [
+      image('superbalist-interface', 'Four reference sheets exploring the construction of the letter S', 1344, 483),
+      image('superbalist-system', 'Grid comparing variations of the Superbalist S mark', 1344, 567),
+    ],
+    back: { label: 'Back to Work', href: '/work/' },
+    related: [
+      { title: 'BAGMEE', tags: 'Identity / Packaging', href: '/work/bagme/' },
+      { title: 'Field Notes', tags: 'Editorial design' },
+      { title: 'Interval', tags: 'Identity / Motion' },
+    ],
+  }),
   hallys: [
     { kind: 'media', height: 688, image: image('hallys-opening', 'Illustrated linework across the café frontage', 1344, 684) },
     { kind: 'heading', eyebrow: 'Identity', heading: 'Hally’s London', role: 'display' },

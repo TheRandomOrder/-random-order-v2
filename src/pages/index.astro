@@ -9,7 +9,7 @@ import {projects} from '../data/home';
 ---
 <Base title="Random Order — Brand Design Studio" description="Identity, strategy, and systems for founders who want their brand to feel inevitable, not interchangeable." home>
 <Hero />
-<EditorialSection id="work" class="selected" label="01 / Selected work"><h2 class="display">A few things <br class="mobile-only"/>we've built lately.</h2><div class="work-list">{projects.filter(project => project.id !== 'golds-gym').map((project, index) => {
+<EditorialSection id="work" class="selected" label="01 / Selected work"><h2 class="display">A few things <br />we've built lately.</h2><div class="work-list">{projects.filter(project => project.id !== 'golds-gym').map((project, index) => {
   const cover = studyCover(project.id);
   return <FeaturedProject {...project} number={String(index + 1).padStart(2, '0')} image={({
   'publicis-machine': '/assets/home-v2/machine.png',

@@ -25,7 +25,7 @@ export type Module =
   | { kind: 'splitText'; label: string; copy: Copy }
   | { kind: 'media'; height: MediaHeight; bleed?: boolean; image?: EditorialImage }
   | { kind: 'mediaGrid'; height: MediaHeight; weights: number[]; inset?: boolean; images?: EditorialImage[] }
-  | { kind: 'mediaStack'; heights: MediaHeight[]; compact?: boolean }
+  | { kind: 'mediaStack'; heights: MediaHeight[]; compact?: boolean; images?: EditorialImage[] }
   | { kind: 'statement'; eyebrow?: string; text: string }
   | { kind: 'quote'; text: string; attribution?: string }
   | { kind: 'navigation'; heading: string; cards: RelatedCard[]; back: Link };
