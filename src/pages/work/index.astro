@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import {studyCover} from '../../data/template-studies';
 import {workCards} from '../../data/work';
 import WorkViewSwitch from '../../components/WorkViewSwitch.astro';
 import WorkIndexCard from '../../components/WorkIndexCard.astro';
@@ -24,7 +25,7 @@ const intro = 'A selection of work spanning brand identity, product design, crea
     </div>
     <div class="work-v2-cards" id="work-v2-visual" data-work-index data-view="visual">
       {collection.map(card => (
-        <WorkIndexCard {card} level="h2" featured={featuredIds.includes(card.id)} />
+        <WorkIndexCard card={{...card, image: studyCover(card.id)?.src}} level="h2" featured={featuredIds.includes(card.id)} />
       ))}
     </div>
   </section>
@@ -32,16 +33,16 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   <section class="work-v2-further wrap" aria-labelledby="work-v2-further-title">
     <h2 id="work-v2-further-title" class="work-v2-eyebrow">Further Work</h2>
     <div class="work-v2-further-grid">
-      <figure><img src="/assets/work-v2/radar.png" alt="Radar graphic study" width="427" height="320" loading="lazy" decoding="async" /><figcaption>Radar</figcaption></figure>
-      <figure><img src="/assets/work-v2/lenticular.png" alt="Lenticular portrait study" width="427" height="320" loading="lazy" decoding="async" /><figcaption>Lenticular</figcaption></figure>
-      <a href="/work/hallys/" aria-label="View Hally’s project"><img src="/assets/work-v2/hallys-tangle.png" alt="Hally’s Tangle artwork" width="427" height="320" loading="lazy" decoding="async" /><span>Hally’s Tangle</span></a>
+      <figure><span class="study-placeholder" aria-hidden="true"></span><figcaption>Radar</figcaption></figure>
+      <figure><span class="study-placeholder" aria-hidden="true"></span><figcaption>Lenticular</figcaption></figure>
+      <a href="/work/hallys/" aria-label="View Hally’s project"><img src={studyCover("hallys")?.src} alt="Hally’s Tangle artwork" width="427" height="320" loading="lazy" decoding="async" /><span>Hally’s Tangle</span></a>
     </div>
   </section>
 
   <section class="work-v2-magazine wrap" aria-labelledby="work-v2-magazine-title">
     <p class="work-v2-eyebrow">02 / Magazine</p>
     <h2 id="work-v2-magazine-title">A few things we’ve built lately.</h2>
-    <div class="work-v2-magazine-grid" aria-hidden="true"><img src="/assets/magazine-v2/earnt.png" alt="" width="1210" height="1218" loading="lazy" /><img src="/assets/magazine-v2/feature-02.png" alt="" width="1344" height="896" loading="lazy" /><img src="/assets/magazine-v2/feature-03.png" alt="" width="1344" height="896" loading="lazy" /></div>
+    <div class="work-v2-magazine-grid" aria-hidden="true">{[0,1,2].map(() => <span class="study-placeholder" />)}</div>
     <a class="work-v2-magazine-link" href="/magazine/">Explore the Magazine <span aria-hidden="true">↗</span></a>
   </section>
 </Base>

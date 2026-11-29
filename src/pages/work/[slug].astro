@@ -1,11 +1,27 @@
 ---
 import {projects} from '../../data/projects';
-import ProjectPage from '../../components/project/ProjectPage.astro';
+import Base from '../../layouts/Base.astro';
+import ProjectHeader from '../../components/project/ProjectHeader.astro';
+import ProjectNavigation from '../../components/project/ProjectNavigation.astro';
+import Composition from '../../templates/editorial/Composition.astro';
+import { studies, studyCover } from '../../data/template-studies';
+import '../../styles/projects.css';
+import '../../templates/editorial/study.css';
 import type {ProjectRecord} from '../../data/projects';
 export function getStaticPaths() {
   return projects.filter(project => project.routeEnabled).map(project => ({params:{slug:project.slug}, props:{project}}));
 }
 interface Props { project: ProjectRecord }
 const {project} = Astro.props;
+const modules = studies[project.id];
+const status = modules ? 'Template study' : project.id === 'bagme' ? 'Next template study' : 'Template pending';
+const header = { title: project.title, disciplines: project.disciplines, category: status, metadata: modules ? project.metadata : [] };
+const cover = studyCover(project.id);
 ---
-<ProjectPage project={project} />
+<Base title={project.title + ' — Random Order'} description={status + ' for ' + project.title} noindex>
+  <article class="ed-study">
+    <ProjectHeader project={header} />
+    {modules ? <Composition {modules} /> : cover && <div class="wrap"><img class="ed-study-image" {...cover} /></div>}
+    <ProjectNavigation {project} />
+  </article>
+</Base>

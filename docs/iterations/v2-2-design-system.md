@@ -36,3 +36,11 @@ Superbalist’s modular neutral study remains available in preview at /dev/templ
 ## Validation
 
 Run npm run check, npm test, npm run build and npm run test:site. Repeat the build and output checks with VERCEL_ENV=preview. The release-browser.cjs check covers six canonical routes at 1920, 1440, 1280, 1024, 768, 390 and 320px, media controls, FAQ keyboard interaction, collection order, Grid/List, menu focus and automated accessibility checks. The existing experimental checks run separately.
+
+## Controlled content review, 29 November
+
+The canonical Work collection keeps its existing order, names and links. Home retains its featured sequence with Gold’s Gym omitted. Both surfaces select imagery from the three-project allowlist in template-studies.ts. Other project detail routes retain their addresses and show a pending state. The original case-study sources and V2.1 neutral study remain available for migration and comparison.
+
+All active project artwork was rendered from the Templates section of BRAND OS x RANDOM ORDER. The card exports preserve the complete 772 × 412 media frame. Superbalist uses the same composition in Home (3070:644) and Work (3070:715). Hally’s uses the illustrated monochrome Work card (3041:1236) on both surfaces because Home has no named Hally’s card. BAGMEE uses the circular tags from Work (3070:788).
+
+Superbalist uses the opening (2837:9436), the three panels of 2837:9445 and the S-mark studies (2871:11165, 2837:9455). Hally’s uses the illustrated opening (3007:2872), the table and menu pair (3007:2880 and 3007:2883), poster (3012:6023) and tote (3012:6024). These are responsive studies with static Figma artwork. BAGMEE detail remains queued because its frame (2771:4078) includes Sussex exploration. The preview shows its verified card artwork.

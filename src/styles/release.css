@@ -130,3 +130,12 @@
 }
 .release.home .featured-project .media-container { aspect-ratio: var(--featured-ratio); }
 .release .mobile-menu a, .release .logo { font-weight: 700; }
+
+.release .ed-study-image { display: block; width: 100%; height: auto; }
+.release .study-placeholder { display: block; background: #b5c0cf; aspect-ratio: var(--placeholder-ratio, 4/3); }
+.release .work-v2-card-media:empty, .release.home .featured-project .media-container:empty { background: #b5c0cf; }
+.release .work-v2-magazine-grid .study-placeholder, .release .mark-tile .study-placeholder { --placeholder-ratio: 1; }
+
+.release .magazine-topic .study-placeholder, .release .magazine-story > .study-placeholder { --placeholder-ratio: 16/9; }
+.release .magazine-story-grid .study-placeholder { --placeholder-ratio: 1; }
+.release .magazine-v2-mark-wall .study-placeholder { --placeholder-ratio: 1; }

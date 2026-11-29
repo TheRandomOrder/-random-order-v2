@@ -21,6 +21,8 @@ async function testRelease() {
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, route + ' overflow at ' + width);
           if (route === '/work/') {
             assert.equal(await page.locator('h1').innerText(), 'CURATED');
+            const pictures = await page.locator('[data-work-index] .work-v2-card:has(img)').evaluateAll(cards => cards.map(card => card.id).sort());
+            assert.deepEqual(pictures, ['project-bagme', 'project-hallys', 'project-superbalist']);
             const display = await page.locator('h1').evaluate(el => {
               const {fontFamily, fontSize, fontWeight, lineHeight} = getComputedStyle(el);
               return {fontFamily, fontSize, fontWeight, lineHeight};
@@ -67,6 +69,9 @@ async function testRelease() {
             }
           }
           if (route === '/') {
+            assert.equal(await page.locator('.featured-project.project-golds-gym').count(), 0);
+            const covers = await page.locator('.featured-project img').evaluateAll(items => items.map(img => new URL(img.src).pathname).sort());
+            assert.deepEqual(covers, ['/media/template-studies/hallys-card.webp', '/media/template-studies/superbalist-card.webp']);
             const video = page.locator('.hero video');
             assert.equal(await video.evaluate(el => el.paused), true);
             const toggle = page.locator('.hero .media-toggle');

@@ -1,3 +1,4 @@
+export interface EditorialImage { src: string; alt: string; width: number; height: number }
 export type MediaHeight = 160 | 254 | 412 | 514 | 688 | 1080;
 export type Link = { label: string; href: string };
 export interface Copy {
@@ -22,8 +23,8 @@ export type Module =
   | ({ kind: 'text' } & Copy)
   | { kind: 'textGrid'; eyebrow?: string; columns: 1 | 2 | 3 | 4; items: Copy[] }
   | { kind: 'splitText'; label: string; copy: Copy }
-  | { kind: 'media'; height: MediaHeight; bleed?: boolean }
-  | { kind: 'mediaGrid'; height: MediaHeight; weights: number[]; inset?: boolean }
+  | { kind: 'media'; height: MediaHeight; bleed?: boolean; image?: EditorialImage }
+  | { kind: 'mediaGrid'; height: MediaHeight; weights: number[]; inset?: boolean; images?: EditorialImage[] }
   | { kind: 'mediaStack'; heights: MediaHeight[]; compact?: boolean }
   | { kind: 'statement'; eyebrow?: string; text: string }
   | { kind: 'quote'; text: string; attribution?: string }
