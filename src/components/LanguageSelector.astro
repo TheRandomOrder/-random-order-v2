@@ -1,0 +1,53 @@
+---
+import { translator } from '../i18n';
+import { locales, localeFromPath, localizedPath, languageTag, direction } from '../i18n/locales';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = translator(Astro.url.pathname);
+---
+<details class="language-selector" data-no-translate>
+  <summary aria-label={t('Select language')}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+    <span>{locale.toUpperCase()}</span>
+  </summary>
+  <nav class="language-options" aria-label={t('Select language')}>
+    {Object.entries(locales).map(([code, label]) => <a href={localizedPath(Astro.url.pathname, code as keyof typeof locales)} lang={languageTag(code as keyof typeof locales)} hreflang={languageTag(code as keyof typeof locales)} dir={direction(code as keyof typeof locales)} data-language={code} aria-current={code === locale ? 'true' : undefined}>{label}</a>)}
+  </nav>
+</details>
+<script>
+  const selectors = [...document.querySelectorAll<HTMLDetailsElement>('.language-selector')];
+  selectors.forEach(selector => {
+    selector.addEventListener('toggle', () => { if(selector.open) selectors.forEach(other => {if(other !== selector) other.open = false;}); });
+    selector.addEventListener('keydown', event => {
+      if(event.key === 'Escape' && selector.open){event.preventDefault();event.stopPropagation();selector.open = false;selector.querySelector('summary')?.focus();}
+    });
+  });
+  document.addEventListener('click', event => selectors.forEach(selector => {if(!selector.contains(event.target as Node))selector.open = false;}));
+  document.querySelectorAll<HTMLAnchorElement>('[data-language]').forEach(link => {
+    // Keep in-page destinations and query parameters when changing language.
+    const url = new URL(link.href);
+    url.search = location.search; url.hash = location.hash; link.href = url.href;
+    link.addEventListener('click', () => {try{localStorage.setItem('ro-language', link.dataset.language!);}catch{}});
+  });
+  // Explicit URLs always win. Offer the saved preference on an English entry,
+  // without redirecting bookmarked/shared links or visitors using Back.
+  try {
+    const saved = localStorage.getItem('ro-language');
+    const option = document.querySelector<HTMLAnchorElement>(`[data-language="${saved}"]`);
+    if(saved && saved !== document.documentElement.dataset.locale && option){
+      const summary = document.querySelector<HTMLElement>('.language-selector summary');
+      summary?.setAttribute('data-saved-language', saved);
+      option.dataset.preferred = 'true';
+    }
+  } catch {}
+</script>
+<style>
+.language-selector { position:relative; font-size:12px; }
+summary { display:flex; align-items:center; gap:8px; min-height:44px; min-width:44px; cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+.language-options { position:absolute; inset-inline-end:0; top:100%; min-width:180px; max-height:min(70vh,500px); overflow:auto; padding:8px; background:#fff; color:#111; border:1px solid #ddd; z-index:110; display:flex; flex-direction:column; gap:0; }
+.language-options a { display:block; width:100%; min-height:44px; padding:10px 12px; text-align:start; font:400 16px/1.5 system-ui,sans-serif; color:#111; text-decoration:none; box-sizing:border-box; }
+.language-options a:hover,.language-options a[aria-current],.language-options a[data-preferred] { background:#eee; }
+summary:focus-visible,.language-options a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+:global(.mobile-menu) .language-options { position:static; max-height:45vh; min-width:220px; }
+</style>

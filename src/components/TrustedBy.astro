@@ -43,6 +43,7 @@ const clients = [
  </div></div>
 </section>
 <script>
+ import { clientText } from '../i18n/client';
  const cityRow=document.querySelector<HTMLElement>('.trusted .city-scroll');
  const statRegion=document.querySelector<HTMLElement>('[data-count-stats]');
  const numbers=statRegion?[...statRegion.querySelectorAll<HTMLElement>('dd')].map(el=>({el,final:el.textContent?.trim()||'',value:parseInt(el.textContent||'0',10)})):[];
@@ -68,7 +69,7 @@ const clients = [
    slider.dataset.motionReady='true';
    slider.dataset.paused=String(userPaused || document.hidden);
    button!.hidden=preference.matches;
-   button!.textContent=userPaused?'Play logos':'Pause logos';
+   button!.textContent=clientText(userPaused?'Play logos':'Pause logos');
    button!.setAttribute('aria-pressed',String(!userPaused));
   }
   button.addEventListener('click',()=>{userPaused=!userPaused;update();});

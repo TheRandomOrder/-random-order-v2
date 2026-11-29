@@ -1,0 +1,6 @@
+---
+import { localizeMarkup } from '../i18n/render';
+import { localeFromPath } from '../i18n/locales';
+const markup = localizeMarkup(await Astro.slots.render('default'), localeFromPath(Astro.url.pathname));
+---
+<Fragment set:html={markup} />

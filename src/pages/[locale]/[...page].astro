@@ -1,0 +1,22 @@
+---
+import type { ProjectRecord } from '../../data/projects';
+interface Props { page?: string; project?: ProjectRecord }
+import Home from '../index.astro';
+import About from '../about.astro';
+import Contact from '../contact.astro';
+import Logos from '../logos.astro';
+import Work from '../work/index.astro';
+import Project from '../work/[slug].astro';
+import NotFound from '../404.astro';
+import { localeCodes } from '../../i18n/locales';
+import { projects } from '../../data/projects';
+export function getStaticPaths() {
+  return localeCodes.filter(locale => locale !== 'en').flatMap(locale => [
+    ...[undefined, 'about', 'contact', 'logos', 'work', '404'].map(page => ({params: {locale, page}, props: {page}})),
+    ...projects.filter(project => project.routeEnabled).map(project => ({params: {locale, page: `work/${project.slug}`}, props: {page: 'project', project}})),
+  ]);
+}
+const { page, project } = Astro.props;
+const Page = ({about: About, contact: Contact, logos: Logos, work: Work, '404': NotFound} as Record<string, typeof Home>)[page ?? ''] ?? Home;
+---
+{project ? <Project {project} /> : <Page />}

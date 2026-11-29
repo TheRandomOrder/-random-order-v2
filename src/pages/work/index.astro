@@ -1,4 +1,8 @@
 ---
+import { translator } from '../../i18n';
+import { localeFromPath } from '../../i18n/locales';
+const t = translator(Astro.url.pathname);
+const curated = t('SELECTED WORK');
 import Base from '../../layouts/Base.astro';
 import {studyCover} from '../../data/template-studies';
 import {workCards} from '../../data/work';
@@ -16,10 +20,10 @@ const intro = 'A selection of work spanning brand identity, product design, crea
 ---
 <Base title="Selected Work — Random Order" description={intro}>
   <header class="wrap curated-intro">
-    <h1 class="type-display">CURATED</h1>
+    <h1 class="type-display curated-variable" aria-label={t("Selected Work")} data-no-translate>{(localeFromPath(Astro.url.pathname) === "ar" ? [curated] : [...curated]).map((letter, i) => <span aria-hidden="true" style={`--i:${i}`}>{letter}</span>)}</h1>
     <p class="type-body-large">{intro}</p>
   </header>
-  <section id="all" class="work-v2-selected wrap curated-index" aria-label="Curated projects">
+  <section id="all" class="work-v2-selected wrap curated-index" aria-label="Selected projects">
     <div class="work-v2-index-header">
       <WorkViewSwitch controls="work-v2-visual" />
     </div>
@@ -31,7 +35,7 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   </section>
 
   <section class="work-v2-further wrap" aria-labelledby="work-v2-further-title">
-    <h2 id="work-v2-further-title" class="work-v2-eyebrow">Further Work</h2>
+    <h2 id="work-v2-further-title" class="work-v2-eyebrow">Creative Practice</h2>
     <div class="work-v2-further-grid">
       <figure><span class="study-placeholder" aria-hidden="true"></span><figcaption>Radar</figcaption></figure>
       <figure><span class="study-placeholder" aria-hidden="true"></span><figcaption>Lenticular</figcaption></figure>
@@ -40,10 +44,12 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   </section>
 </Base>
 <script>
+  import { clientText } from '../../i18n/client';
   const index = document.querySelector<HTMLElement>('[data-work-index]');
   const cursor=document.createElement('span');
   cursor.className='work-v2-card-cursor';
-  cursor.innerHTML='<strong></strong><span>View Work +</span>';
+  cursor.innerHTML='<strong></strong><span></span>';
+  cursor.querySelector('span')!.textContent = clientText('View Work +');
   cursor.setAttribute('aria-hidden','true');
   document.body.append(cursor);
   document.querySelectorAll<HTMLElement>('a.work-v2-card').forEach(card=>{

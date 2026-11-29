@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://therandomorder.com',
   output: 'static',
+  i18n: { defaultLocale: 'en', locales: ['en', 'fr', 'de', 'es', 'nl', 'pt', 'it', 'zh', 'ja', 'ar'], routing: { prefixDefaultLocale: false } },
   devToolbar: { enabled: false },
   trailingSlash: 'always',
   vite: { plugins: [tailwindcss()] },

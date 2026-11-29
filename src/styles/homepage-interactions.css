@@ -254,3 +254,22 @@
     gap: 32px;
   }
 }
+
+@media (min-width: 901px) {
+  .trusted-divider {
+    transform: translateY(96px);
+  }
+
+  .trusted-lower {
+    padding-top: 72px;
+  }
+}
+
+
+@media (min-width: 901px) {
+  .trusted #client-marks {
+    position: relative;
+    top: -48px;
+  }
+}
+

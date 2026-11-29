@@ -1,0 +1,19 @@
+/* Locale overrides are isolated from the release design and its motion hooks. */
+html:not([lang="en"]) { --locale-font: "Hanken Grotesk", Arial, sans-serif; }
+html[lang="zh-Hans"] { --locale-font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+html[lang="ja"] { --locale-font: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", sans-serif; }
+html[lang="ar"] { --locale-font: "Geeza Pro", "Noto Sans Arabic", Tahoma, sans-serif; }
+html:is([lang="zh-Hans"],[lang="ja"],[lang="ar"]) body,
+html:is([lang="zh-Hans"],[lang="ja"],[lang="ar"]) :is(h1,h2,h3,p,a,button,summary,label,input,textarea,select,.eyebrow) { font-family:var(--locale-font); }
+html:is([lang="zh-Hans"],[lang="ja"],[lang="ar"]) :is(h1,h2,h3,.type-display) { line-height:1.2; letter-spacing:normal; text-transform:none; }
+html:not([lang="en"]) :is(.hero h1,.about-hero h1,.curated-intro h1) { overflow-wrap:anywhere; }
+html[dir="rtl"] .curated-variable { letter-spacing:normal; }
+html[dir="rtl"] .curated-variable span { display:inline; }
+html[dir="rtl"] :is(input[type="email"],a[href^="mailto:"]) { direction:ltr; unicode-bidi:isolate; }
+html[dir="rtl"] :is(.enquiry-form,.project-metadata,.footer-column,.process-step,.capability) { text-align:start; }
+html:not([lang="en"]) .mobile-menu { overflow-y:auto; }
+@media(max-width:47.99rem) {
+ html:not([lang="en"]) .curated-intro h1 { font-size:clamp(32px,11vw,80px); }
+ html:not([lang="en"]) .hero h1 { font-size:clamp(38px,12vw,80px); }
+ .mobile-menu .language-selector summary { font-size:16px; }
+}

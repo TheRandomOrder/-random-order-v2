@@ -23,6 +23,7 @@ import Container from '../components/Container.astro';
   <aside class="enquiry-info"><div><h2>Email</h2><a href="mailto:studio@therandomorder.com">studio@therandomorder.com</a></div><div><h2>Response time</h2><p>Within two business days.</p></div><div><h2>What happens next</h2><p>We’ll reply with a few questions and, if it looks like a fit, arrange a short call.</p></div></aside>
  </section></div></Container>
  <script>
+ import { clientText } from '../i18n/client';
  const form=document.querySelector<HTMLFormElement>('[data-enquiry-form]');
  form?.addEventListener('submit',async event=>{
   event.preventDefault();
@@ -34,29 +35,29 @@ import Container from '../components/Container.astro';
   const fallback=form.querySelector<HTMLElement>('[data-enquiry-fallback]')!;
   const submit=form.querySelector<HTMLButtonElement>('[data-enquiry-submit]')!;
   const link=form.querySelector<HTMLAnchorElement>('[data-enquiry-link]')!;
-  const body=`Name: ${field('name')}\nEmail: ${field('email')}\nCompany: ${field('company')}\nBudget: ${field('budget')}\n\n${field('message')}`;
-  link.href=`mailto:studio@therandomorder.com?subject=${encodeURIComponent('Project enquiry — '+(field('company')||field('name')))}&body=${encodeURIComponent(body)}`;
+  const body=`${clientText('Name')}: ${field('name')}\n${clientText('Email')}: ${field('email')}\n${clientText('Company')}: ${field('company')}\n${clientText('Project budget')}: ${field('budget')}\n\n${field('message')}`;
+  link.href=`mailto:studio@therandomorder.com?subject=${encodeURIComponent(clientText('Project enquiry')+' — '+(field('company')||field('name')))}&body=${encodeURIComponent(body)}`;
   const show=(message:string,error=false)=>{feedback.textContent=message;feedback.dataset.error=String(error);feedback.hidden=false;feedback.focus();};
   fallback.hidden=true;
-  if(!field('name')||!field('email')||!field('message')){show('Please complete the required fields before sending.',true);return;}
+  if(!field('name')||!field('email')||!field('message')){show(clientText('Please complete the required fields before sending.'),true);return;}
   if(['localhost','127.0.0.1'].includes(location.hostname)||location.hostname.endsWith('.vercel.app')){
-   show('Please send this enquiry by email using the draft below.',true);
+   show(clientText('Please send this enquiry by email using the draft below.'),true);
    fallback.hidden=false;
    return;
   }
   submit.disabled=true;
-  submit.textContent='Sending…';
+  submit.textContent=clientText('Sending…');
   try{
    const payload=new URLSearchParams();
    data.forEach((value,key)=>payload.append(key,String(value)));
    const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:payload.toString()});
    if(!response.ok)throw new Error(`Submission failed: ${response.status}`);
    form.reset();
-   show('Thank you. Your enquiry has been submitted. We’ll reply within two business days.');
+   show(clientText('Thank you. Your enquiry has been submitted. We’ll reply within two business days.'));
   }catch{
-   show('We couldn’t submit your enquiry. Please try again or send it by email.',true);
+   show(clientText('We couldn’t submit your enquiry. Please try again or send it by email.'),true);
    fallback.hidden=false;
-  }finally{submit.disabled=false;submit.textContent='Send enquiry →';}
+  }finally{submit.disabled=false;submit.textContent=clientText('Send enquiry →');}
  });
  </script>
 </Base>

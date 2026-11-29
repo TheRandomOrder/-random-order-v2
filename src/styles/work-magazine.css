@@ -146,3 +146,374 @@ a.magazine-v2-feature:hover>span{text-decoration:underline;text-underline-offset
 @media(max-width: 639px) {
   .curated-index [data-view="visual"], .curated-index [data-view="visual"] .is-featured { grid-template-columns: 1fr; }
 }
+
+/* Bento — horizontal editorial canvas */
+
+.curated-index [data-view="bento"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-columns: clamp(280px, 30vw, 480px);
+  gap: 24px;
+  height: 72svh;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.curated-index [data-view="bento"] .work-v2-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 12px;
+  grid-column: auto;
+}
+
+.curated-index [data-view="bento"] .work-v2-card:nth-child(5n+1) {
+  grid-row: span 2;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-media {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-intro {
+  display: none;
+}
+
+/* Bento — vertical composition */
+
+.curated-index [data-view="bento"] {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: 280px;
+  grid-auto-columns: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.curated-index [data-view="bento"] .work-v2-card:nth-child(5n+1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+@media (max-width: 1024px) {
+  .curated-index [data-view="bento"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .curated-index [data-view="bento"] {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 360px;
+  }
+
+  .curated-index [data-view="bento"] .work-v2-card:nth-child(5n+1) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+/* Bento — image-first refinement */
+
+.curated-index [data-view="bento"] {
+  gap: 48px;
+  grid-auto-rows: clamp(280px, 28vw, 440px);
+  align-items: stretch;
+}
+
+.curated-index [data-view="bento"] .work-v2-card {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  align-items: stretch;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-media {
+  position: relative;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: hidden;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-media :is(img, video, picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-copy {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .curated-index [data-view="bento"] {
+    gap: 24px;
+  }
+}
+
+/* Bento — minimal project labels */
+
+.curated-index [data-view="bento"] .work-v2-card {
+  gap: 12px;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-copy {
+  display: block;
+  padding: 0;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-copy :is(h2,h4) {
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 500;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.curated-index [data-view="bento"] :is(
+  .work-v2-card-category,
+  .work-v2-card-intro,
+  .work-card-action
+) {
+  display: none;
+}
+
+/* Bento — editorial captions */
+
+.curated-index [data-view="bento"] .work-v2-card-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-copy :is(h2,h4) {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-category {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: right;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-copy {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-category {
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin: 0;
+  text-align: right;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-copy :is(h2,h4) {
+  min-width: 0;
+  margin: 0;
+}
+
+.curated-index [data-view="bento"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 48px;
+}
+
+.curated-index [data-view="bento"] .work-v2-card {
+  aspect-ratio: 1;
+  grid-column: span 1;
+  grid-row: span 1;
+}
+
+.curated-index [data-view="bento"] .work-v2-card:nth-child(5n+1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+@media (max-width: 1024px) {
+  .curated-index [data-view="bento"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .curated-index [data-view="bento"] {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .curated-index [data-view="bento"] .work-v2-card:nth-child(5n+1) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+.curated-index [data-view="bento"] .work-v2-card-copy :is(h2,h4) {
+  order: 0;
+  text-align: left;
+}
+
+.curated-index [data-view="bento"] .work-v2-card-category {
+  order: 1;
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Bento — adaptive grid completion */
+@media (min-width: 1025px) {
+  .curated-index [data-view="bento"] {
+    grid-auto-flow: row dense;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:last-child {
+    grid-row: span 1;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:last-child:nth-child(5n+1) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Bento — complete final row */
+@media (min-width: 1025px) {
+  .curated-index [data-view="bento"] {
+    grid-auto-flow: row;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+1):nth-last-child(-n+4) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+1):last-child {
+    grid-column: span 4;
+    aspect-ratio: 4 / 1;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+1):nth-last-child(2),
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+2):last-child {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+3):last-child {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Bento — complete final row */
+@media (min-width: 1025px) {
+  .curated-index [data-view="bento"] {
+    grid-auto-flow: row;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+1):nth-last-child(-n+4) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+1):last-child {
+    grid-column: span 4;
+    aspect-ratio: 4 / 1;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+1):nth-last-child(2),
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+2):last-child {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+  }
+
+  .curated-index [data-view="bento"]
+  .work-v2-card:nth-child(5n+3):last-child {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Further Work — editorial heading */
+.work-v2-further h2.work-v2-eyebrow {
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -.015em;
+}
+
+@media (max-width: 767px) {
+  .work-v2-further h2.work-v2-eyebrow {
+    font-size: 40px;
+  }
+}
+
+/* Creative Practice — typography */
+.work-v2-further h2.work-v2-eyebrow {
+  font-family: 'Big Shoulders', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.work-v2-further-grid figcaption,
+.work-v2-further-grid a span {
+  font-family: var(--font-body, sans-serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+  margin-top: 12px;
+}
+
+/* Creative Practice — card typography */
+.work-v2-further-grid figcaption,
+.work-v2-further-grid a span {
+  font-family: 'Big Shoulders', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+/* Superbalist — preserve full artwork */
+.work-v2-card[href*="superbalist"] img {
+  object-fit: contain;
+  object-position: center;
+}

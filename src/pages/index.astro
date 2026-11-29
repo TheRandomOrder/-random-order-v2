@@ -15,9 +15,17 @@ import {projects} from '../data/home';
   'publicis-machine': '/assets/home-v2/machine.png',
   'sussex': '/assets/home-v2/sussex.png',
   'ssuperlative': '/assets/covers/cover_ssuperlative.png',
-  'earnt': '/assets/covers/cover_earnt.png'
+  'earnt': '/assets/covers/cover_earnt.png',
+'hallys': '/assets/covers/cover_hallys.jpg'
 } as Record<string, string>)[project.id] ?? cover?.src} alt={cover?.alt ?? ''} sourceSet={undefined} video={undefined} />;
 })}</div><a class="eyebrow text-link" href="/work/">View all work →</a></EditorialSection>
 <StudioSections />
 <EditorialSection id="contact" class="contact" label="Start a project"><h2 class="display">Take your brand from<br/>chaos to clarity.</h2><a class="eyebrow text-link" href="/contact/">Get in touch →</a></EditorialSection>
+
+<section class="home-closing-film">
+  <video autoplay muted loop playsinline preload="metadata">
+    <source src="/assets/home-v2/home_footer.mp4" type="video/mp4" />
+  </video>
+</section>
+
 </Base>

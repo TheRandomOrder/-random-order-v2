@@ -1,3 +1,4 @@
+import { clientText } from '../i18n/client';
 const reducedMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
 const canObserve=typeof IntersectionObserver!=='undefined';
 interface Player {
@@ -73,12 +74,11 @@ document.querySelectorAll<HTMLElement>('[data-media]').forEach(container=>{
  const video=container.querySelector<HTMLVideoElement>('video');
  const button=container.querySelector<HTMLButtonElement>('.media-toggle');
  if(!video || !button)return;
- const label=button.getAttribute('aria-label')?.replace(/^Play /,'') || 'film';
  const player:Player={container,video,button,autoplay:canObserve && container.dataset.mediaAutoplay!=='manual',visible:!canObserve,ratio:0,manuallyPaused:false,blocked:false,failed:false,pending:false,update(){
   const playing=!video.paused;
   video.toggleAttribute('data-playing',!player.failed && (playing || (video.currentTime>0 && !reducedMotion?.matches)));
-  button.textContent=playing?'Pause film':'Play film';
-  button.setAttribute('aria-label',`${playing?'Pause':'Play'} ${label}`);
+  button.textContent=clientText(playing?'Pause film':'Play film');
+  button.setAttribute('aria-label',clientText(playing?'Pause film':'Play film'));
   button.setAttribute('aria-pressed',String(playing));
  }};
  players.push(player);

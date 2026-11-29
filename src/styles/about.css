@@ -56,3 +56,19 @@
 .release .about-body .btn--ghost { background: transparent; color: var(--color-ink); }
 .studio-thinking h2, .studio-faq h2 { margin-block: 12px clamp(24px, 3vw, 56px); }
 .release .about-body .studio-portraits img { height: auto; }
+
+.about-body .studio-portraits {
+  width: 100%;
+  max-width: 1344px;
+  gap: 48px;
+  left: auto;
+  transform: none;
+  margin-inline: auto;
+}
+
+@media (max-width: 767px) {
+  .about-body .studio-portraits {
+    gap: 16px;
+  }
+}
+

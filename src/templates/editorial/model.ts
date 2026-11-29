@@ -1,5 +1,5 @@
 export interface EditorialImage { src: string; alt: string; width: number; height: number }
-export type MediaHeight = 160 | 254 | 412 | 514 | 688 | 1080;
+export type MediaHeight = 160 | 254 | 412 | 514 | 668 | 688 | 1080 | 1204;
 export type Link = { label: string; href: string };
 export interface Copy {
   eyebrow?: string;

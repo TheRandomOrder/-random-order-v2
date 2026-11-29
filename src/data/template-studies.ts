@@ -33,14 +33,81 @@ export const studies: Partial<Record<string, Module[]>> = {
     ],
   }),
   hallys: [
-    { kind: 'media', height: 688, image: image('hallys-opening', 'Illustrated linework across the café frontage', 1344, 684) },
-    { kind: 'heading', eyebrow: 'Identity', heading: 'Hally’s London', role: 'display' },
-    { kind: 'mediaGrid', height: 412, weights: [1, 1], images: [
-      image('hallys-table', 'A dish on the café’s printed stationery', 653, 412),
-      image('hallys-menu', 'Illustrated Hally’s menus', 653, 412),
-    ] },
-    { kind: 'heading', eyebrow: 'Illustration', heading: 'Applications', divider: true },
-    { kind: 'media', height: 1080, image: image('hallys-poster', 'Hally’s illustrated poster in a street display', 1344, 1080) },
-    { kind: 'media', height: 688, image: image('hallys-tote', 'Illustrated Hally’s canvas tote bag', 1344, 668) },
+    {
+      kind: 'media',
+      height: 688,
+      image: { src: '/assets/covers/cover_hallys.jpg', alt: 'Hally’s Tangle artwork', width: 1344, height: 688 }
+    },
+    {
+      kind: 'splitText',
+      label: 'The Challenge',
+      copy: {
+        size: 'large',
+        body: ["Hally's has been serving its Parsons Green neighbourhood for over a decade — a cosy, welcoming café that had never quite had branding to match. Anna, the owner, wanted a fresh, elegant identity that still felt like the place regulars already loved: engaging, energetic, unmistakably itself."]
+      }
+    },
+    {
+      kind: 'mediaGrid',
+      height: 412,
+      weights: [1, 1],
+      images: [
+        { src: '/media/hallys-v2/menu-01.png', alt: 'Hally’s menu photography', width: 653, height: 412 },
+        { src: '/media/hallys-v2/menu-02.png', alt: 'Hally’s menu application', width: 653, height: 412 }
+      ]
+    },
+    {
+      kind: 'statement',
+      eyebrow: 'The Brand Story',
+      text: 'A TANGLE OF MOMENTS.'
+    },
+    {
+      kind: 'splitText',
+      label: 'The Approach',
+      copy: {
+        size: 'large',
+        body: ["The idea we landed on was a tangle of moments — every café is a quiet stage where lives briefly cross: friends meet, strangers exchange a glance, a neighbour pauses for a break, then moves on. We built a visual system around that convergence: a single wandering line, drawn loose and looping like light painting, threading through the illustrations, packaging, menus, and site. Lora, a modern serif with roots in calligraphy, gave the looseness of the hand-drawn line something to push against — refinement meeting casualness."]
+      }
+    },
+    {
+      kind: 'mediaGrid',
+      height: 412,
+      weights: [1, 1, 1],
+      images: [
+        { src: '/media/hallys-v2/gallery-01.png', alt: 'Hally’s visual exploration', width: 416, height: 412 },
+        { src: '/media/hallys-v2/gallery-02.png', alt: 'Hally’s brand composition', width: 416, height: 412 },
+        { src: '/media/hallys-v2/gallery-03.png', alt: 'Hally’s identity exploration', width: 416, height: 412 }
+      ]
+    },
+    {
+      kind: 'quote',
+      text: "“I have worked with Jason for over 10 years now; the latest project was the recent rebrand of my neighbourhood café, Hally's. The visual narrative that he landed on was perfect, unique, tasteful and bold, making us stand out across all of our channels and collateral, and which completely captured the essence of Hally's. Jason's concept extended perfectly to the website, menu and beyond. He is a brilliant illustrator too.”"
+    },
+    {
+      kind: 'media',
+      height: 1204,
+      image: { src: '/media/hallys-v2/tote-01.png', alt: 'Hally’s illustrated tote bag', width: 1344, height: 1204 }
+    },
+    {
+      kind: 'text',
+      eyebrow: 'The Identity in Use'
+    },
+    {
+      kind: 'splitText',
+      label: 'Across the Everyday',
+      copy: {
+        size: 'large',
+        body: ["From menus and posters to tote bags and the website, the illustrations carry the café’s personality into everyday use. The work gives Hally’s a recognisable language that can change with the occasion."]
+      }
+    },
+    {
+      kind: 'media',
+      height: 1080,
+      image: { src: '/media/hallys-v2/poster.png', alt: 'Hally’s illustrated poster', width: 1344, height: 1080 }
+    },
+    {
+      kind: 'media',
+      height: 668,
+      image: { src: '/media/hallys-v2/tote-02.png', alt: 'Hally’s tote bag application', width: 1344, height: 668 }
+    },
   ],
 };

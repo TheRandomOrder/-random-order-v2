@@ -8,18 +8,28 @@ const { controls, storageKey = 'ro-work-view' } = Astro.props;
 </div>
 <script>
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-work-view]')];
+  const listButton = document.querySelector<HTMLButtonElement>('[data-work-view="list"]');
+  if (listButton && document.querySelector('.curated-index')) {
+    const bento = listButton.cloneNode(true) as HTMLButtonElement;
+    bento.dataset.workView = 'bento';
+    bento.textContent = 'BENTO';
+    bento.classList.remove('is-active');
+    bento.setAttribute('aria-pressed', 'false');
+    listButton.after(bento);
+  }
+
   const index = document.querySelector<HTMLElement>('[data-work-index]');
   const key = buttons[0]?.parentElement?.dataset.storageKey ?? 'ro-work-view';
   function setView(view:string){
     if(index) index.dataset.view=view;
-    buttons.forEach(button=>{
+    document.querySelectorAll<HTMLButtonElement>('[data-work-view]').forEach(button=>{
       const active=button.dataset.workView===view;
       button.classList.toggle('is-active',active);
       button.setAttribute('aria-pressed',String(active));
     });
   }
-  try { setView(localStorage.getItem(key)==='list'?'list':'visual'); } catch {}
-  buttons.forEach(button=>button.addEventListener('click',()=>{
+  try { const saved=localStorage.getItem(key); setView(saved && ['list','visual','bento'].includes(saved) ? saved : 'visual'); } catch {}
+  document.querySelectorAll<HTMLButtonElement>('[data-work-view]').forEach(button=>button.addEventListener('click',()=>{
     const view=button.dataset.workView!;
     setView(view);
     try { localStorage.setItem(key,view); } catch {}

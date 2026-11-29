@@ -3,6 +3,12 @@ import type { MediaHeight, EditorialImage } from '../model';
 interface Props { height: MediaHeight; width?: number; bleed?: boolean; image?: EditorialImage }
 const { image, height, bleed = false, width = bleed ? 1920 : 1344 } = Astro.props;
 ---
-{image ? <img class:list={['ed-study-image', {'ed-bleed': bleed}]} {...image} loading="lazy" decoding="async" /> : <div class:list={['ed-media', { 'ed-bleed': bleed }]} style={`--ratio:${width} / ${height}`} role="img" aria-label={`Media placeholder, desktop reference height ${height} pixels`}>
+{image?.src === '/media/hallys-v2/opening.png' ?
+  <video class="hallys-opening-film"
+    autoplay muted loop playsinline
+    poster={image.src}>
+    <source src="/assets/hallys.mp4" type="video/mp4" />
+  </video>
+  : image ? <img class:list={['ed-study-image', {'ed-bleed': bleed}]} {...image} loading="lazy" decoding="async" /> : <div class:list={['ed-media', { 'ed-bleed': bleed }]} style={`--ratio:${width} / ${height}`} role="img" aria-label={`Media placeholder, desktop reference height ${height} pixels`}>
   <span aria-hidden="true">{height}</span>
 </div>}

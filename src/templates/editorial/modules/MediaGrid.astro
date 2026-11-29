@@ -1,11 +1,43 @@
 ---
 import MediaBlock from './MediaBlock.astro';
 import type { MediaHeight, EditorialImage } from '../model';
-interface Props { height: MediaHeight; weights: number[]; inset?: boolean; images?: EditorialImage[] }
+
+interface Props {
+  height: MediaHeight;
+  weights: number[];
+  inset?: boolean;
+  images?: EditorialImage[];
+}
+
 const { images, height, weights, inset = false } = Astro.props;
+
 const available = (inset ? 1336 : 1344) - 48 * (weights.length - 1);
 const total = weights.reduce((sum, weight) => sum + weight, 0);
+
+const captions = [
+  'Wandering Paths',
+  'Light Painting',
+  'A Tangle of Moments'
+];
 ---
+
 <div class:list={['ed-grid', 'ed-media-grid', { 'ed-inset': inset }]} style={`--tracks:${weights.map(w => `minmax(0,${w}fr)`).join(' ')}`}>
-  {weights.map((weight, i) => <MediaBlock image={images?.[i]} {height} width={available * weight / total} />)}
+  {weights.map((weight, i) => {
+    const image = images?.[i];
+    const rationale = image?.src.startsWith('/media/hallys-v2/gallery-');
+
+    return rationale ? (
+      <figure class="ed-rationale">
+        <div class="ed-rationale-image">
+          <MediaBlock {image} {height} width={available * weight / total} />
+          <span class="ed-rationale-symbol" aria-hidden="true">
+            {i === 2 ? '=' : '+'}
+          </span>
+        </div>
+        <figcaption class="eyebrow">{captions[i]}</figcaption>
+      </figure>
+    ) : (
+      <MediaBlock {image} {height} width={available * weight / total} />
+    );
+  })}
 </div>

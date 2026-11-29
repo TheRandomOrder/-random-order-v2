@@ -11,3 +11,27 @@ const asset=mediaId?getMedia(mediaId):undefined;
  {media && <MediaContainer hero image={asset?(asset.type==='video'?asset.poster!:asset.src):'/assets/home-v2/hero-poster.png'} video={asset?(asset.type==='video'?asset.src:undefined):'/assets/home-v2/hero.mp4'} width={asset?.width} height={asset?.height} sourceSet={asset&&asset.type==='image'?imageSourceSet(asset):undefined} alt="" label="hero film" />}
  <Container><Eyebrow>{eyebrow}</Eyebrow><h1 id="hero-title" data-editorial-reveal>{title?<>{title}{emphasis&&<em>{emphasis}</em>}</>:<>For <br class="mobile-break"/>brands <br class="mobile-break"/>with<em>Stories <br class="mobile-break"/>to tell.</em></>}</h1><p class="hero-sub">{description}</p><div class="hero-actions">{actions.map((action,i)=><>{i>0&&<span aria-hidden="true">/</span>}<a class="text-link" href={action.href}>{action.label}</a></>)}</div></Container>
 </section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const headline = document.querySelector('.home .hero h1');
+
+  if (headline && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    headline.removeAttribute('data-editorial-reveal');
+
+    gsap.to('.home .hero .wrap', {
+      y: 100,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.home .hero',
+        start: 'top top',
+        end: '+=600',
+        scrub: 0.6
+      }
+    });
+  }
+</script>

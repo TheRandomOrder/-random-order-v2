@@ -15,12 +15,18 @@ interface Props { project: ProjectRecord }
 const {project} = Astro.props;
 const modules = studies[project.id];
 const status = modules ? 'Template study' : project.id === 'bagme' ? 'Next template study' : 'Template pending';
-const header = { title: project.title, disciplines: project.disciplines, category: status, metadata: modules ? project.metadata : [] };
+const header = { title: project.title,
+  intro: project.intro, disciplines: project.disciplines, category: project.disciplines.join(' / '), metadata: modules ? project.metadata : [],
+  ...(project.id === 'hallys' ? {
+    headerMediaId: 'hallys-film',
+    headerOpacity: 0.1,
+    headerMonochrome: true
+  } : {}) };
 const cover = studyCover(project.id);
 ---
 <Base title={project.title + ' — Random Order'} description={status + ' for ' + project.title} noindex>
-  <article class="ed-study">
-    <ProjectHeader project={header} />
+  <article class="ed-study" data-project={project.id}>
+    <ProjectHeader project={header} backLink={null} />
     {modules ? <Composition {modules} /> : cover && <div class="wrap"><img class="ed-study-image" {...cover} /></div>}
     <ProjectNavigation {project} />
   </article>
