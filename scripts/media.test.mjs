@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
-import ts from 'typescript';
-const code=ts.transpileModule(fs.readFileSync(new URL('../src/scripts/media.ts',import.meta.url),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
+import {buildSync} from 'esbuild';
+const code=buildSync({entryPoints:[new URL('../src/scripts/media.ts',import.meta.url).pathname],bundle:true,write:false,format:'iife',target:'es2022'}).outputFiles[0].text;
 
 function setup({reduce=false,modes=['viewport'],observe=true}={}){
  const documentEvents=new Map(),preferenceEvents=[];
@@ -27,7 +27,7 @@ function setup({reduce=false,modes=['viewport'],observe=true}={}){
   const container={dataset:mode?{mediaAutoplay:mode}:{},querySelector:selector=>selector==='video'?video:button,getBoundingClientRect:()=>({top:10,bottom:100})};
   return{video,button,container,click:()=>listeners.click()};
  });
- const document={hidden:false,querySelectorAll:selector=>selector==='video'?allVideos:entries.map(entry=>entry.container),addEventListener(type,listener){const list=documentEvents.get(type)||[];list.push(listener);documentEvents.set(type,list);}};
+ const document={getElementById:()=>null,hidden:false,querySelectorAll:selector=>selector==='video'?allVideos:entries.map(entry=>entry.container),addEventListener(type,listener){const list=documentEvents.get(type)||[];list.push(listener);documentEvents.set(type,list);}};
  let intersection;
  const context={matchMedia:()=>preference,document,window:{innerHeight:800}};
  if(observe)context.IntersectionObserver=class{constructor(listener){intersection=listener;}observe(){}};

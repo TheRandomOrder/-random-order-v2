@@ -1,3 +1,4 @@
+import { richCopy } from './rich';
 import { parseFragment } from 'parse5';
 import { translate } from './index';
 import { localizedPath, unlocalize, type Locale } from './locales';
@@ -14,6 +15,12 @@ export function localizeMarkup(html: string, locale: Locale): string {
     const attrs: {name: string; value: string}[] = node.attrs ?? [];
     if (['script', 'style', 'svg'].includes(node.tagName) || attrs.some(a => a.name === 'data-no-translate' || a.name === 'translate' && a.value === 'no')) return;
     const loc = node.sourceCodeLocation;
+    const phrase = (n: any): string => n.nodeName === '#text' ? n.value : (n.childNodes ?? []).map(phrase).join(' ');
+    const rich = node.tagName === 'h1' ? richCopy[phrase(node).trim().replace(/\s+/g, ' ')]?.[locale] : undefined;
+    if (rich && loc?.startTag && loc?.endTag) {
+      edits.push({start:loc.startTag.endOffset, end:loc.endTag.startOffset, text:rich});
+      return;
+    }
     if (node.nodeName === '#text' && loc) {
       const text = translate(node.value, locale);
       if (text !== node.value) edits.push({start: loc.startOffset, end: loc.endOffset, text: escape(text)});

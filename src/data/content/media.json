@@ -6275,5 +6275,13 @@
       "label": "Figma Work A",
       "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ?node-id=2395-13828"
     }
+  },
+  {
+    "id": "bagmee-hero",
+    "type": "image",
+    "src": "/media/bagmee-v2/bagmee_05.png",
+    "alt": "BAGMEE campaign photography",
+    "width": 1919,
+    "height": 1102
   }
 ]

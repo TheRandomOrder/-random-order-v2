@@ -17,3 +17,10 @@ html:not([lang="en"]) .mobile-menu { overflow-y:auto; }
  html:not([lang="en"]) .hero h1 { font-size:clamp(38px,12vw,80px); }
  .mobile-menu .language-selector summary { font-size:16px; }
 }
+/* Long translated labels must be allowed to shrink inside editorial grids. */
+html:not([lang="en"]) :is(.ed-display,.ed-editorial,.ed-card,.project-navigation-title,.display,.studio-principles h3) { min-width:0; overflow-wrap:anywhere; hyphens:auto; }
+html:not([lang="en"]) .curated-intro .curated-variable { white-space:normal; }
+html:not([lang="en"]) .work-v2-view-switch { flex-wrap:wrap; white-space:normal; }
+.curated-index [data-view="bento"] .work-v2-card-copy .work-v2-card-category { min-width:0; flex-shrink:1; white-space:normal; overflow-wrap:anywhere; text-align:end; }
+html:not([lang="en"]) .release .curated-intro h1.curated-variable { flex-wrap:wrap; font-family:var(--locale-font); }
+html[dir="rtl"] .release .curated-intro h1.curated-variable { display:block; }

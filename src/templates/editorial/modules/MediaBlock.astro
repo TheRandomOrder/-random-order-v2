@@ -9,6 +9,14 @@ const { image, height, bleed = false, width = bleed ? 1920 : 1344 } = Astro.prop
     poster={image.src}>
     <source src="/assets/hallys.mp4" type="video/mp4" />
   </video>
-  : image ? <img class:list={['ed-study-image', {'ed-bleed': bleed}]} {...image} loading="lazy" decoding="async" /> : <div class:list={['ed-media', { 'ed-bleed': bleed }]} style={`--ratio:${width} / ${height}`} role="img" aria-label={`Media placeholder, desktop reference height ${height} pixels`}>
+   : image?.src.endsWith('.mp4') ?
+  <video
+    class:list={['ed-study-image', {'ed-bleed': bleed}]}
+    style={`aspect-ratio:${width} / ${height};width:100%;height:auto;object-fit:cover;`}
+    autoplay muted loop playsinline
+    aria-label={image.alt}>
+    <source src={image.src} type="video/mp4" />
+  </video>
+  : image ? <img class:list={['ed-study-image', {'ed-bleed': bleed}]} {...image} style={`aspect-ratio:${width} / ${height};width:100%;height:auto;object-fit:cover;`} loading="lazy" decoding="async" /> : <div class:list={['ed-media', { 'ed-bleed': bleed }]} style={`--ratio:${width} / ${height}`} role="img" aria-label={`Media placeholder, desktop reference height ${height} pixels`}>
   <span aria-hidden="true">{height}</span>
 </div>}

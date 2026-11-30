@@ -9,6 +9,8 @@ export function translate(text: string, locale: Locale): string {
   const key = normalize(text);
   const exact = dictionaries[key]?.[locale];
   if (exact !== undefined) return text.replace(text.trim(), exact);
+  const study = key.match(/^(Template study|Template pending|Next template study) for (.+)$/);
+  if (study) return (dictionaries['{status} for {name}']?.[locale] ?? '{status} for {name}').replace('{status}', translate(study[1], locale)).replace('{name}', study[2]);
   // Repeated metadata, accessible labels and discipline lists keep proper names intact.
   for (const [prefix, template] of [['View ', 'View {name} project'], ['Show testimonial from ', 'Show testimonial from {name}'], ['Portrait of ', 'Portrait of {name}']] as const) {
     if (key.startsWith(prefix) && (prefix !== 'View ' || key.endsWith(' project'))) {

@@ -17,6 +17,7 @@ export function unlocalize(path: string): string {
   return locale !== 'en' ? path.replace(new RegExp(`^/${locale}(?=/|$)`), '') || '/' : path;
 }
 export function localizedPath(path: string, locale: Locale): string {
-  const bare = unlocalize(path);
+  const bare = unlocalize(path).replace(/^\/404(?:\.html)?\/?$/, '/404/');
+  if (bare === '/404/' && locale === 'en') return '/404.html';
   return locale === 'en' ? bare : `/${locale}${bare.startsWith('/') ? bare : '/' + bare}`;
 }

@@ -2780,17 +2780,18 @@
   {
     "id": "bagme",
     "slug": "bagme",
-    "title": "BAGME",
+    "title": "BAGMEE",
     "presentation": "gallery",
     "mode": "visual-story",
     "classification": "archive",
     "routeEnabled": true,
     "status": "ready",
     "disciplines": [
-      "Identity",
-      "Packaging"
+      "Brand Identity",
+      "Art Direction",
+      "E-commerce"
     ],
-    "intro": "A geometric bag symbol and understated wordmark, brought together on circular tags.",
+    "intro": "From an idea to an e-commerce business.",
     "heroMediaId": "bagme-study",
     "headerHeight": 560,
     "navigation": "related",
@@ -2803,6 +2804,24 @@
         "type": "media",
         "mediaId": "bagme-study",
         "fit": "contain"
+      }
+    ],
+    "metadata": [
+      {
+        "label": "Client",
+        "value": "BAGMEE"
+      },
+      {
+        "label": "Scope",
+        "value": "Identity, Art Direction, Mobile Web, Creative Production"
+      },
+      {
+        "label": "Period",
+        "value": "c. 2016"
+      },
+      {
+        "label": "Focus",
+        "value": "From sourcing to shopping"
       }
     ]
   },

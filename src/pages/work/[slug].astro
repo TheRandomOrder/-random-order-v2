@@ -21,6 +21,9 @@ const header = { title: project.title,
     headerMediaId: 'hallys-film',
     headerOpacity: 0.1,
     headerMonochrome: true
+  } : project.id === 'bagme' ? {
+    headerMediaId: 'bagmee-hero',
+    headerOpacity: 0.35
   } : {}) };
 const cover = studyCover(project.id);
 ---

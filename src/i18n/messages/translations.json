@@ -3201,5 +3201,27 @@
     "zh": "精选作品",
     "ja": "厳選作品",
     "ar": "أعمال مختارة"
+  },
+  "{status} for {name}": {
+    "fr": "{status} pour {name}",
+    "de": "{status} für {name}",
+    "es": "{status} para {name}",
+    "nl": "{status} voor {name}",
+    "pt": "{status} para {name}",
+    "it": "{status} per {name}",
+    "zh": "{name}：{status}",
+    "ja": "{name}：{status}",
+    "ar": "{status} لـ {name}"
+  },
+  "Selected projects": {
+    "fr": "Projets sélectionnés",
+    "de": "Ausgewählte Projekte",
+    "es": "Proyectos seleccionados",
+    "nl": "Geselecteerde projecten",
+    "pt": "Projetos selecionados",
+    "it": "Progetti selezionati",
+    "zh": "精选项目",
+    "ja": "厳選したプロジェクト",
+    "ar": "مشاريع مختارة"
   }
 }
