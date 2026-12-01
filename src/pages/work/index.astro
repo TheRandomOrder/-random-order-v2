@@ -3,6 +3,8 @@ import { translator } from '../../i18n';
 import { localeFromPath } from '../../i18n/locales';
 const t = translator(Astro.url.pathname);
 const curated = t('SELECTED WORK');
+const rtl = localeFromPath(Astro.url.pathname) === 'ar';
+const words = Array.from(curated.matchAll(/\S+/gu));
 import Base from '../../layouts/Base.astro';
 import {studyCover} from '../../data/template-studies';
 import {workCards} from '../../data/work';
@@ -20,7 +22,7 @@ const intro = 'A selection of work spanning brand identity, product design, crea
 ---
 <Base title="Selected Work — Random Order" description={intro}>
   <header class="wrap curated-intro">
-    <h1 class="type-display curated-variable" aria-label={t("Selected Work")} data-no-translate>{(localeFromPath(Astro.url.pathname) === "ar" ? [curated] : [...curated]).map((letter, i) => <span aria-hidden="true" style={`--i:${i}`}>{letter}</span>)}</h1>
+    <h1 class="type-display curated-variable" aria-label={t("Selected Work")} data-no-translate>{words.map((match, index) => <>{index > 0 && " "}<span class="curated-word" aria-hidden="true">{(rtl ? [match[0]] : [...match[0]]).map((letter, i) => <span style={`--i:${match.index + i}`}>{letter}</span>)}</span></>)}</h1>
     <p class="type-body-large">{intro}</p>
   </header>
   <section id="all" class="work-v2-selected wrap curated-index" aria-label="Selected projects">

@@ -28,9 +28,6 @@
 .about-body .studio-principles p,.about-body .capability p{color:#b4b4b6}
 .about-body .capability,.about-body .page-cta{border-color:#262626}
 .about-body .page-cta .display{font-size:clamp(36px,22px + 3.5vw,68px)}
-.about-page .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:1px solid #f4f4f4;border-radius:999px;background:#f4f4f4;color:#0a0a0a;font-size:14px;font-weight:700;transition:background .2s,color .2s,transform .2s}
-.about-page .btn--ghost{background:transparent;color:#f4f4f4;border-color:#555}
-.about-page .btn:hover,.about-page .btn:focus-visible{background:#9fb1ff;color:#0a0a0a;transform:translateY(-2px)}
 @media(min-width:768px) and (prefers-reduced-motion:no-preference){.about-hero{position:sticky;top:0}}
 @media(max-width:767px){
  .about-hero{padding-top:136px;min-height:100svh}
@@ -49,11 +46,9 @@
 .release .about-hero .eyebrow { color: #182a86; }
 .release .about-hero em { display: inline-block; }
 .release .about-lead { max-width: 885px; color: inherit; }
-.release .about-body { background: white; color: var(--color-ink); }
-.release .about-body .eyebrow { color: #2e42e0; }
+.release .about-body { background: var(--color-bg); color: var(--color-ink); }
+.release .about-body .eyebrow { color: var(--color-accent); }
 .release .about-body .studio-principles p, .release .about-body .capability p { color: var(--color-ink-soft); }
-.release .about-body .btn { color: white; background: var(--color-ink); }
-.release .about-body .btn--ghost { background: transparent; color: var(--color-ink); }
 .studio-thinking h2, .studio-faq h2 { margin-block: 12px clamp(24px, 3vw, 56px); }
 .release .about-body .studio-portraits img { height: auto; }
 

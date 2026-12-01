@@ -13,7 +13,7 @@ import ProjectNavigation from './modules/ProjectNavigation.astro';
 interface Props { modules: Module[] }
 const { modules } = Astro.props;
 ---
-<div class="ed-flow">
+<div data-theme="light" class="ed-flow">
   {modules.map(module => {
     switch (module.kind) {
       case 'heading': return <EditorialHeading {...module} />;

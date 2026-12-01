@@ -3,3 +3,22 @@ interface Props { href:string; ghost?:boolean }
 const { href,ghost=false }=Astro.props;
 ---
 <a href={href} class:list={['btn',{'btn--ghost':ghost}]}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px 28px;
+    border: 1px solid var(--color-ink);
+    border-radius: 999px;
+    color: var(--color-bg);
+    background: var(--color-ink);
+    font-weight: 700;
+    font-size: 14px;
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .btn--ghost { background: transparent; color: var(--color-ink); border-color: var(--color-field-border); }
+  .btn:is(:hover, :focus-visible) { background: var(--color-accent); color: var(--color-bg); transform: translateY(-2px); }
+</style>
