@@ -27,6 +27,7 @@
 .release .type-display,
 .release.home .hero h1,
 .release .hero h1,
+.release .project-header h1,
 .release .about-hero h1,
 .release .magazine-v2-intro h1 {
   font: 700 var(--size-display)/1 var(--font-display);
@@ -35,8 +36,7 @@
 
 .release .type-h1,
 .release.home .display,
-.release .display,
-.release .project-header h1 {
+.release .display {
   font: 700 var(--size-h1)/var(--leading-h1) var(--font-display);
   letter-spacing: 0;
 }
@@ -110,6 +110,22 @@
   letter-spacing: 0;
 }
 
+.release .hero h1 { max-inline-size: 100%; overflow-wrap: anywhere; }
+
+/* Match the visible caps of the two faces on their shared baseline. */
+.release .hero h1 .hero-heading-secondary {
+  font-size: inherit;
+  line-height: inherit;
+}
+@media (min-width: 768px) {
+  .release .hero h1 .hero-heading-secondary {
+    display: inline;
+    font-size: calc(1em * 121 / 108);
+    line-height: 0;
+    vertical-align: baseline;
+  }
+}
+
 .release .type-numerical,
 .release.home .trusted .trusted-lower .trusted-statistics-list dd {
   font: 600 var(--size-numerical)/1 var(--font-mono);
@@ -122,6 +138,7 @@
 }
 .release.home .featured-project .media-container { aspect-ratio: var(--featured-ratio); }
 .release .mobile-menu a, .release .logo { font-weight: 700; }
+.release .hero .eyebrow { color: var(--color-accent); }
 
 .release .ed-study-image { display: block; width: 100%; height: auto; background: #b5c0cf; }
 .release .study-placeholder { display: block; background: #b5c0cf; aspect-ratio: var(--placeholder-ratio, 4/3); }

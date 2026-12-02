@@ -1,0 +1,84 @@
+---
+interface Props {
+  colours: { hex: string; name: string; pantone: string }[];
+}
+
+const { colours } = Astro.props;
+---
+
+<div class="case-hue-wrap ed-bleed">
+  <div class="case-hue-pin">
+    {colours.map(colour => (
+      <div class="chp-band"
+        data-hex={colour.hex}
+        data-name={colour.name}
+        data-pantone={colour.pantone}
+        style={`background:${colour.hex}`}>
+        <span class="chp-fallback">
+          {colour.name} · {colour.hex}
+        </span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { initHueShiftPalette } from '../scripts/colour-palette.js';
+  initHueShiftPalette();
+</script>
+
+<style is:global>
+.case-hue-wrap {
+  width: 100%;
+
+
+
+
+  height: 400vh;
+  position: relative;
+}
+.case-hue-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.chp-band { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: flex-start; }
+.chp-label { text-align: left; padding: var(--space-lg) var(--space-md); transition: opacity 0.3s ease, color 0.3s ease; }
+.chp-name {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+  line-height: 1.1;
+}
+.chp-details {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+  letter-spacing: 0.02em;
+}
+.chp-details p { margin-top: 0.3rem; }
+.chp-details span { opacity: 0.6; margin-right: 0.4em; text-transform: uppercase; }
+.chp-pantone-note {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  font-size: 0.6rem;
+  opacity: 0.5;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+
+.case-hue-wrap:not(.is-animated) {
+  height: auto;
+}
+.case-hue-wrap:not(.is-animated) .case-hue-pin {
+  position: relative;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.case-hue-wrap:not(.is-animated) .chp-band {
+  position: relative;
+  min-height: 180px;
+}
+.is-animated .chp-fallback {
+  display: none;
+}
+</style>

@@ -1,0 +1,91 @@
+---
+interface Props {
+  font: string;
+  sample: string;
+  alphabet: string;
+  quote: string;
+}
+const { font, sample, alphabet, quote } = Astro.props;
+---
+        <div class="case-type" style={`--specimen-font:${font}, serif`}>
+          <div class="case-type-content">
+            <p class="case-type-meta">Typography — {font}</p>
+            <p class="case-type-sample">{sample}</p>
+            <p class="case-type-alphabet">{alphabet}</p>
+            <p class="case-type-quote">{quote}</p>
+          </div>
+          <p class="case-type-aa" aria-hidden="true" style="font-family:var(--specimen-font); font-style:italic;">Aa</p>
+        </div>
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+.case-type {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-lg);
+
+  padding: var(--space-xl) var(--space-lg) calc(var(--space-xl) * 1.1);
+  background: var(--color-bg-alt);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.case-type-content { flex: 1 1 auto; min-width: 0; }
+/* A big specimen glyph filling the empty space to the right of the text
+   block — font-family is set inline per project to match that project's
+   own specimen typeface. */
+.case-type-aa {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-inline: var(--space-sm);
+  font-size: clamp(8rem, 28vw, 24rem);
+  line-height: 1;
+  color: var(--color-ink);
+  opacity: 0.08;
+}
+@media (max-width: 56rem) {
+  .case-type { flex-direction: column; }
+  .case-type-aa { display: none; }
+}
+.case-type-meta {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: var(--size-label);
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  margin-bottom: 1.75rem;
+}
+.case-type-sample {
+  font-family: var(--specimen-font);
+  font-size: clamp(1.5rem, 3.6vw, 2.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  max-width: 22ch;
+  margin-bottom: var(--space-lg);
+}
+.case-type-alphabet {
+  font-family: var(--specimen-font);
+  font-size: clamp(0.8rem, 1.35vw, 1rem);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  word-spacing: 0.2em;
+}
+.case-type-quote {
+  font-family: var(--specimen-font);
+  font-style: italic;
+  font-size: var(--size-body-large);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  max-width: 36rem;
+}
+
+
+</style>

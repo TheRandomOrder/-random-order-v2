@@ -1,14 +1,14 @@
 ---
 import {getProject, getRelatedProjects, projectHref, workIndexProjects, type ProjectRecord} from '../../data/projects';
-interface Props { project: ProjectRecord }
-const {project} = Astro.props;
+interface Props { project: ProjectRecord; relatedOnly?: boolean }
+const {project, relatedOnly = false} = Astro.props;
 const index = workIndexProjects.findIndex(item => item.id === project.id);
 const related = getRelatedProjects(project)[0];
 const previous = project.legacyNavigation ? getProject(project.legacyNavigation.previous ?? '') : index > 0 ? workIndexProjects[index - 1] : undefined;
 const next = project.legacyNavigation ? getProject(project.legacyNavigation.next ?? '') : index >= 0 ? workIndexProjects[index + 1] : undefined;
 ---
 <nav class="project-navigation wrap" aria-label="Project navigation">
-  {previous && <a class="project-navigation-item" href={`/work/${previous.slug}/`}><span class="eyebrow">Previous project</span><span class="project-navigation-title">{previous.title}</span></a>}
+  {!relatedOnly && previous && <a class="project-navigation-item" href={`/work/${previous.slug}/`}><span class="eyebrow">Previous project</span><span class="project-navigation-title">{previous.title}</span></a>}
   <a class="project-navigation-item" href="/work/"><span class="eyebrow">Project index</span><span class="project-navigation-title">Back to work</span></a>
-  {project.navigation === 'related' && related ? <a class="project-navigation-item" href={projectHref(related)}><span class="eyebrow">Related project</span><span class="project-navigation-title">{related.title}</span></a> : next && <a class="project-navigation-item" href={`/work/${next.slug}/`}><span class="eyebrow">Next project</span><span class="project-navigation-title">{next.title}</span></a>}
+  {(relatedOnly || project.navigation === 'related') && related ? <a class="project-navigation-item" href={projectHref(related)}><span class="eyebrow">Related project</span><span class="project-navigation-title">{related.title}</span></a> : next && <a class="project-navigation-item" href={`/work/${next.slug}/`}><span class="eyebrow">Next project</span><span class="project-navigation-title">{next.title}</span></a>}
 </nav>

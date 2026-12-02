@@ -1,4 +1,26 @@
 {
+  "BRANDS WE’VE": {
+    "fr": "Des marques que nous",
+    "de": "Marken, die wir",
+    "es": "Marcas que hemos",
+    "nl": "Merken die we",
+    "pt": "Marcas que",
+    "it": "Brand che abbiamo",
+    "zh": "我们近期打造的",
+    "ja": "私たちが最近",
+    "ar": "علامات تجارية"
+  },
+  "BUILT LATELY": {
+    "fr": "avons créées récemment",
+    "de": "in letzter Zeit aufgebaut haben",
+    "es": "creado últimamente",
+    "nl": "onlangs hebben opgebouwd",
+    "pt": "criámos recentemente",
+    "it": "creato di recente",
+    "zh": "品牌",
+    "ja": "手がけたブランド",
+    "ar": "بنيناها مؤخرًا"
+  },
   "Skip to content": {
     "fr": "Aller au contenu",
     "de": "Zum Inhalt springen",

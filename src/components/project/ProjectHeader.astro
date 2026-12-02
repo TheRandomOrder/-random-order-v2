@@ -10,18 +10,17 @@ type HeaderContent = Pick<ProjectRecord,
 interface Props { project: HeaderContent; backLink?: { href: string; label: string } | null }
 const {project, backLink = {href: '/work/', label: '← Back to work'}} = Astro.props;
 const background = project.headerMediaId ? getMedia(project.headerMediaId) : undefined;
-const metadata = project.metadata ?? [
-  ...(project.client ? [{label:'Client', value:project.client}] : []),
-  ...(project.year ? [{label:'Year', value:String(project.year)}] : []),
-  ...(project.disciplines.length ? [{label:'Scope', value:project.disciplines.join(', ')}] : []),
-];
+const metadata = [...(project.metadata ?? [])];
+if (project.client && !metadata.some(item => item.label.toLowerCase() === 'client')) metadata.push({label:'Client', value:project.client});
+if (project.year && !metadata.some(item => item.label.toLowerCase() === 'year')) metadata.push({label:'Year', value:String(project.year)});
+if (project.disciplines.length && !metadata.some(item => ['scope', 'disciplines'].includes(item.label.toLowerCase()))) metadata.push({label:'Scope', value:project.disciplines.join(', ')});
 ---
 <header data-theme="dark" data-entrance class:list={['project-header', `project-header-${project.headerStyle ?? 'plain'}`, {'project-header-large-title':project.headerTitleScale === 'large'}]}>
   {background && (background.type === 'video' ? <video class="project-header-background" style={`object-position:${background.position ?? 'center'};${project.headerOpacity !== undefined ? `opacity:${project.headerOpacity};` : ''}${project.headerMonochrome ? 'filter:grayscale(1);' : ''}`} src={background.src} poster={background.poster} autoplay muted loop playsinline aria-hidden="true" preload="metadata" /> : <img class="project-header-background" style={`object-position:${background.position ?? 'center'};${project.headerOpacity !== undefined ? `opacity:${project.headerOpacity};` : ''}${project.headerMonochrome ? 'filter:grayscale(1);' : ''}`} src={background.src} srcset={imageSourceSet(background)} sizes="100vw" alt="" width={background.width} height={background.height} fetchpriority="high" decoding="async" />)}
   <Container>
     <div class="project-header-body">
       {backLink && <a class="project-back eyebrow" href={backLink.href}>{backLink.label}</a>}
-      {(project.category || project.disciplines.length > 0) && <Eyebrow>{project.category ?? project.disciplines.join(' · ')}</Eyebrow>}
+      {(project.disciplines[0] || project.category) && <Eyebrow>{project.disciplines[0] ?? project.category}</Eyebrow>}
       <h1>{project.title}</h1>
       {project.intro && <p class="project-intro">{project.intro}</p>}
       {metadata.length > 0 && <dl class="project-metadata">{metadata.map(item => <div><dt class="eyebrow">{item.label}</dt><dd>{item.value}</dd></div>)}</dl>}

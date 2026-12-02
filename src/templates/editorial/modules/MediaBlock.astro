@@ -1,10 +1,11 @@
 ---
 import type { MediaHeight, EditorialImage } from '../model';
-interface Props { height: MediaHeight; width?: number; bleed?: boolean; image?: EditorialImage }
-const { image, height, bleed = false, width = bleed ? 1920 : 1344 } = Astro.props;
+interface Props { fit?: 'cover' | 'contain'; label?: string; height: MediaHeight; mobileHeight?: number; width?: number; bleed?: boolean; image?: EditorialImage }
+const { label, fit = "cover", image, height, mobileHeight, bleed = false, width = bleed ? 1920 : 1344 } = Astro.props;
+const slotId = label?.split(" / ")[0];
 ---
 {image?.src === '/media/hallys-v2/opening.png' ?
-  <video class="hallys-opening-film"
+  <video class="hallys-opening-film" data-slot={slotId}
     autoplay muted loop playsinline
     poster={image.src}>
     <source src="/assets/hallys.mp4" type="video/mp4" />
@@ -12,11 +13,12 @@ const { image, height, bleed = false, width = bleed ? 1920 : 1344 } = Astro.prop
    : image?.src.endsWith('.mp4') ?
   <video
     class:list={['ed-study-image', {'ed-bleed': bleed}]}
-    style={`aspect-ratio:${width} / ${height};width:100%;height:auto;object-fit:cover;`}
+    style={`aspect-ratio:${width} / ${height};width:100%;height:auto;object-fit:${fit};`}
+    data-slot={slotId}
     autoplay muted loop playsinline
     aria-label={image.alt}>
     <source src={image.src} type="video/mp4" />
   </video>
-  : image ? <img class:list={['ed-study-image', {'ed-bleed': bleed}]} {...image} style={`aspect-ratio:${width} / ${height};width:100%;height:auto;object-fit:cover;`} loading="lazy" decoding="async" /> : <div class:list={['ed-media', { 'ed-bleed': bleed }]} style={`--ratio:${width} / ${height}`} role="img" aria-label={`Media placeholder, desktop reference height ${height} pixels`}>
-  <span aria-hidden="true">{height}</span>
+  : image ? <img class:list={['ed-study-image', {'ed-bleed': bleed}]} data-slot={slotId} src={image.src} alt={image.alt} width={image.width} height={image.height} style={`aspect-ratio:${width} / ${height};width:100%;height:auto;object-fit:${fit};`} loading="lazy" decoding="async" /> : <div class:list={['ed-media', { 'ed-bleed': bleed }]} style={`--ratio:${width} / ${height}${mobileHeight ? `;--mobile-media-ratio:${bleed ? 390 : 350} / ${mobileHeight}` : ""}`} role="img" data-slot={slotId} aria-label={label ?? `Media placeholder, desktop reference height ${height} pixels`}>
+  <span aria-hidden="true">{label ?? height}</span>
 </div>}

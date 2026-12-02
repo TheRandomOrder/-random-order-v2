@@ -1,10 +1,5 @@
 ---
-import { translator } from '../../i18n';
-import { localeFromPath } from '../../i18n/locales';
-const t = translator(Astro.url.pathname);
-const curated = t('SELECTED WORK');
-const rtl = localeFromPath(Astro.url.pathname) === 'ar';
-const words = Array.from(curated.matchAll(/\S+/gu));
+import Hero from '../../components/Hero.astro';
 import Base from '../../layouts/Base.astro';
 import {studyCover} from '../../data/template-studies';
 import {workCards} from '../../data/work';
@@ -21,15 +16,28 @@ const collection = [
 const intro = 'A selection of work spanning brand identity, product design, creative direction, visual systems and experimentation. Different disciplines, approaches and scales, connected by a shared commitment to original thinking, thoughtful execution and the craft of making.';
 ---
 <Base title="Selected Work — Random Order" description={intro}>
-  <header class="wrap curated-intro">
-    <h1 class="type-display curated-variable" aria-label={t("Selected Work")} data-no-translate>{words.map((match, index) => <>{index > 0 && " "}<span class="curated-word" aria-hidden="true">{(rtl ? [match[0]] : [...match[0]]).map((letter, i) => <span style={`--i:${match.index + i}`}>{letter}</span>)}</span></>)}</h1>
-    <p class="type-body-large">{intro}</p>
-  </header>
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      try {
+        if (sessionStorage.getItem('ro-work-return')) root.dataset.workRestoring = '';
+        const view = localStorage.getItem('ro-work-view');
+        if (['visual', 'list', 'bento'].includes(view)) root.dataset.workView = view;
+      } catch {}
+    })();
+  </script>
+  <Hero id="work-hero" title="BRANDS WE’VE" secondary="BUILT LATELY" description={intro} theme="light" media={false} eyebrow="WORK" actions={[]} />
   <section id="all" class="work-v2-selected wrap curated-index" aria-label="Selected projects">
     <div class="work-v2-index-header">
       <WorkViewSwitch controls="work-v2-visual" />
     </div>
     <div class="work-v2-cards" id="work-v2-visual" data-work-index data-view="visual">
+      <script is:inline>
+        const workIndex = document.currentScript.parentElement;
+        const savedView = document.documentElement.dataset.workView;
+        if (savedView) workIndex.dataset.view = savedView;
+        document.currentScript.remove();
+      </script>
       {collection.map(card => (
         <WorkIndexCard card={{...card, image: studyCover(card.id)?.src ?? card.image}} level="h2" />
       ))}
@@ -48,6 +56,42 @@ const intro = 'A selection of work spanning brand identity, product design, crea
 <script>
   import { clientText } from '../../i18n/client';
   const index = document.querySelector<HTMLElement>('[data-work-index]');
+  const root = document.documentElement;
+  const work = document.querySelector<HTMLElement>('.curated-index');
+
+  document.querySelector('main')?.addEventListener('click', event => {
+    if (!(event instanceof MouseEvent) || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
+    if (!work || !link || link.target || link.origin !== location.origin || !/^\/(?:[^/]+\/)?work\/[^/]+\/?$/.test(link.pathname)) return;
+    try {
+      sessionStorage.setItem('ro-work-return', JSON.stringify({
+        page: location.pathname,
+        offset: -work.getBoundingClientRect().top,
+        horizontal: index?.scrollLeft ?? 0,
+      }));
+    } catch {}
+  });
+
+  function restoreWorkPosition() {
+    try {
+      const saved = sessionStorage.getItem('ro-work-return');
+      if (!saved || !work) return;
+      const position = JSON.parse(saved);
+      if (position.page !== location.pathname) return;
+      sessionStorage.removeItem('ro-work-return');
+      if (index) index.scrollLeft = position.horizontal;
+      window.scrollTo({ top: window.scrollY + work.getBoundingClientRect().top + position.offset, behavior: 'instant' });
+    } catch {
+    } finally {
+      delete root.dataset.workRestoring;
+    }
+  }
+
+  restoreWorkPosition();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreWorkPosition();
+  });
+
   const cursor=document.createElement('span');
   cursor.className='work-v2-card-cursor';
   cursor.innerHTML='<strong></strong><span></span>';

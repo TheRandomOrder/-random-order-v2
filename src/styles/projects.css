@@ -13,6 +13,19 @@
 
 .project-header-body>p.eyebrow{min-height:21px;color:#b4b4b6}
 
+/* Shared Case Meta has a single continuous rule at each edge. */
+.project-metadata {
+  border-block: 1px solid var(--color-border);
+  padding-block: 32px;
+}
+.project-metadata > div { border: 0; padding: 0; min-width: 0; }
+.project-header .project-intro,
+.project-header .project-metadata dd {
+  color: var(--color-ink-soft);
+  font-weight: 300;
+}
+.project-header .project-metadata dt { color: var(--color-ink-soft); }
+
 .project-gallery-wide{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:96px}.project-gallery-wide .project-gallery-item{grid-column:auto}
 @media(max-width:767px){.project-editorial{padding-top:min(var(--editorial-top,0px),56px)}.project-gallery-wide{grid-template-columns:1fr;gap:24px}}
 

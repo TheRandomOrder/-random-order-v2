@@ -1,5 +1,5 @@
 export interface EditorialImage { src: string; alt: string; width: number; height: number }
-export type MediaHeight = 160 | 254 | 412 | 514 | 668 | 688 | 1080 | 1204;
+export type MediaHeight = 160 | 254 | 412 | 514 | 668 | 688 | 600 | 1080 | 1073 | 1204;
 export type Link = { label: string; href: string };
 export interface Copy {
   eyebrow?: string;
@@ -19,13 +19,16 @@ export interface Heading {
 export interface RelatedCard { title: string; tags: string; href?: string }
 
 export type Module =
+  | { kind: 'illustrationGrid'; images: EditorialImage[] }
+  | { kind: 'typeSpecimen'; font: string; sample: string; alphabet: string; quote: string }
+  | { kind: 'colourPalette'; colours: { hex: string; name: string; pantone: string }[] }
   | ({ kind: 'heading' } & Heading)
   | ({ kind: 'text' } & Copy)
   | { kind: 'textGrid'; eyebrow?: string; columns: 1 | 2 | 3 | 4; items: Copy[] }
   | { kind: 'splitText'; label: string; copy: Copy }
-  | { kind: 'media'; height: MediaHeight; bleed?: boolean; image?: EditorialImage }
-  | { kind: 'mediaGrid'; height: MediaHeight; weights: number[]; inset?: boolean; images?: EditorialImage[] }
+  | { kind: 'media'; height: MediaHeight; bleed?: boolean; label?: string; mobileHeight?: number; fit?: 'cover' | 'contain'; image?: EditorialImage }
+  | { kind: 'mediaGrid'; height: MediaHeight; weights: number[]; inset?: boolean; slotLabels?: string[]; mobileHeight?: number; images?: EditorialImage[] }
   | { kind: 'mediaStack'; heights: MediaHeight[]; compact?: boolean; images?: EditorialImage[] }
   | { kind: 'statement'; eyebrow?: string; text: string }
-  | { kind: 'quote'; text: string; attribution?: string }
+  | { kind: 'quote'; text: string; attribution?: string; width?: number; position?: 'start' | 'center' | 'end'; align?: 'start' | 'center' | 'end' }
   | { kind: 'navigation'; heading: string; cards: RelatedCard[]; back: Link };

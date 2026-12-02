@@ -28,8 +28,8 @@
 /* One step is 0 at 390px and 1px at 1920px, relative to the reader's font size. */
 :root {
   --viewport-step: clamp(0rem, (100vw - 24.375rem) / 1530, .0625rem);
-  --size-display: calc(4rem + 68 * var(--viewport-step));
-  --size-h1: calc(3rem + 40 * var(--viewport-step));
+  --size-display: calc(4rem + 44 * var(--viewport-step));
+  --size-h1: calc(3rem + 32 * var(--viewport-step));
   --size-h2: calc(2.75rem + 24 * var(--viewport-step));
   --size-h3: calc(2rem + 12 * var(--viewport-step));
   --size-h4: 1.625rem;
@@ -40,7 +40,7 @@
   --size-editorial: calc(2rem + 16 * var(--viewport-step));
   --size-numerical: 5.5rem;
   --size-editorial-display: var(--size-display);
-  --leading-h1: calc(3.25rem + 36 * var(--viewport-step));
+  --leading-h1: calc(3.25rem + 28 * var(--viewport-step));
   --leading-h2: calc(3rem + 23.4 * var(--viewport-step));
   --leading-h3: calc(2.25rem + 12 * var(--viewport-step));
   --leading-h4: 1.75rem;
@@ -84,6 +84,6 @@
   --color-ink-faint: #818183;
   --color-accent: #6e85ff;
   --color-accent-soft: #9fb1ff;
-  --color-border: #262626;
+  --color-border: #2c2c2c;
   --color-field-border: #616163;
 }

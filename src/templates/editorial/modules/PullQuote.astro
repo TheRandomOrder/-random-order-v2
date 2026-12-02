@@ -1,5 +1,6 @@
 ---
-interface Props { text: string; attribution?: string }
-const { text, attribution } = Astro.props;
+import type { Module } from '../model';
+type Props = Omit<Extract<Module, { kind: 'quote' }>, 'kind'>;
+const { text, attribution, width, position, align } = Astro.props;
 ---
-<figure class="ed-quote"><blockquote>{text}</blockquote>{attribution && <figcaption class="eyebrow">{attribution}</figcaption>}</figure>
+<figure class="ed-quote" data-position={position} style={width ? `--quote-width:${width}px` : undefined}><blockquote style={align ? `text-align:${align}` : undefined}>{text}</blockquote>{attribution && <figcaption class="eyebrow">{attribution}</figcaption>}</figure>

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import ProjectHeader from '../../components/project/ProjectHeader.astro';
 import ProjectNavigation from '../../components/project/ProjectNavigation.astro';
 import Composition from '../../templates/editorial/Composition.astro';
+import { templateA } from '../../data/template-a';
 import { studies, studyCover } from '../../data/template-studies';
 import '../../styles/projects.css';
 import '../../templates/editorial/study.css';
@@ -13,24 +14,20 @@ export function getStaticPaths() {
 }
 interface Props { project: ProjectRecord }
 const {project} = Astro.props;
-const modules = studies[project.id];
-const status = modules ? 'Template study' : project.id === 'bagme' ? 'Next template study' : 'Template pending';
-const header = { title: project.title,
-  intro: project.intro, disciplines: project.disciplines, category: project.disciplines.join(' / '), metadata: modules ? project.metadata : [],
-  ...(project.id === 'hallys' ? {
-    headerMediaId: 'hallys-film',
-    headerOpacity: 0.1,
-    headerMonochrome: true
-  } : project.id === 'bagme' ? {
-    headerMediaId: 'bagmee-hero',
-    headerOpacity: 0.35
-  } : {}) };
+const template = templateA[project.id];
+const modules = template?.modules ?? studies[project.id];
+const status = modules ? 'Template study' : 'Template pending';
+const header = {
+  title: project.title, intro: project.intro, disciplines: project.disciplines,
+  category: project.category, metadata: project.metadata,
+  ...template?.header,
+};
 const cover = studyCover(project.id);
 ---
 <Base title={project.title + ' — Random Order'} description={status + ' for ' + project.title} noindex>
-  <article class="ed-study" data-project={project.id}>
+  <article class:list={['ed-study', { 'ed-reference-grid': template?.referenceGrid }]} data-project={project.id}>
     <ProjectHeader project={header} backLink={null} />
     {modules ? <Composition {modules} /> : cover && <div class="wrap"><img class="ed-study-image" {...cover} /></div>}
-    <ProjectNavigation {project} />
+    <ProjectNavigation relatedOnly={template?.relatedOnly} {project} />
   </article>
 </Base>

@@ -1,6 +1,9 @@
 ---
 import type { Module } from './model';
 import EditorialHeading from './modules/EditorialHeading.astro';
+import ColourPalette from './modules/ColourPalette.astro';
+import TypeSpecimen from './modules/TypeSpecimen.astro';
+import IllustrationGrid from './modules/IllustrationGrid.astro';
 import TextBlock from './modules/TextBlock.astro';
 import TextGrid from './modules/TextGrid.astro';
 import SplitText from './modules/SplitText.astro';
@@ -16,6 +19,9 @@ const { modules } = Astro.props;
 <div data-theme="light" class="ed-flow">
   {modules.map(module => {
     switch (module.kind) {
+      case 'colourPalette': return <ColourPalette {...module} />;
+      case 'typeSpecimen': return <TypeSpecimen {...module} />;
+      case 'illustrationGrid': return <IllustrationGrid {...module} />;
       case 'heading': return <EditorialHeading {...module} />;
       case 'text': return <div class="ed-text-pad"><TextBlock {...module} /></div>;
       case 'textGrid': return <TextGrid {...module} />;

@@ -26,7 +26,6 @@
 .ed-study .project-header-body { gap: clamp(1.25rem, 1.67vw, 2rem); }
 .ed-study .project-header h1 {
   min-height: 0;
-  font: 700 var(--size-h1)/var(--leading-h1) var(--font-display);
 }
 .ed-study .project-intro { min-height: 0; }
 .ed-study .project-metadata { margin-top: var(--module-gap); }
@@ -311,6 +310,27 @@
 }
 
 
+/* Optional dimensions from the desktop and mobile template controls. */
+@media (min-width: 768px) {
+  .ed-reference-grid .ed-split {
+    grid-template-columns: minmax(0, 416fr) minmax(0, 880fr);
+  }
+}
+@media (max-width: 767px) {
+  .ed-reference-grid {
+    --gutter: var(--space-20);
+    --page-margin: var(--gutter);
+  }
+  .ed-reference-grid .ed-split { gap: var(--space-32); }
+}
+
+.ed-study .ed-quote { max-width: var(--quote-width, none); }
+.ed-study .ed-quote[data-position="center"] { margin-inline: auto; }
+.ed-study .ed-quote[data-position="end"] { margin-inline-start: auto; }
+@media (max-width: 600px) {
+  .ed-flow .ed-media[style*="--mobile-media-ratio"] { aspect-ratio: var(--mobile-media-ratio); }
+}
+
 /* Shared editorial vertical rhythm */
 
 .ed-flow > * + * {
@@ -349,3 +369,9 @@
   object-fit: cover;
 }
 
+
+.ed-media[data-slot] { font: 700 var(--size-label)/1.6 var(--font-sans); }
+@media (max-width: 600px) {
+  .ed-media-grid .ed-media[data-slot] { aspect-ratio: var(--mobile-media-ratio, 350 / 223); }
+  .ed-study img[src="/assets/projects/marks/hallys.webp"] { aspect-ratio: 350 / 180 !important; }
+}

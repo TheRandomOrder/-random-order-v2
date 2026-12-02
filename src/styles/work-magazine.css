@@ -517,3 +517,20 @@ a.magazine-v2-feature:hover>span{text-decoration:underline;text-underline-offset
   object-fit: contain;
   object-position: center;
 }
+
+/* Preserve the editorial heading position while letting the copy set the height. */
+#work-hero {
+  height: auto;
+  min-height: 0;
+  padding-block: 307px var(--space-48);
+}
+#work-hero .hero-sub { max-width: 885px; }
+html[data-work-restoring] main:has(#work-hero) { visibility: hidden; }
+
+@media (max-width: 767px) {
+  .release #work-hero h1 { font-size: min(var(--size-display), 12vw); }
+  #work-hero {
+    margin-block-start: var(--space-96);
+    padding-block: 199px var(--space-32);
+  }
+}
