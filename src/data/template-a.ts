@@ -1,5 +1,6 @@
 import type { ProjectRecord } from './projects';
 import { studies } from './template-studies';
+import { superbalistModules } from './superbalist-template';
 import type { Module } from '../templates/editorial/model';
 
 interface TemplateAContent {
@@ -11,6 +12,21 @@ interface TemplateAContent {
 
 // Ordered content controls for the shared case study renderer.
 export const templateA: Partial<Record<string, TemplateAContent>> = {
+  superbalist: {
+    referenceGrid: true,
+    header: {
+      intro: 'Six years inside a store that never stopped changing — shaping the product, systems and principles behind Superbalist across web, iOS and Android.',
+      disciplines: ['Digital Product'],
+      metadata: [
+        { label: 'Client', value: 'Superbalist' },
+        { label: 'Scope', value: 'Product Design, UX, Design Systems, iOS, Android, Visual Direction' },
+        { label: 'Based', value: 'South Africa' },
+        { label: 'Relationship', value: '6 Years' },
+      ],
+    },
+    modules: superbalistModules,
+    relatedOnly: true,
+  },
   hallys: {
     header: { headerMediaId: 'hallys-film', headerOpacity: 0.1, headerMonochrome: true },
     modules: studies.hallys!,

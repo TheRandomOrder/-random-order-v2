@@ -329,6 +329,7 @@
 .ed-study .ed-quote[data-position="end"] { margin-inline-start: auto; }
 @media (max-width: 600px) {
   .ed-flow .ed-media[style*="--mobile-media-ratio"] { aspect-ratio: var(--mobile-media-ratio); }
+  .ed-flow .ed-study-image[style*="--mobile-media-ratio"] { --asset-media-ratio: var(--mobile-media-ratio); }
 }
 
 /* Shared editorial vertical rhythm */

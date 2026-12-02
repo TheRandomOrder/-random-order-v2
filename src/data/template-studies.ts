@@ -1,5 +1,4 @@
 import { getMedia } from './media';
-import { superbalistComposition } from '../templates/editorial/superbalist';
 // Artwork rendered from the V2.2 Figma Templates frames. No legacy media fallback.
 import type { EditorialImage, Module } from '../templates/editorial/model';
 
@@ -15,34 +14,6 @@ const covers: Partial<Record<string, EditorialImage>> = {
 export const studyCover = (id: string) => covers[id];
 
 export const studies: Partial<Record<string, Module[]>> = {
-  superbalist: superbalistComposition({
-    opening: image('superbalist-opening', 'Fashion and beauty screens on an orange field', 1344, 482),
-    openingPanels: [
-      image('superbalist-panel-1', 'Purple shopping interface on a pink field', 416, 413),
-      image('superbalist-panel-2', 'White interface symbols on black', 416, 413),
-      image('superbalist-panel-3', 'Fashion and beauty interfaces side by side', 416, 413),
-    ],
-    pairedFields: [
-      {
-        src: '/media/superbalist-v2/superbalist_2.png',
-        alt: 'Construction of the letter S',
-        width: 1344,
-        height: 412,
-      },
-      {
-        src: '/media/superbalist-v2/superbalist_1.mp4',
-        alt: 'Superbalist visual identity exploration',
-        width: 1344,
-        height: 412,
-      },
-    ],
-    back: { label: 'Back to Work', href: '/work/' },
-    related: [
-      { title: 'BAGMEE', tags: 'Identity / Packaging', href: '/work/bagme/' },
-      { title: 'Field Notes', tags: 'Editorial design' },
-      { title: 'Interval', tags: 'Identity / Motion' },
-    ],
-  }),
   hallys: [
     // 01 Opening / A01
     {
