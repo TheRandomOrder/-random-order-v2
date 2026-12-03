@@ -5,15 +5,16 @@ import type { ProjectCover } from '../data/covers';
 interface Props {
   card: { id: string; title: string; category: string; description?: string; image?: string; href?: string; unavailable?: string };
   cover?: ProjectCover;
+  industry?: string;
   level?: 'h2' | 'h3' | 'h4';
   number?: number;
   featured?: boolean;
 }
-const { card, cover, level: Heading = 'h4', number, featured = false } = Astro.props;
+const { card, cover, industry, level: Heading = 'h4', number, featured = false } = Astro.props;
 const Tag = card.href ? 'a' : 'article';
 
 ---
-<Tag class:list={["work-v2-card", { "is-featured": featured, "has-card-video": !!cover?.motion || !!cover?.hoverImage }]} id={`project-${card.id}`} href={card.href}>
+<Tag class:list={["work-v2-card", { "is-featured": featured, "has-card-video": !!cover?.motion || !!cover?.hoverImage }]} id={`project-${card.id}`} href={card.href} data-work-industry={industry}>
   <MediaContainer class="work-v2-card-media" cover={cover ?? (card.image ? { image: card.image, alt: '', width: 770, height: 394 } : undefined)} />
   <div class="work-v2-card-copy">
     {number && <span class="eyebrow card-number">{String(number).padStart(2, '0')}</span>}

@@ -36,3 +36,16 @@ const additions = ['ssuperlative','muso','brandmarks','scottusa','gadventures','
 export const workCards=[...originalSections.flatMap(section=>section.cards),...additions].map(card=>({
   ...card, href:projectHref(getProject(card.id)!)!
 }));
+
+
+// Portfolio industries follow the client or product described in each case study.
+// EARNT, Metalab, Publicis Machine and SSUPERLATIVE remain unclassified pending review.
+export const workIndustries = [
+  { id: 'all', label: 'All' },
+  { id: 'hospitality', label: 'Hospitality', projects: ['hallys', 'sussex'] },
+  { id: 'fashion-retail', label: 'Fashion & Retail', projects: ['superbalist', 'bagme', 'cozy'] },
+  { id: 'sport', label: 'Sport', projects: ['golds-gym', 'adidas', 'sneaker-lab', 'scottusa'] },
+  { id: 'technology', label: 'Technology', projects: ['muso', 'kyp-amsterdam'] },
+  { id: 'travel', label: 'Travel', projects: ['gadventures'] },
+  { id: 'creative-industries', label: 'Creative Industries', projects: ['hotel-atelier', 'brandmarks'] },
+];

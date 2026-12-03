@@ -34,3 +34,41 @@ test('long content and interactive messages are translated in static HTML',()=>{
   assert.equal(values['Sending…'],messages['Sending…'][locale]);
  }
 });
+test('editorial narrative, quotes, media labels and discovery controls use each locale',()=>{
+ const examples = {
+  'work/index.html': ['Filter', 'Industry filters'],
+  'work/muso/index.html': ['The Brief', '“Look at me. I am the captain now.”', 'MUSO Flash 1, an animated identity film with flashes'],
+  'work/hallys/index.html': ['The Approach', 'Hand-drawn illustration of a pigeon'],
+  'about/index.html': ['Provisional answer. The studio response is being prepared.'],
+ };
+ for(const locale of locales.slice(1))for(const [route,keys] of Object.entries(examples)){
+  const markup=nodes(parse(fs.readFileSync(`dist/${locale}/${route}`,'utf8')));
+  const strings=new Set(markup.flatMap(n=>[n.value?.trim(),attrs(n).alt,attrs(n)['aria-label']]));
+  for(const key of keys)assert.ok(strings.has(messages[key][locale]),`${locale} ${route}: ${key}`);
+ }
+});
+test('About localises the complete paired heading while keeping its editorial emphasis',()=>{
+ for(const locale of locales.slice(1)){
+  const markup=nodes(parse(fs.readFileSync(`dist/${locale}/about/index.html`,'utf8')));
+  const heading=markup.find(n=>attrs(n).id==='about-title');
+  const contents=nodes(heading);
+  assert.ok(contents.some(n=>n.tagName==='br'&&attrs(n).class==='about-hero-desktop-break'));
+  assert.ok(contents.some(n=>n.tagName==='em'));
+  const copy=contents.map(n=>n.value??'').join('');
+  assert.doesNotMatch(copy,/one idea|A studio built/i);
+  if(locale==='zh'||locale==='ja') {
+    const emphasis=contents.find(n=>n.tagName==='em').childNodes[0].value;
+    assert.equal(copy.split(emphasis).length,2);
+  }
+ }
+});
+test('404 routes link back to every equivalent language, including English',()=>{
+ for(const locale of locales){
+  const path=locale==='en'?'/404.html':`/${locale}/404/`;
+  const html=nodes(parse(fs.readFileSync(`dist${path}${locale==='en'?'':'index.html'}`,'utf8')));
+  const links=html.filter(n=>n.tagName==='link').map(attrs);
+  assert.equal(links.find(a=>a.rel==='canonical').href,`https://therandomorder.com${path}`);
+  assert.equal(links.filter(a=>a.rel==='alternate').length,11);
+  assert.ok(html.some(n=>attrs(n)['data-language']==='en'&&attrs(n).href==='/404.html'));
+ }
+});

@@ -1,5 +1,13 @@
 # Random Order V2 — homepage handoff
 
+## V2.5 end-of-day checkpoint — 3 December 2026
+
+`dev/v2.5-system-consolidation` carries the Work discovery controls, the MUSO London Direction 03 case study, original V1 cover artwork and the ten-language localisation corrections. See the [portfolio reconciliation and cover intake](migration/README.md#v25-reconciliation--3-december-2026) for the matches, source paths and outstanding editorial requirements.
+
+The Scott USA illustration is retained in the cover intake for Figma. Its motion cover remains assigned. The Publicis Machine intro sizing and Type Specimen line-height edits remain local experiments outside this checkpoint. Run `npm run build`, `npm run check`, `npm test` and `npm run test:site` to validate this branch. The three standalone browser scripts describe earlier release baselines.
+
+## Original V2 homepage handoff
+
 Implemented in a workspace copy of the existing application:
 `/Users/hotel/.codex/.chatgpt-projects/g-p-6a8fe3a29a4881919ac449a7b1fb108b/random-order`
 

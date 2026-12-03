@@ -28,7 +28,7 @@ export type Module =
   | ({ kind: 'text' } & Copy)
   | { kind: 'textGrid'; eyebrow?: string; columns: 1 | 2 | 3 | 4; items: Copy[] }
   | { kind: 'splitText'; label: string; copy: Copy }
-  | { kind: 'media'; height: MediaHeight; bleed?: boolean; label?: string; mobileHeight?: number; fit?: 'cover' | 'contain'; crop?: MediaCrop; controls?: boolean; image?: EditorialImage }
+  | { kind: 'media'; height: MediaHeight; bleed?: boolean; label?: string; mobileHeight?: number; fit?: 'cover' | 'contain'; crop?: MediaCrop; controls?: boolean; autoplay?: boolean; image?: EditorialImage }
   | { kind: 'mediaGrid'; height: MediaHeight; weights: number[]; inset?: boolean; slotLabels?: string[]; mobileHeight?: number; images?: EditorialImage[] }
   | { kind: 'mediaStack'; heights: MediaHeight[]; mobileHeights?: number[]; slotLabels?: string[]; compact?: boolean; images?: EditorialImage[] }
   | { kind: 'statement'; eyebrow?: string; text: string }

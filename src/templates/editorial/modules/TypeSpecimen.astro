@@ -10,8 +10,8 @@ const { font, sample, alphabet, quote } = Astro.props;
         <div class="case-type" style={`--specimen-font:${font}, serif`}>
           <div class="case-type-content">
             <p class="case-type-meta">Typography — {font}</p>
-            <p class="case-type-sample">{sample}</p>
-            <p class="case-type-alphabet">{alphabet}</p>
+            <p class="case-type-sample" translate="no">{sample}</p>
+            <p class="case-type-alphabet" translate="no">{alphabet}</p>
             <p class="case-type-quote">{quote}</p>
           </div>
           <p class="case-type-aa" aria-hidden="true" style="font-family:var(--specimen-font); font-style:italic;">Aa</p>

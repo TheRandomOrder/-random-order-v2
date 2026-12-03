@@ -12,7 +12,15 @@ export const richCopy: Record<string, Partial<Record<Locale,string>>> = {
  ja:'ブランドが持つ<em>伝えたい物語を。</em>',
  ar:'لعلامات لديها <em>قصص تُروى.</em>',
  },
- 'A studio built around one idea .': {
- fr:'Un studio construit autour d’<em>une idée.</em>', de:'Ein Studio rund um <em>eine Idee.</em>', es:'Un estudio construido en torno a <em>una idea.</em>', nl:'Een studio gebouwd rond <em>één idee.</em>', pt:'Um estúdio construído em torno de <em>uma ideia.</em>', it:'Uno studio costruito attorno a <em>un’idea.</em>', zh:'围绕<em>一个理念</em>建立的工作室。', ja:'<em>ひとつの考え</em>を軸にしたスタジオ。', ar:'استوديو بُني حول <em>فكرة واحدة.</em>',
+ 'A studio built around one idea.': {
+ fr:'Un studio construit<br class="about-hero-desktop-break"> autour d’<em>une idée.</em>',
+ de:'Ein Studio<br class="about-hero-desktop-break"> rund um <em>eine Idee.</em>',
+ es:'Un estudio construido<br class="about-hero-desktop-break"> en torno a <em>una idea.</em>',
+ nl:'Een studio gebouwd<br class="about-hero-desktop-break"> rond <em>één idee.</em>',
+ pt:'Um estúdio construído<br class="about-hero-desktop-break"> em torno de <em>uma ideia.</em>',
+ it:'Uno studio costruito<br class="about-hero-desktop-break"> attorno a <em>un’idea.</em>',
+ zh:'以<em>一个理念</em>为核心<br class="about-hero-desktop-break">建立的工作室。',
+ ja:'<em>ひとつの考え</em>を軸にした<br class="about-hero-desktop-break">スタジオ。',
+ ar:'استوديو بُني<br class="about-hero-desktop-break"> حول <em>فكرة واحدة.</em>',
  },
 };

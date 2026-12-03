@@ -1,13 +1,12 @@
 ---
-import { publicPaths } from '../i18n/render';
-import { unlocalize } from '../i18n/locales';
+import { hasLocalizedRoute } from '../i18n/render';
 import { translator } from '../i18n';
 import { locales, localeFromPath, localizedPath, languageTag, direction } from '../i18n/locales';
 
 const locale = localeFromPath(Astro.url.pathname);
 const t = translator(Astro.url.pathname);
 ---
-{publicPaths.includes(unlocalize(Astro.url.pathname)) && <details class="language-selector" data-no-translate>
+{hasLocalizedRoute(Astro.url.pathname) && <details class="language-selector" data-no-translate>
   <summary aria-label={t('Select language')}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
     <span>{locale.toUpperCase()}</span>

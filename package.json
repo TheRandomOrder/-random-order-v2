@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test scripts/media.test.mjs scripts/content.test.mjs scripts/lab-flash.test.mjs scripts/legacy-layout.test.mjs",
-    "test:site": "node --test scripts/site-output.test.mjs"
+    "test:site": "node --test scripts/site-output.test.mjs scripts/i18n.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",

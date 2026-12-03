@@ -1,35 +1,32 @@
 ---
-interface Props { controls: string; storageKey?: string }
-const { controls, storageKey = 'ro-work-view' } = Astro.props;
+interface Props { controls: string; storageKey?: string; bento?: boolean }
+const { controls, storageKey = 'ro-work-view', bento = false } = Astro.props;
 ---
 <div class="work-v2-view-switch" role="group" aria-label="Work view" data-storage-key={storageKey}>
-  <button type="button" class="is-active" data-work-view="visual" aria-pressed="true" aria-controls={controls}>Grid view</button>
-  <button type="button" data-work-view="list" aria-pressed="false" aria-controls={controls}>List view</button>
+  <button type="button" class="is-active" data-work-view="visual" aria-pressed="true" aria-controls={controls}>{bento ? 'Grid' : 'Grid view'}</button>
+  <button type="button" data-work-view="list" aria-pressed="false" aria-controls={controls}>{bento ? 'List' : 'List view'}</button>
+  {bento && <button type="button" data-work-view="bento" aria-pressed="false" aria-controls={controls}>Bento</button>}
 </div>
 <script>
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-work-view]')];
-  const listButton = document.querySelector<HTMLButtonElement>('[data-work-view="list"]');
-  if (listButton && document.querySelector('.curated-index')) {
-    const bento = listButton.cloneNode(true) as HTMLButtonElement;
-    bento.dataset.workView = 'bento';
-    bento.textContent = 'BENTO';
-    bento.classList.remove('is-active');
-    bento.setAttribute('aria-pressed', 'false');
-    listButton.after(bento);
-  }
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.work-v2-view-switch button[data-work-view]')];
 
   const index = document.querySelector<HTMLElement>('[data-work-index]');
   const key = buttons[0]?.parentElement?.dataset.storageKey ?? 'ro-work-view';
   function setView(view:string){
     if(index) index.dataset.view=view;
-    document.querySelectorAll<HTMLButtonElement>('[data-work-view]').forEach(button=>{
+    buttons.forEach(button=>{
       const active=button.dataset.workView===view;
       button.classList.toggle('is-active',active);
       button.setAttribute('aria-pressed',String(active));
     });
   }
-  try { const saved=localStorage.getItem(key); setView(saved && ['list','visual','bento'].includes(saved) ? saved : 'visual'); } catch {}
-  document.querySelectorAll<HTMLButtonElement>('[data-work-view]').forEach(button=>button.addEventListener('click',()=>{
+  const available = buttons.map(button => button.dataset.workView);
+  let saved = index?.dataset.view;
+  if (key !== 'ro-work-view') {
+    try { saved = localStorage.getItem(key) ?? undefined; } catch {}
+  }
+  setView(saved && available.includes(saved) ? saved : 'visual');
+  buttons.forEach(button=>button.addEventListener('click',()=>{
     const view=button.dataset.workView!;
     setView(view);
     try { localStorage.setItem(key,view); } catch {}

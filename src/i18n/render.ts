@@ -5,6 +5,8 @@ import { localizedPath, unlocalize, type Locale } from './locales';
 import { projects } from '../data/projects';
 export const publicPaths = ['/', '/about/', '/contact/', '/work/', '/logos/', '/404/', ...projects.filter(p => p.routeEnabled).map(p => `/work/${p.slug}/`)];
 const publicSet = new Set(publicPaths);
+export const hasLocalizedRoute = (pathname: string) =>
+  publicSet.has(unlocalize(pathname).replace(/^\/404(?:\.html)?\/?$/, '/404/'));
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** Render adapter for the existing editorial components. Runs only on the server/build;
  * source offsets preserve scripts, animation hooks, media and component markup verbatim. */
@@ -27,10 +29,10 @@ export function localizeMarkup(html: string, locale: Locale): string {
     }
     for (const attr of attrs) {
       let value = attr.value;
-      if (['alt', 'aria-label', 'title', 'placeholder'].includes(attr.name)) value = translate(value, locale);
+      if (['alt', 'aria-label', 'aria-description', 'aria-roledescription', 'aria-valuetext', 'title', 'placeholder'].includes(attr.name)) value = translate(value, locale);
       if (attr.name === 'href' && value.startsWith('/') && !value.startsWith('//')) {
         const url = new URL(value, 'https://therandomorder.com');
-        if (publicSet.has(unlocalize(url.pathname))) value = localizedPath(url.pathname, locale) + url.search + url.hash;
+        if (hasLocalizedRoute(url.pathname)) value = localizedPath(url.pathname, locale) + url.search + url.hash;
       }
       const position = loc?.attrs?.[attr.name];
       if (value !== attr.value && position) edits.push({start: position.startOffset, end: position.endOffset, text: `${attr.name}="${escape(value)}"`});

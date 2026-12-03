@@ -3,12 +3,18 @@ import { localeFromPath, type Locale } from './locales';
 export { localeFromPath } from './locales';
 export const normalize = (text: string) => text.trim().replace(/\s+/g, ' ');
 const dictionaries = messages as Record<string, Partial<Record<Locale, string>>>;
+const caseAliases = new Map(Object.entries(dictionaries).map(([key, values]) => [key.toLowerCase(), values]));
 /** English source strings are stable dictionary keys. Never translate identifiers or artwork. */
 export function translate(text: string, locale: Locale): string {
   if (locale === 'en') return text;
   const key = normalize(text);
-  const exact = dictionaries[key]?.[locale];
+  const exact = (dictionaries[key] ?? caseAliases.get(key.toLowerCase()))?.[locale];
   if (exact !== undefined) return text.replace(text.trim(), exact);
+  if (key.startsWith('— ')) return text.replace(text.trim(), `— ${translate(key.slice(2), locale)}`);
+  if (key.endsWith(' / placeholder')) {
+    const label = translate(key.slice(0, -14), locale);
+    return text.replace(text.trim(), `${label} / ${translate('Placeholder', locale)}`);
+  }
   const study = key.match(/^(Template study|Template pending|Next template study) for (.+)$/);
   if (study) return (dictionaries['{status} for {name}']?.[locale] ?? '{status} for {name}').replace('{status}', translate(study[1], locale)).replace('{name}', study[2]);
   // Repeated metadata, accessible labels and discipline lists keep proper names intact.

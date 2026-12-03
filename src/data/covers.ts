@@ -66,6 +66,12 @@ const covers: Partial<Record<string, ProjectCover>> = {
     image: '/media/covers/muso.png', alt: 'MUSO London black-and-white typographic pattern', width: 2078, height: 3032,
   },
   scottusa: { alt: 'Scott USA illustration', motion: { src: '/assets/covers/cover_scott.mp4' } },
+  tfb: { image: '/media/covers/v1/tfb.jpg', alt: 'The Fat Badger identity', width: 1800, height: 1199 },
+  wright: { image: '/media/covers/v1/wright.png', alt: 'Wright Architects signage', width: 1376, height: 768 },
+  ham: { image: '/media/covers/v1/ham.jpg', alt: 'Hām restaurant identity', width: 1800, height: 1200 },
+  gadventures: { image: '/media/covers/v1/gadventures.jpg', alt: 'G Adventures illustration system', width: 1197, height: 672 },
+  brandmarks: { image: '/media/covers/v1/brandmarks.jpg', alt: 'Brandmarks collection', width: 1800, height: 1019 },
+  'random-projects': { image: '/media/covers/v1/random-projects.jpg', alt: 'Random Projects collection', width: 1200, height: 800 },
   metalab: { image: '/assets/work-a/time-illustration.jpg', alt: 'Illustrated islands and water' },
   'hallys-tangle': { image: '/media/template-studies/hallys-card.webp', alt: 'Hally’s Tangle artwork', width: 772, height: 412 },
   radar: {

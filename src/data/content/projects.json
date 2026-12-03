@@ -1514,13 +1514,13 @@
     "id": "muso",
     "slug": "muso",
     "title": "MUSO London",
-    "intro": "Identity, campaign imagery and report design for a digital piracy platform.",
+    "intro": "A visual language for data, and a campaign turning the mythology of piracy against itself.",
     "disciplines": [
+      "Visual Language",
       "Identity",
-      "Campaign",
-      "Editorial Design"
+      "Campaign"
     ],
-    "client": "MUSO London",
+    "client": "MUSO",
     "presentation": "narrative",
     "classification": "featured",
     "routeEnabled": true,
@@ -1529,23 +1529,37 @@
       {
         "type": "text",
         "label": "Project",
-        "body": "Identity, campaign imagery and report design for a digital piracy platform."
+        "body": "A visual language for data, and a campaign turning the mythology of piracy against itself."
       }
     ],
     "metadata": [
       {
-        "label": "Project",
-        "value": "MUSO London"
+        "label": "Client",
+        "value": "MUSO"
       },
       {
         "label": "Scope",
-        "value": "Identity, Campaign, Editorial Design"
+        "value": "Visual Language, Identity, Campaign"
+      },
+      {
+        "label": "Based",
+        "value": "London"
+      },
+      {
+        "label": "Concept",
+        "value": "Order, disorder and data"
       }
     ],
+    "relatedIds": ["the-shed"],
     "sourceComposition": "1429-2058",
     "headerHeight": 900,
     "headerTop": 271.5,
     "sources": [
+      {
+        "label": "Approved Direction 03 Production",
+        "nodeId": "4129:1408",
+        "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=4129-1408"
+      },
       {
         "label": "Current production work slot / 2026-11-05",
         "nodeId": "1429:2058",

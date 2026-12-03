@@ -3,7 +3,7 @@ import { runtimeKeys } from '../i18n/runtime';
 import LocalizedContent from '../components/LocalizedContent.astro';
 import { translator } from '../i18n';
 import { localeFromPath, localeCodes, localizedPath, languageTag, direction } from '../i18n/locales';
-import { publicPaths } from '../i18n/render';
+import { hasLocalizedRoute } from '../i18n/render';
 import '../styles/localisation.css';
 import Header from '../components/Header.astro';
 import MobileMenu from '../components/MobileMenu.astro';
@@ -18,9 +18,9 @@ const locale = localeFromPath(Astro.url.pathname);
 const t = translator(Astro.url.pathname);
 const title = t(sourceTitle);
 const description = t(sourceDescription);
-const localized = publicPaths.includes(localizedPath(Astro.url.pathname, 'en'));
+const localized = hasLocalizedRoute(Astro.url.pathname);
 const release = !/^\/(?:dev|lab|motion-lab)(?:\/|$)/.test(Astro.url.pathname);
-const canonical=new URL(Astro.url.pathname.endsWith('/')?Astro.url.pathname:Astro.url.pathname+'/',Astro.site);
+const canonical=new URL(localizedPath(Astro.url.pathname.endsWith('/')?Astro.url.pathname:Astro.url.pathname+'/', locale),Astro.site);
 const socialImage=new URL('/assets/home-v2/hero-poster.png',Astro.site);
 ---
 <!doctype html><html lang={languageTag(locale)} dir={direction(locale)} data-locale={locale}><head><meta charset="UTF-8" /><script is:inline>

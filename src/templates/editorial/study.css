@@ -485,3 +485,97 @@
     line-height: var(--leading-body);
   }
 }
+
+/* MUSO Direction 03. Each sibling is a composition except the M04 pair. */
+.ed-study[data-project="muso"] .project-header {
+  min-height: clamp(742px, 56.25vw, 1080px);
+  padding-block-start: clamp(144px, 13.28125vw, 255px);
+  padding-block-end: var(--space-56);
+}
+.ed-study[data-project="muso"] .project-header-body { gap: var(--space-24); }
+.ed-study[data-project="muso"] .project-header-body > .eyebrow { color: var(--color-accent-soft); }
+.ed-study[data-project="muso"] .project-header-body > .eyebrow::before { content: "— "; }
+.ed-study[data-project="muso"] .project-intro { max-width: 800px; }
+.ed-study[data-project="muso"] .project-metadata { margin-block-start: 0; }
+.ed-study[data-project="muso"] .ed-flow { --radius-media: 0; }
+.ed-study[data-project="muso"] .ed-flow > * + * { margin-block-start: var(--composition-between); }
+.ed-study[data-project="muso"] .ed-stack { gap: var(--composition-internal); }
+.ed-study[data-project="muso"] .ed-quote blockquote {
+  font-size: var(--size-h3);
+  line-height: var(--leading-h3);
+  letter-spacing: normal;
+}
+.ed-study[data-project="muso"] .ed-quote:has(figcaption) blockquote {
+  font-size: var(--size-display);
+  line-height: 1;
+  text-transform: none;
+}
+.ed-study[data-project="muso"] .ed-quote figcaption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ed-study[data-project="muso"] > .project-navigation {
+  margin-block: var(--composition-between) var(--composition-internal);
+}
+
+.ed-study[data-project="muso"] .ed-cropped-media {
+  isolation: isolate;
+  background: #000 var(--film-poster) center / 100% 100% no-repeat;
+}
+.ed-study[data-project="muso"] .ed-cropped-media > video:not([data-playing]) { opacity: 0; }
+.ed-study[data-project="muso"] [data-slot="M07"] { --film-poster: url('/media/muso/flash-poster.png'); }
+.ed-study[data-project="muso"] [data-slot="M06"] {
+  --film-poster: url('/media/muso/london-poster.png');
+  --media-crop-left: 21.7976%;
+  --media-crop-top: 0%;
+  --media-crop-width: 56.4045%;
+  --media-crop-height: 100%;
+}
+.ed-study[data-project="muso"] .ed-cropped-media:has(video[data-playing])::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.ed-study[data-project="muso"] [data-slot="M07"]:has(video[data-playing])::after {
+  inset: 0;
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+.ed-study[data-project="muso"] [data-slot="M06"]:has(video[data-playing])::after {
+  top: var(--media-crop-top);
+  left: var(--media-crop-left);
+  width: var(--media-crop-width);
+  height: var(--media-crop-height);
+  /* The exported vector includes the blur bounds around the green shape. */
+  background: url('/media/muso/london-green.svg') 42.35% 158.33% / 143.66% 118.75% no-repeat;
+  mix-blend-mode: color;
+}
+.ed-study[data-project="muso"] .ed-cropped-media .media-toggle { z-index: 1; }
+
+@media (min-width: 768px) {
+  .ed-study[data-project="muso"] .project-intro { min-height: 92px; }
+  .ed-study[data-project="muso"] .project-metadata > div { min-height: 120px; }
+  .ed-study[data-project="muso"] .ed-quote {
+    max-width: calc((100% - 2 * var(--grid-gutter)) * 2 / 3 + var(--grid-gutter));
+  }
+}
+@media (max-width: 767px) {
+  .ed-study[data-project="muso"] .project-header-body { gap: var(--space-40); }
+  .ed-study[data-project="muso"] .ed-split { gap: var(--space-12); }
+  .ed-study[data-project="muso"] .ed-copy-large {
+    font-size: var(--size-body-small);
+    line-height: var(--leading-body-small);
+  }
+  .ed-study[data-project="muso"] [data-slot="M06"] {
+    --asset-media-ratio: 350 / 457;
+    --film-poster: url('/media/muso/london-mobile-poster.png');
+    --media-crop-left: 0.4%;
+    --media-crop-width: 99.1968%;
+    --media-crop-height: 108.2015%;
+  }
+}
