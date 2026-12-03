@@ -33,8 +33,10 @@ export const studies: Partial<Record<string, Module[]>> = {
     {
       kind: 'mediaGrid',
       slotLabels: ['A02', 'A03'],
-      height: 412,
-      weights: [1, 1],
+      height: 668,
+      mobileHeight: 223,
+      // Use the measured track widths to preserve the 7:5 composition.
+      weights: [764, 532],
       images: [
         { src: '/media/hallys-v2/menu-01.png', alt: 'Hally’s menu photography', width: 653, height: 412 },
         { src: '/media/hallys-v2/menu-02.png', alt: 'Hally’s menu application', width: 653, height: 412 }
