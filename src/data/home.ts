@@ -1,21 +1,16 @@
 import {projects as projectCollection,projectHref} from './projects';
-import {getMedia,imageSourceSet} from './media';
+import { getCover } from './covers';
+
 export const navigation = [{label:'Work',href:'/work/'},{label:'About',href:'/about/'},{label:'Contact',href:'/contact/'}];
-// Homepage artwork follows Figma 1017:678 independently of case-study covers.
-const homeArtwork: Record<string, {image:string; video?:string; alt:string}> = {
- 'superbalist':{image:'/assets/home-v2/superbalist.png',alt:'Superbalist identity displayed on three mobile screens'},
- 'publicis-machine':{image:'/assets/home-v2/machine.png',alt:'Publicis Machine tennis-court campaign composition'},
- 'golds-gym':{image:'/assets/home-v2/golds.png',alt:'Gold’s Gym SoCal golden fitness campaign'},
- 'sussex':{image:'/assets/home-v2/sussex.png',alt:'Sussex restaurant exterior and identity'},
- 'ssuperlative':{image:'/assets/covers/cover_ssuperlative.png',alt:'SSUPERLATIVE blue-lit portrait'},
- 'earnt':{image:'/assets/home-v2/earnt.png',video:'/assets/earnt.mp4',alt:'Team EARNT illustrated campaign artwork'}
-};
-const homepageOrder = ['hallys','superbalist','publicis-machine','golds-gym','sussex','ssuperlative','earnt'];
-export const projects = homepageOrder.map((id,index)=>{
- const p=projectCollection.find(project=>project.id===id)!;
- const artwork=homeArtwork[id];
- const media=p.heroMediaId ? getMedia(p.heroMediaId) : undefined;
- return {id:p.id,number:String(index+1).padStart(2,'0'),title:p.title,tags:p.disciplines.join(' · '),summary:p.intro??'',image:media?(media.type==='video'?media.poster!:media.src):undefined,sourceSet:media?.type==='image'?imageSourceSet(media):undefined,video:media?.type==='video'?media.src:undefined,href:projectHref(p)??null,alt:media?.alt??'',...(artwork ? {...artwork,sourceSet:undefined,video:artwork.video} : {})};
+
+const homepageOrder = ['hallys', 'superbalist', 'publicis-machine', 'earnt'];
+export const projects = homepageOrder.map((id, index) => {
+ const project = projectCollection.find(item => item.id === id)!;
+ return {
+  id, number: String(index + 1).padStart(2, '0'), title: project.title,
+  tags: project.disciplines.join(' · '), summary: project.intro ?? '',
+  href: projectHref(project) ?? null, cover: getCover(id),
+ };
 });
 export const capabilities = [
  ['Visual Identity','Logo, mark, typography, and color systems built to hold up across packaging, product, and screen alike.'],

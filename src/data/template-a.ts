@@ -1,5 +1,6 @@
 import type { ProjectRecord } from './projects';
 import { studies } from './template-studies';
+import { kypAmsterdamModules } from './kyp-amsterdam-template';
 import { superbalistModules } from './superbalist-template';
 import type { Module } from '../templates/editorial/model';
 
@@ -12,6 +13,12 @@ interface TemplateAContent {
 
 // Ordered content controls for the shared case study renderer.
 export const templateA: Partial<Record<string, TemplateAContent>> = {
+  'kyp-amsterdam': {
+    referenceGrid: true,
+    header: {},
+    modules: kypAmsterdamModules,
+    relatedOnly: true,
+  },
   superbalist: {
     referenceGrid: true,
     header: {
@@ -113,13 +120,37 @@ export const templateA: Partial<Record<string, TemplateAContent>> = {
       ]
     },
     modules: [
-      {kind: "media",height: 688,label: "C01",mobileHeight: 180},
-      {kind: "splitText",label: "ABOUT",copy: {size: "large",body: ["I Art Joburg brings local and international street artists together to transform overlooked Johannesburg buildings through large-scale murals."]}},
-      {kind: "mediaGrid",height: 412,weights: [532,764],slotLabels: ["C02","C03"],mobileHeight: 223},
-      {kind: "splitText",label: "THE BACKSTORY",copy: {size: "large",body: ["Working with /ANDPEOPLE, the concept used laser engraving to turn an ordinary cardboard box into a canvas for a South African-inspired pattern. The material echoed the city buildings being transformed. Kim Terri Smith curated the contents and designed the booklet and broadsheet."]}},
-      {kind: "media",height: 412,label: "C04",mobileHeight: 180},
-      {kind: "mediaGrid",height: 412,weights: [532,764],slotLabels: ["C05","C06"],mobileHeight: 223},
-      {kind: "splitText",label: "THE OUTCOME",copy: {size: "large",body: ["The finished press pack reflected the spirit of the event before it was opened, turning a simple box into an expression of the city’s changing walls."]}},
+      {
+        kind: 'media', height: 1080, label: 'C01', mobileHeight: 281,
+        image: { src: '/media/adidas/apparel.png', alt: 'White I Art Joburg graphic T-shirt', width: 1024, height: 1536 },
+      },
+      { kind: 'splitText', label: 'ABOUT', copy: { size: 'large', body: ['I Art Joburg brought local and international street artists together to transform overlooked buildings in Johannesburg through large-scale murals.'] } },
+      {
+        kind: 'media', height: 1080, label: 'C02', mobileHeight: 281,
+        image: { src: '/media/adidas/press-pack-open.png', alt: 'Open kraft press pack lined with printed tissue', width: 1536, height: 1024 },
+      },
+      {
+        kind: 'media', height: 1080, label: 'C03', bleed: true, mobileHeight: 219,
+        image: { src: '/media/adidas/printed-tissue.png', alt: 'Tissue pattern alternating Adidas and I Art Joburg marks', width: 1536, height: 1024 },
+      },
+      { kind: 'splitText', label: 'THE BACKSTORY', copy: { size: 'large', body: ['Working with /ANDPEOPLE, we used laser engraving to turn an ordinary cardboard box into a canvas for a South African-inspired pattern. The material echoed the buildings being transformed. Kim Terri Smith curated the contents and designed the booklet and broadsheet.'] } },
+      {
+        kind: 'media', height: 412, label: 'C04', mobileHeight: 107,
+        image: { src: '/media/adidas/press-pack-process.png', alt: 'Packaging dieline and assembled kraft press pack', width: 1536, height: 1024 },
+        crop: { x: 0, y: 0.1768 / 2.2626, width: 1, height: 1 / 2.2626 },
+      },
+      { kind: 'splitText', label: 'THE DETAIL', copy: { size: 'large', body: ['The engraved pattern carried the visual language of the city onto the packaging itself.'] } },
+      {
+        kind: 'media', height: 396, label: 'C05', mobileHeight: 103,
+        image: { src: '/media/adidas/press-pack-process.png', alt: 'Press pack production details and engraved patterns', width: 1536, height: 1024 },
+        crop: { x: 0, y: 1.2208 / 2.2626, width: 1, height: 1 / 2.2626 },
+      },
+      { kind: 'splitText', label: 'THE OUTCOME', copy: { size: 'large', body: ['The finished press pack captured the spirit of the event before it was opened.'] } },
+      { kind: 'quote', text: 'A simple box became an expression of the city’s changing walls.', position: 'start', align: 'start' },
+      {
+        kind: 'media', height: 1389, label: 'C06', mobileHeight: 362,
+        image: { src: '/media/adidas/press-pack-collage.png', alt: 'Collage of the finished press pack, apparel, booklet and printed details', width: 1536, height: 1024 },
+      },
     ],
     relatedOnly: true,
   },

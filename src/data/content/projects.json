@@ -2852,5 +2852,55 @@
         "fit": "contain"
       }
     ]
+  },
+  {
+    "id": "kyp-amsterdam",
+    "slug": "kyp-amsterdam",
+    "title": "KYP Amsterdam",
+    "presentation": "extended",
+    "mode": "case-study",
+    "classification": "archive",
+    "routeEnabled": true,
+    "status": "ready",
+    "disciplines": [
+      "Digital Product"
+    ],
+    "intro": "A digital experience for construction planning, built around structure, clarity and purposeful movement.",
+    "heroMediaId": "kyp-amsterdam-k01",
+    "metadata": [
+      {
+        "label": "Client",
+        "value": "KYP Amsterdam"
+      },
+      {
+        "label": "Scope",
+        "value": "Web Design, UI, Illustration, Motion, Design Direction"
+      },
+      {
+        "label": "Based",
+        "value": "Amsterdam / Netherlands"
+      },
+      {
+        "label": "Concept",
+        "value": "Clarity Through Structure"
+      }
+    ],
+    "relatedIds": [
+      "the-shed"
+    ],
+    "navigation": "related",
+    "blocks": [
+      {
+        "type": "media",
+        "mediaId": "kyp-amsterdam-k01"
+      }
+    ],
+    "sources": [
+      {
+        "label": "RO-P026 Production",
+        "nodeId": "3791:170",
+        "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=3791-170"
+      }
+    ]
   }
 ]

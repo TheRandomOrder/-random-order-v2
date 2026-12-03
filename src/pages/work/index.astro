@@ -1,7 +1,8 @@
 ---
 import Hero from '../../components/Hero.astro';
 import Base from '../../layouts/Base.astro';
-import {studyCover} from '../../data/template-studies';
+import {getCover} from '../../data/covers';
+import MediaContainer from '../../components/MediaContainer.astro';
 import {workCards} from '../../data/work';
 import WorkViewSwitch from '../../components/WorkViewSwitch.astro';
 import WorkIndexCard from '../../components/WorkIndexCard.astro';
@@ -39,7 +40,7 @@ const intro = 'A selection of work spanning brand identity, product design, crea
         document.currentScript.remove();
       </script>
       {collection.map(card => (
-        <WorkIndexCard card={{...card, image: studyCover(card.id)?.src ?? card.image}} level="h2" />
+        <WorkIndexCard card={card} cover={getCover(card.id)} level="h2" />
       ))}
     </div>
   </section>
@@ -47,9 +48,9 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   <section class="work-v2-further wrap" aria-labelledby="work-v2-further-title">
     <h2 id="work-v2-further-title" class="work-v2-eyebrow">Creative Practice</h2>
     <div class="work-v2-further-grid">
-      <figure><span class="study-placeholder" aria-hidden="true"></span><figcaption>Radar</figcaption></figure>
-      <figure><span class="study-placeholder" aria-hidden="true"></span><figcaption>Lenticular</figcaption></figure>
-      <a href="/work/hallys/" aria-label="View Hally’s project"><img src={studyCover("hallys")?.src} alt="Hally’s Tangle artwork" width="427" height="320" loading="lazy" decoding="async" /><span>Hally’s Tangle</span></a>
+      <figure><MediaContainer class="work-v2-card-media" cover={getCover("radar")} /><figcaption>Radar</figcaption></figure>
+      <figure><MediaContainer class="work-v2-card-media" cover={getCover("lenticular")} /><figcaption>Lenticular</figcaption></figure>
+      <a href="/work/hallys/" aria-label="View Hally’s project"><MediaContainer class="work-v2-card-media" cover={getCover("hallys-tangle")} /><span>Hally’s Tangle</span></a>
     </div>
   </section>
 </Base>

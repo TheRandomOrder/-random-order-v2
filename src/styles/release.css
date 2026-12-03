@@ -70,7 +70,7 @@
 .release .project-intro,
 .release .about-lead,
 .release .studio-story .lead {
-  font: 400 var(--size-body-large)/1.2 var(--font-sans);
+  font: 400 var(--size-body-large)/var(--leading-body-large) var(--font-sans);
   letter-spacing: 0;
 }
 
@@ -92,7 +92,7 @@
 .release .eyebrow,
 .release .work-v2-eyebrow,
 .release .meta {
-  font: 700 var(--size-label)/1.6 var(--font-sans);
+  font: 700 var(--size-label)/var(--leading-label) var(--font-sans);
   letter-spacing: .08em;
 }
 
@@ -255,15 +255,6 @@
   50% { transform: scaleX(.82); font-weight: 900; }
 }
 
-/* Homepage — featured project proportions */
-.release.home .featured-project .media-container {
-  aspect-ratio: 4 / 3;
-}
-
-.release.home .featured-project .media-container {
-  aspect-ratio: 7 / 5;
-}
-
 html:is([lang="zh-Hans"], [lang="ja"]) .curated-word { white-space: normal; }
 
 /* Homepage — closing film */
@@ -281,19 +272,10 @@ html:is([lang="zh-Hans"], [lang="ja"]) .curated-word { white-space: normal; }
   object-fit: cover;
 }
 
-/* Homepage — Superbalist cover */
-.release.home .featured-project:has(a[href*="superbalist"]) .media-container img {
-  object-fit: contain;
-  object-position: center;
-}
-
-.release.home .featured-project .media-container {
-  aspect-ratio: 3 / 2;
-}
-
-.release.home .featured-project:has(a[href*="superbalist"]) .media-container img {
-  object-fit: cover;
-  object-position: center;
+/* Home cover composition references. */
+.release.home .featured-project .media-container { aspect-ratio: 772 / 412; }
+@media (max-width: 767px) {
+  .release.home .featured-project .media-container { aspect-ratio: 350 / 280; }
 }
 
 /* Process — metadata numbering */

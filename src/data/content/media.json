@@ -6283,5 +6283,84 @@
     "alt": "BAGMEE campaign photography",
     "width": 1919,
     "height": 1102
+  },
+  {
+    "id": "kyp-amsterdam-k01",
+    "type": "image",
+    "src": "/media/kyp-amsterdam/kyp-amsterdam-k01-hero.png",
+    "width": 2500,
+    "height": 1297,
+    "alt": "KYP Amsterdam construction planning interface",
+    "source": {
+      "label": "KYP Amsterdam Production Assets",
+      "nodeId": "3795:8886",
+      "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=3795-8886"
+    }
+  },
+  {
+    "id": "kyp-amsterdam-k02",
+    "type": "image",
+    "src": "/media/kyp-amsterdam/kyp-amsterdam-k02-iconography.png",
+    "width": 2500,
+    "height": 1406,
+    "alt": "KYP Amsterdam geometric navigation icons",
+    "source": {
+      "label": "KYP Amsterdam Production Assets",
+      "nodeId": "3795:8887",
+      "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=3795-8887"
+    }
+  },
+  {
+    "id": "kyp-amsterdam-k03",
+    "type": "image",
+    "src": "/media/kyp-amsterdam/kyp-amsterdam-k03-visual-language.png",
+    "width": 2500,
+    "height": 1409,
+    "alt": "KYP Amsterdam modular visual language",
+    "source": {
+      "label": "KYP Amsterdam Production Assets",
+      "nodeId": "3795:8888",
+      "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=3795-8888"
+    }
+  },
+  {
+    "id": "kyp-amsterdam-k04",
+    "type": "image",
+    "src": "/media/kyp-amsterdam/kyp-amsterdam-k04-handcrafted-design.png",
+    "width": 2500,
+    "height": 2044,
+    "alt": "Handcrafted KYP Amsterdam illustrations",
+    "source": {
+      "label": "KYP Amsterdam Production Assets",
+      "nodeId": "3795:8890",
+      "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=3795-8890"
+    }
+  },
+  {
+    "id": "kyp-amsterdam-k05",
+    "type": "image",
+    "src": "/media/kyp-amsterdam/kyp-amsterdam-k05-digital-experience.png",
+    "width": 2500,
+    "height": 1407,
+    "alt": "KYP Amsterdam digital experience",
+    "source": {
+      "label": "KYP Amsterdam Production Assets",
+      "nodeId": "3795:8889",
+      "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=3795-8889"
+    }
+  },
+  {
+    "id": "kyp-amsterdam-k06",
+    "type": "video",
+    "src": "/media/kyp-amsterdam/kyp-amsterdam-k06-motion.mp4",
+    "width": 864,
+    "height": 448,
+    "alt": "KYP Amsterdam motion study",
+    "poster": "/media/kyp-amsterdam/kyp-amsterdam-k06-motion-poster.jpg",
+    "source": {
+      "label": "KYP Amsterdam Production Assets",
+      "nodeId": "3797:116",
+      "url": "https://www.figma.com/design/vgYfEWkI3aTN7MXX9GVftJ/RO-WEB-2026?node-id=3797-116"
+    }
   }
 ]

@@ -1,6 +1,9 @@
 ---
 import ProjectCardText from '../../../components/ProjectCardText.astro';
 import EditorialHeading from './EditorialHeading.astro';
+import MediaContainer from '../../../components/MediaContainer.astro';
+import { getCover } from '../../../data/covers';
+import { projects } from '../../../data/projects';
 import MediaBlock from './MediaBlock.astro';
 import type { RelatedCard, Link } from '../model';
 interface Props { heading: string; cards: RelatedCard[]; back?: Link }
@@ -11,10 +14,16 @@ const Region = back || cards.some(card => card.href) ? 'nav' : 'section';
   <div class="wrap"><EditorialHeading {heading} role="card" divider /></div>
   <ul class="ed-rail" tabindex="0" aria-label="Project collection">{cards.map(card => {
     const Tag = card.href ? 'a' : 'div';
+    const project = back && projects.find(item => card.href === `/work/${item.slug}/`);
+    const cover = project ? getCover(project.id) : undefined;
     return <li><Tag class="ed-rail-card" href={card.href}>
-      {back ? <MediaBlock height={412} width={552} /> : <div class="v21-archive-media" />}
+      {cover ? <MediaContainer class="ed-related-cover" {cover} /> : back ? <MediaBlock height={412} width={552} /> : <div class="v21-archive-media" />}
       <ProjectCardText variant="archive" title={card.title} tags={card.tags} />
     </Tag></li>;
   })}</ul>
   {back && <div class="wrap"><a class="text-link ed-link" href={back.href}>{back.label}</a></div>}
 </Region>
+
+<style>
+.ed-related-cover { aspect-ratio: 552 / 412; }
+</style>

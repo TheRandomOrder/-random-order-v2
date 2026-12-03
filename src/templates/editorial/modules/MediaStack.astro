@@ -1,9 +1,9 @@
 ---
 import MediaBlock from './MediaBlock.astro';
 import type { EditorialImage, MediaHeight } from '../model';
-interface Props { heights: MediaHeight[]; compact?: boolean; images?: EditorialImage[] }
-const { heights, compact, images } = Astro.props;
+interface Props { heights: MediaHeight[]; mobileHeights?: number[]; slotLabels?: string[]; compact?: boolean; images?: EditorialImage[] }
+const { heights, mobileHeights, slotLabels, compact, images } = Astro.props;
 ---
 <div class:list={['ed-stack', { 'ed-compact': compact }]}>
-  {heights.map((height, index) => <MediaBlock {height} image={images?.[index]} />)}
+  {heights.map((height, index) => <MediaBlock {height} mobileHeight={mobileHeights?.[index]} label={slotLabels?.[index]} image={images?.[index]} />)}
 </div>

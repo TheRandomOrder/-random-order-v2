@@ -1,11 +1,136 @@
 ---
-interface Props { image:string; video?:string; hoverVideo?:boolean; alt:string; hero?:boolean; label?:string; width?:number; height?:number; sourceSet?:string; href?:string; linkLabel?:string }
-const {image,video,hoverVideo=false,alt,hero=false,label='film',width,height,sourceSet,href,linkLabel}=Astro.props;
-const intrinsicWidth=width??(image.includes('cozy-heaven')?1456:image.includes('sussex')?1600:656);
-const srcset=sourceSet??(image.endsWith('.webp') && image.startsWith('/assets/') && !image.startsWith('/assets/projects/') ? `${image.replace('.webp','-384.webp')} 384w, ${image} ${intrinsicWidth}w` : undefined);
+import type { ProjectCover } from '../data/covers';
+interface Props { image?:string; cover?:ProjectCover; class?:string; video?:string; hoverVideo?:boolean; alt?:string; hero?:boolean; label?:string; width?:number; height?:number; sourceSet?:string; href?:string; linkLabel?:string }
+const {image,cover,class:mediaClass = 'media-container',video,hoverVideo=false,alt='',hero=false,label='film',width,height,sourceSet,href,linkLabel}=Astro.props;
+const intrinsicWidth=width??(image?.includes('cozy-heaven')?1456:image?.includes('sussex')?1600:656);
+const srcset=sourceSet??(image?.endsWith('.webp') && image.startsWith('/assets/') && !image.startsWith('/assets/projects/') ? `${image.replace('.webp','-384.webp')} 384w, ${image} ${intrinsicWidth}w` : undefined);
+const construction = cover?.motion?.treatment === 'construction';
+const placement = cover ? `--cover-fit:${cover.fit ?? 'cover'};--cover-position:${cover.position ?? 'center'};--cover-view-box:${cover.viewBox ?? 'none'};--cover-filter:${cover.filter ?? 'none'}` : undefined;
 ---
-<div class="media-container" data-media>
- <img src={image} srcset={srcset} sizes={hero?'100vw':'(max-width: 767px) calc(100vw - 40px), (max-width: 1000px) 45vw, 656px'} alt={hero?'':alt} width={width??(hero?1920:656)} height={height??(hero?1200:394)} loading={hero?'eager':'lazy'} fetchpriority={hero?'high':'auto'} decoding="async" />
+<div class:list={[mediaClass, { 'featured-construction-film': construction, 'cover-grayscale': cover?.grayscale }]} data-media data-project-cover={cover ? '' : undefined} style={placement}>
+ {cover ? <>
+   {construction ? (
+     <div class="construction-stage">
+       <div class="construction-layer">
+         <video data-cover-motion={cover.motion?.src} poster={cover.image} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+       </div>
+     </div>
+   ) : <>
+     {cover.image && <img src={cover.image} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" decoding="async" />}
+     {cover.hoverImage && <img class="cover-hover-art" src={cover.hoverImage} alt="" loading="lazy" decoding="async" />}
+     {cover.motion && <video class="cover-motion" data-cover-motion={cover.motion.src} poster={cover.image} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>}
+   </>}
+   {cover.overlay && <div class="cover-overlay"><img src={cover.overlay} alt="" width="750" height="485" loading="lazy" decoding="async" /></div>}
+ </> : <>
+ {image && <img src={image} srcset={srcset} sizes={hero?'100vw':'(max-width: 767px) calc(100vw - 40px), (max-width: 1000px) 45vw, 656px'} alt={hero?'':alt} width={width??(hero?1920:656)} height={height??(hero?1200:394)} loading={hero?'eager':'lazy'} fetchpriority={hero?'high':'auto'} decoding="async" />}
  {video && (hoverVideo ? <video class="card-hover-video" data-src={video} muted playsinline preload="none" aria-hidden="true" tabindex="-1" poster={image}></video> : <><video data-src={video} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster={image}></video><button class="media-toggle" type="button" aria-label={`Play ${label}`} aria-pressed="false" hidden>Play film</button></>)}
+ </>}
  {href && <a class="media-project-link" href={href} aria-label={linkLabel ?? `View ${alt}`} />}
 </div>
+
+
+<style>
+ [data-project-cover] { position: relative; overflow: hidden; }
+ [data-project-cover] > :is(img, video) {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: var(--cover-fit);
+   object-position: var(--cover-position);
+   object-view-box: var(--cover-view-box);
+   transform-origin: var(--cover-position);
+   filter: var(--cover-filter);
+ }
+ .cover-overlay {
+   position: absolute;
+   left: calc(50% + 4.5px);
+   top: 49%;
+   width: min(169px, 45%);
+   transform: translate(-50%, -50%);
+   pointer-events: none;
+   mix-blend-mode: luminosity;
+ }
+ .cover-overlay img { display: block; width: 100%; height: auto; }
+ .cover-grayscale { filter: grayscale(1); }
+ .cover-hover-art, .cover-motion { position: absolute; inset: 0; pointer-events: none; }
+ .cover-hover-art, .cover-motion:not([data-playing]):not(:only-child) { visibility: hidden; }
+ :global(:is(a, .featured-project):focus-within) .cover-hover-art { visibility: visible; }
+ @media (hover: hover) {
+   :global(:is(a, .featured-project):hover) .cover-hover-art { visibility: visible; }
+ }
+ [data-project-cover].featured-construction-film {
+   background: #f2f2f2;
+   container-type: size;
+   isolation: isolate;
+ }
+ .construction-stage {
+   /* Position without a transform so Difference sees the cover backdrop. */
+   --stage-width: max(100cqw, 100cqh * 772 / 579.403);
+   --stage-height: calc(var(--stage-width) * 579.403 / 772);
+   position: absolute;
+   left: calc((100% - var(--stage-width)) / 2);
+   top: calc((100% - var(--stage-height)) / 2);
+   width: var(--stage-width);
+   height: var(--stage-height);
+ }
+ .construction-layer {
+   position: absolute;
+   inset: 0;
+   overflow: hidden;
+   background: rgb(53% 53% 53%);
+   mix-blend-mode: difference;
+ }
+ .featured-construction-film .construction-layer video {
+   position: absolute;
+   max-width: none;
+   visibility: visible;
+   right: auto;
+   bottom: auto;
+   /* Inverse of the approved Figma video transform. */
+   left: -13.3668%;
+   top: -27.5303%;
+   width: 127.0727%;
+   height: 134.0727%;
+   object-fit: cover;
+   mix-blend-mode: luminosity;
+ }
+</style>
+
+<script>
+ const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+ const coverRatios = new Map<HTMLVideoElement, number>();
+
+ function reconcileCoverPlayback() {
+   const active = !motionPreference.matches && !document.hidden
+     ? [...coverRatios].reduce<[HTMLVideoElement | null, number]>((best, entry) => entry[1] > best[1] ? entry : best, [null, 0])[0]
+     : null;
+   coverRatios.forEach((ratio, video) => {
+     if (video !== active || ratio < 0.15) {
+       video.pause();
+       return;
+     }
+     if (!video.getAttribute('src')) video.src = video.dataset.coverMotion!;
+     if (video.paused) void video.play().catch(() => {});
+   });
+ }
+
+ const coverObserver = typeof IntersectionObserver === 'undefined' ? undefined : new IntersectionObserver(entries => {
+   for (const entry of entries) {
+     const video = entry.target.querySelector<HTMLVideoElement>('[data-cover-motion]');
+     if (video) coverRatios.set(video, entry.intersectionRatio);
+   }
+   reconcileCoverPlayback();
+ }, { threshold: 0.15 });
+
+ document.querySelectorAll<HTMLVideoElement>('[data-cover-motion]').forEach(video => {
+   const container = video.closest('[data-project-cover]');
+   if (container) coverObserver?.observe(container);
+   video.addEventListener('playing', () => video.setAttribute('data-playing', ''));
+   video.addEventListener('error', () => video.removeAttribute('data-playing'));
+ });
+ motionPreference.addEventListener('change', () => {
+   if (motionPreference.matches) coverRatios.forEach((_, video) => video.removeAttribute('data-playing'));
+   reconcileCoverPlayback();
+ });
+ document.addEventListener('visibilitychange', reconcileCoverPlayback);
+</script>

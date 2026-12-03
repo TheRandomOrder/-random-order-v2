@@ -187,7 +187,7 @@
 @media(prefers-reduced-motion:reduce){.trusted .trusted-lower .city-scroll-window{height:auto;mask-image:none}}
 .home .featured-project{position:relative;opacity:1!important}
 .home .featured-project .media-container,.home .featured-project .media-container>img{filter:none!important}
-.home .project-hallys .media-container,.home .project-sussex .media-container{filter:grayscale(1)!important}
+.home .featured-project .cover-grayscale{filter:grayscale(1)!important}
 .home .featured-project .media-container>img{transition:transform 8s ease-out,opacity .25s ease;transform:none}
 .home .featured-project:hover .media-container>img,.home .featured-project:focus-within .media-container>img{filter:none!important}
 .home .featured-project:not(.has-card-video):hover .media-container>img,.home .featured-project:not(.has-card-video):focus-within .media-container>img{transform:scale(1.09)}

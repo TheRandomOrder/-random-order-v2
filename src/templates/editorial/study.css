@@ -53,7 +53,7 @@
 .ed-copy { max-width: min(100%, 58.125rem); line-height: 1.45; }
 .ed-copy-standard { font-size: var(--size-body-small); line-height: 1.6; }
 .ed-copy-editorial { font-size: var(--size-body); line-height: var(--leading-body); }
-.ed-copy-large { font-size: var(--size-body-large); max-width: none; line-height: 1.2; }
+.ed-copy-large { font-size: var(--size-body-large); max-width: none; line-height: var(--leading-body-large); }
 .ed-grid { display: grid; gap: var(--module-gap); align-items: start; }
 .ed-grid > * { min-width: 0; }
 .ed-columns { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
@@ -238,7 +238,7 @@
   font-family: var(--font-sans);
   font-size: var(--size-label);
   font-weight: 700;
-  line-height: 1.6;
+  line-height: var(--leading-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -332,6 +332,9 @@
   .ed-flow .ed-study-image[style*="--mobile-media-ratio"] { --asset-media-ratio: var(--mobile-media-ratio); }
 }
 
+.ed-cropped-media { position: relative; overflow: hidden; }
+.ed-cropped-media > img { position: absolute; max-width: none; object-fit: fill; }
+
 /* Shared editorial vertical rhythm */
 
 .ed-flow > * + * {
@@ -371,8 +374,60 @@
 }
 
 
-.ed-media[data-slot] { font: 700 var(--size-label)/1.6 var(--font-sans); }
+.ed-media[data-slot] { font: 700 var(--size-label)/var(--leading-label) var(--font-sans); }
 @media (max-width: 600px) {
   .ed-media-grid .ed-media[data-slot] { aspect-ratio: var(--mobile-media-ratio, 350 / 223); }
   .ed-study img[src="/assets/projects/marks/hallys.webp"] { aspect-ratio: 350 / 180 !important; }
+}
+
+/* Follow the Production composition boundaries for KYP's flat module sequence. */
+.ed-study[data-project="kyp-amsterdam"] .ed-flow > * + * {
+  margin-block-start: var(--composition-between);
+}
+.ed-study[data-project="kyp-amsterdam"] .ed-flow > [data-slot="K01"] + .ed-split,
+.ed-study[data-project="kyp-amsterdam"] .ed-flow > .ed-split + :is([data-slot], .ed-stack) {
+  margin-block-start: var(--composition-internal);
+}
+.ed-study[data-project="kyp-amsterdam"] .ed-stack { gap: var(--composition-internal); }
+.ed-study[data-project="kyp-amsterdam"] .project-header {
+  min-height: clamp(856px, 56.25vw, 1080px);
+}
+.ed-study[data-project="kyp-amsterdam"] > .project-navigation {
+  margin-block-start: var(--composition-between);
+}
+
+/* Adidas Production presentation. */
+.ed-study[data-project="adidas"] .ed-flow { --radius-media: 0; }
+.ed-study[data-project="adidas"] .project-header-body > .eyebrow { color: var(--color-accent-soft); }
+.ed-study[data-project="adidas"] .project-header-body > .eyebrow::before { content: "— "; }
+.ed-study[data-project="adidas"] .ed-flow > * + * {
+  margin-block-start: var(--composition-between);
+}
+.ed-study[data-project="adidas"] .ed-flow > [data-slot="C01"] + .ed-split,
+.ed-study[data-project="adidas"] .ed-flow > .ed-split + [data-slot="C04"] {
+  margin-block-start: var(--composition-internal);
+}
+.ed-study[data-project="adidas"] .project-header {
+  min-height: clamp(782px, 56.25vw, 1080px);
+}
+.ed-study[data-project="adidas"] .ed-quote blockquote {
+  font-size: var(--size-h3);
+  line-height: var(--leading-h3);
+  letter-spacing: normal;
+}
+.ed-study[data-project="adidas"] > .project-navigation {
+  margin-block-start: var(--composition-between);
+}
+@media (min-width: 768px) {
+  .ed-study[data-project="adidas"] .ed-quote { max-width: calc((100% - 2 * var(--grid-gutter)) * 2 / 3 + var(--grid-gutter)); }
+}
+@media (max-width: 767px) {
+  .ed-study[data-project="adidas"] .ed-split { gap: var(--space-12); }
+  .ed-study[data-project="adidas"] .ed-copy-large {
+    font-size: var(--size-body);
+    line-height: var(--leading-body);
+  }
+}
+@media (max-width: 600px) {
+  .ed-study[data-project="adidas"] .project-header { padding-block-end: var(--space-56); }
 }

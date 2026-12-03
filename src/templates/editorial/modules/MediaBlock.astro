@@ -1,13 +1,18 @@
 ---
-import type { MediaHeight, EditorialImage } from '../model';
-interface Props { fit?: 'cover' | 'contain'; label?: string; height: MediaHeight; mobileHeight?: number; width?: number; bleed?: boolean; image?: EditorialImage }
-const { label, fit = "cover", image, height, mobileHeight, bleed = false, width = bleed ? 1920 : 1344 } = Astro.props;
+import type { MediaHeight, EditorialImage, MediaCrop } from '../model';
+interface Props { fit?: 'cover' | 'contain'; label?: string; height: MediaHeight; mobileHeight?: number; width?: number; bleed?: boolean; crop?: MediaCrop; controls?: boolean; image?: EditorialImage }
+const { label, fit = "cover", image, height, mobileHeight, crop, controls, bleed = false, width = bleed ? 1920 : 1344 } = Astro.props;
 const slotId = label?.split(" / ")[0];
 const desktopRatio = `${width} / ${height}`;
 const mobileRatio = mobileHeight ? `;--mobile-media-ratio:${bleed ? 390 : 350} / ${mobileHeight}` : '';
 const assetStyle = `aspect-ratio:var(--asset-media-ratio, ${desktopRatio});width:100%;height:auto;object-fit:${fit}${mobileRatio}`;
 ---
-{image?.src === '/media/hallys-v2/opening.png' ?
+{image && crop ?
+  <div class:list={['ed-study-image', 'ed-cropped-media', { 'ed-bleed': bleed }]} style={assetStyle} data-slot={slotId}>
+    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async"
+      style={`left:${-100 * crop.x / crop.width}%;top:${-100 * crop.y / crop.height}%;width:${100 / crop.width}%;height:${100 / crop.height}%`} />
+  </div>
+  : image?.src === '/media/hallys-v2/opening.png' ?
   <video class="hallys-opening-film" data-slot={slotId}
     autoplay muted loop playsinline
     poster={image.src}>
@@ -19,6 +24,8 @@ const assetStyle = `aspect-ratio:var(--asset-media-ratio, ${desktopRatio});width
     style={assetStyle}
     data-slot={slotId}
     autoplay muted loop playsinline
+    controls={controls}
+    poster={image.poster}
     aria-label={image.alt}>
     <source src={image.src} type="video/mp4" />
   </video>
