@@ -6,11 +6,17 @@ const slotId = label?.split(" / ")[0];
 const desktopRatio = `${width} / ${height}`;
 const mobileRatio = mobileHeight ? `;--mobile-media-ratio:${bleed ? 390 : 350} / ${mobileHeight}` : '';
 const assetStyle = `aspect-ratio:var(--asset-media-ratio, ${desktopRatio});width:100%;height:auto;object-fit:${fit}${mobileRatio}`;
+const cropStyle = crop && `left:${-100 * crop.x / crop.width}%;top:${-100 * crop.y / crop.height}%;width:${100 / crop.width}%;height:${100 / crop.height}%`;
+const isVideo = image?.src.endsWith('.mp4');
 ---
 {image && crop ?
-  <div class:list={['ed-study-image', 'ed-cropped-media', { 'ed-bleed': bleed }]} style={assetStyle} data-slot={slotId}>
-    <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async"
-      style={`left:${-100 * crop.x / crop.width}%;top:${-100 * crop.y / crop.height}%;width:${100 / crop.width}%;height:${100 / crop.height}%`} />
+  <div class:list={['ed-study-image', 'ed-cropped-media', { 'ed-bleed': bleed }]} style={assetStyle} data-slot={slotId} data-media={isVideo ? '' : undefined}>
+    {isVideo ? (
+      <>
+        <video data-src={image.src} poster={image.poster} muted loop playsinline preload="none" aria-label={image.alt} style={cropStyle}></video>
+        <button class="media-toggle" type="button" aria-label="Play film" aria-pressed="false" hidden>Play film</button>
+      </>
+    ) : <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" style={cropStyle} />}
   </div>
   : image?.src === '/media/hallys-v2/opening.png' ?
   <video class="hallys-opening-film" data-slot={slotId}

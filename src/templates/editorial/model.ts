@@ -1,5 +1,5 @@
 export interface EditorialImage { src: string; alt: string; width: number; height: number; poster?: string }
-export type MediaHeight = 160 | 254 | 412 | 514 | 668 | 688 | 600 | 1080 | 1073 | 1204 | 669 | 756 | 896 | 1042 | 396 | 1389;
+export type MediaHeight = 160 | 254 | 412 | 514 | 668 | 688 | 600 | 1080 | 1073 | 1204 | 669 | 756 | 896 | 1042 | 396 | 1389 | 994 | 280 | 1440;
 export interface MediaCrop { x: number; y: number; width: number; height: number }
 export type Link = { label: string; href: string };
 export interface Copy {
@@ -20,6 +20,7 @@ export interface Heading {
 export interface RelatedCard { title: string; tags: string; href?: string }
 
 export type Module =
+  | { kind: 'publicisMachineArtwork'; slot: 'M01' | 'M04' | 'M07' }
   | { kind: 'illustrationGrid'; images: EditorialImage[] }
   | { kind: 'typeSpecimen'; font: string; sample: string; alphabet: string; quote: string }
   | { kind: 'colourPalette'; colours: { hex: string; name: string; pantone: string }[] }

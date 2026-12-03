@@ -1,0 +1,55 @@
+---
+interface Props { slot: 'M01' | 'M04' | 'M07' }
+const { slot } = Astro.props;
+const palette = '/assets/parity/1277-14558-';
+---
+{slot === 'M01' ? (
+  <figure class="machine-identity" data-slot={slot}>
+    <img src={palette + '1ad68.png'} width="280" height="280" alt="Publicis Machine wordmark" loading="lazy" decoding="async" />
+  </figure>
+) : slot === 'M04' ? (
+  <figure class="machine-type-studies" data-slot={slot} aria-label="Machine Gin label typography studies">
+    <div class="machine-type-crop">
+      <img src={palette + '1be36.png'} width="2153" height="3556" alt="Cropped study of the stacked gin typography" loading="lazy" decoding="async" />
+    </div>
+    <div class="machine-type-sheet">
+      <img src={palette + 'e037c.png'} width="1254" height="3614" alt="Vertical lettering variations" loading="lazy" decoding="async" />
+      <img src={palette + '1be36.png'} width="2153" height="3556" alt="Typography arranged in a modular grid" loading="lazy" decoding="async" />
+    </div>
+  </figure>
+) : (
+  <figure class="machine-pink-type" data-slot={slot}>
+    <div>
+      <img src="/assets/projects/publicis-machine/figma-type-study.png" width="2500" height="1960" alt="Black Machine Gin lettering on a pink ground" loading="lazy" decoding="async" />
+    </div>
+  </figure>
+)}
+
+<style>
+  figure { margin: 0; }
+  .machine-identity {
+    display: grid;
+    grid-template-columns: minmax(0, 972.6fr) minmax(0, 323.4fr);
+    gap: 3.571429%;
+    aspect-ratio: 1344 / 306.6;
+  }
+  .machine-identity::before { content: ''; background: #000; }
+  .machine-identity img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top; }
+  .machine-type-studies {
+    display: grid;
+    grid-template-columns: minmax(0, 616.34fr) minmax(0, 621.42fr);
+    gap: 7.142857%;
+    padding-inline-end: .76006%;
+    align-items: start;
+  }
+  .machine-type-studies > div { position: relative; overflow: hidden; background: #f2f2f2; }
+  .machine-type-studies img, .machine-pink-type img { position: absolute; max-width: none; height: auto; }
+  .machine-type-crop { aspect-ratio: 616.34 / 346.69; }
+  .machine-type-crop img { width: 111.51%; left: -13.65%; top: -209.63%; }
+  .machine-type-sheet { aspect-ratio: 621.42 / 342.73; }
+  .machine-type-sheet img:first-child { width: 16.93%; left: 1.667%; top: 4.746%; }
+  .machine-type-sheet img:last-child { width: 71.82%; left: 28.18%; top: .78%; }
+  .machine-pink-type { aspect-ratio: 1344 / 574.666; position: relative; background: #e29384; }
+  .machine-pink-type > div { position: absolute; inset: 0 auto 0 4.854%; width: 62.253%; overflow: hidden; }
+  .machine-pink-type img { width: 100%; top: -7.11%; }
+</style>

@@ -1,6 +1,7 @@
 import type { ProjectRecord } from './projects';
 import { studies } from './template-studies';
 import { kypAmsterdamModules } from './kyp-amsterdam-template';
+import { publicisMachineModules } from './publicis-machine-template';
 import { superbalistModules } from './superbalist-template';
 import type { Module } from '../templates/editorial/model';
 
@@ -13,6 +14,15 @@ interface TemplateAContent {
 
 // Ordered content controls for the shared case study renderer.
 export const templateA: Partial<Record<string, TemplateAContent>> = {
+  'publicis-machine': {
+    referenceGrid: true,
+    header: {
+      intro: 'An exploration of typography, transparency and perception, where glass and lettering become one.',
+      disciplines: ['Packaging Design'],
+    },
+    modules: publicisMachineModules,
+    relatedOnly: true,
+  },
   'kyp-amsterdam': {
     referenceGrid: true,
     header: {},

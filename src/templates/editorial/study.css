@@ -334,6 +334,7 @@
 
 .ed-cropped-media { position: relative; overflow: hidden; }
 .ed-cropped-media > img { position: absolute; max-width: none; object-fit: fill; }
+.ed-cropped-media > video { position: absolute; display: block; max-width: none; object-fit: cover; }
 
 /* Shared editorial vertical rhythm */
 
@@ -430,4 +431,57 @@
 }
 @media (max-width: 600px) {
   .ed-study[data-project="adidas"] .project-header { padding-block-end: var(--space-56); }
+}
+
+/* Publicis Machine Production. Group boundaries follow the approved flat sequence. */
+.ed-study[data-project="publicis-machine"] .ed-flow { --radius-media: 0; }
+.ed-study[data-project="publicis-machine"] .ed-flow > * + * {
+  margin-block-start: var(--composition-between);
+}
+.ed-study[data-project="publicis-machine"] .ed-flow > [data-slot="M01"] + [data-slot="M02"],
+.ed-study[data-project="publicis-machine"] .ed-flow > [data-slot="M02"] + [data-slot="M03"] {
+  margin-block-start: var(--grid-gutter);
+}
+.ed-study[data-project="publicis-machine"] .ed-flow > [data-slot="M03"] + .ed-split,
+.ed-study[data-project="publicis-machine"] .ed-flow > :is([data-slot="M04"], [data-slot="M06"], [data-slot="M07"]) + [data-slot],
+.ed-study[data-project="publicis-machine"] .ed-flow > .ed-split + :is([data-slot="M04"], [data-slot="M06"]) {
+  margin-block-start: var(--composition-internal);
+}
+.ed-study[data-project="publicis-machine"] .project-header {
+  min-height: clamp(856px, 56.25vw, 1080px);
+  padding-block-start: clamp(144px, 13.28125vw, 255px);
+}
+.ed-study[data-project="publicis-machine"] .project-header-body > .eyebrow { color: var(--color-accent-soft); }
+.ed-study[data-project="publicis-machine"] .project-header-body > .eyebrow::before { content: "— "; }
+.ed-study[data-project="publicis-machine"] .project-header-body { gap: var(--space-24); }
+.ed-study[data-project="publicis-machine"] .project-intro { max-width: 800px; }
+.ed-study[data-project="publicis-machine"] .ed-cropped-media:has(video) { background: #000; }
+.ed-study[data-project="publicis-machine"] [data-slot="M05"].ed-cropped-media {
+  background: #f2f2f2;
+  isolation: isolate;
+}
+.ed-study[data-project="publicis-machine"] [data-slot="M05"] > video { mix-blend-mode: luminosity; }
+.ed-study[data-project="publicis-machine"] [data-slot="M06"] > img { object-fit: cover; }
+.ed-study[data-project="publicis-machine"] [data-slot="M08"] { transform: scaleX(-1); }
+.ed-study[data-project="publicis-machine"] .ed-quote blockquote {
+  font-size: var(--size-h1);
+  line-height: var(--leading-h1);
+  letter-spacing: normal;
+}
+.ed-study[data-project="publicis-machine"] > .project-navigation {
+  margin-block: var(--composition-between) clamp(88px, 6.25vw, 120px);
+}
+@media (min-width: 768px) {
+  .ed-study[data-project="publicis-machine"] .project-intro { min-height: 92px; }
+  .ed-study[data-project="publicis-machine"] .ed-quote {
+    max-width: calc((100% - 2 * var(--grid-gutter)) * 2 / 3 + var(--grid-gutter));
+  }
+}
+@media (max-width: 767px) {
+  .ed-study[data-project="publicis-machine"] .project-header-body { gap: var(--space-40); }
+  .ed-study[data-project="publicis-machine"].ed-reference-grid .ed-split { gap: var(--space-12); }
+  .ed-study[data-project="publicis-machine"] .ed-copy-large {
+    font-size: var(--size-body);
+    line-height: var(--leading-body);
+  }
 }

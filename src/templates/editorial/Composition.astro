@@ -12,6 +12,7 @@ import MediaStack from './modules/MediaStack.astro';
 import MediaGrid from './modules/MediaGrid.astro';
 import Statement from './modules/Statement.astro';
 import PullQuote from './modules/PullQuote.astro';
+import PublicisMachineArtwork from './modules/PublicisMachineArtwork.astro';
 import ProjectNavigation from './modules/ProjectNavigation.astro';
 interface Props { modules: Module[] }
 const { modules } = Astro.props;
@@ -19,6 +20,7 @@ const { modules } = Astro.props;
 <div data-theme="light" class="ed-flow">
   {modules.map(module => {
     switch (module.kind) {
+      case 'publicisMachineArtwork': return <PublicisMachineArtwork slot={module.slot} />;
       case 'colourPalette': return <ColourPalette {...module} />;
       case 'typeSpecimen': return <TypeSpecimen {...module} />;
       case 'illustrationGrid': return <IllustrationGrid {...module} />;
