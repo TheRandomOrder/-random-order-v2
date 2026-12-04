@@ -53,7 +53,12 @@
 .ed-copy { max-width: min(100%, 58.125rem); line-height: 1.45; }
 .ed-copy-standard { font-size: var(--size-body-small); line-height: 1.6; }
 .ed-copy-editorial { font-size: var(--size-body); line-height: var(--leading-body); }
-.ed-copy-large { font-size: var(--size-body-large); max-width: none; line-height: var(--leading-body-large); }
+.ed-copy-large {
+  --narrative-step: clamp(0rem, (100vw - 48rem) / 1152, .0625rem);
+  font-size: min(var(--size-body-large), calc(1.25rem + 2 * var(--narrative-step)));
+  line-height: min(var(--leading-body-large), calc(1.625rem + .4 * var(--narrative-step)));
+  max-width: none;
+}
 .ed-grid { display: grid; gap: var(--module-gap); align-items: start; }
 .ed-grid > * { min-width: 0; }
 .ed-columns { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
@@ -424,10 +429,6 @@
 }
 @media (max-width: 767px) {
   .ed-study[data-project="adidas"] .ed-split { gap: var(--space-12); }
-  .ed-study[data-project="adidas"] .ed-copy-large {
-    font-size: var(--size-body);
-    line-height: var(--leading-body);
-  }
 }
 @media (max-width: 600px) {
   .ed-study[data-project="adidas"] .project-header { padding-block-end: var(--space-56); }
@@ -480,10 +481,6 @@
 @media (max-width: 767px) {
   .ed-study[data-project="publicis-machine"] .project-header-body { gap: var(--space-40); }
   .ed-study[data-project="publicis-machine"].ed-reference-grid .ed-split { gap: var(--space-12); }
-  .ed-study[data-project="publicis-machine"] .ed-copy-large {
-    font-size: var(--size-body);
-    line-height: var(--leading-body);
-  }
 }
 
 /* MUSO Direction 03. Each sibling is a composition except the M04 pair. */
@@ -567,10 +564,6 @@
 @media (max-width: 767px) {
   .ed-study[data-project="muso"] .project-header-body { gap: var(--space-40); }
   .ed-study[data-project="muso"] .ed-split { gap: var(--space-12); }
-  .ed-study[data-project="muso"] .ed-copy-large {
-    font-size: var(--size-body-small);
-    line-height: var(--leading-body-small);
-  }
   .ed-study[data-project="muso"] [data-slot="M06"] {
     --asset-media-ratio: 350 / 457;
     --film-poster: url('/media/muso/london-mobile-poster.png');
