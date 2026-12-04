@@ -652,3 +652,44 @@ body:has(.work-discovery) .work-v2-card-cursor { z-index: 9; }
     --compact-cover-ratio: 4 / 3;
   }
 }
+
+.work-header-controls { display: none; }
+
+@media (min-width: 768px) {
+  .curated-index .work-discovery,
+  body:has(.work-header-controls)::before { display: none; }
+
+  .site-header:has(.work-header-controls) {
+    height: var(--space-96);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    mix-blend-mode: normal;
+  }
+
+  .work-header-controls {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .work-header-controls .work-v2-view-switch {
+    gap: var(--space-16);
+    border: 0;
+    pointer-events: auto;
+  }
+
+  .work-header-controls .work-v2-view-switch button {
+    min-height: var(--space-32);
+    padding: 0;
+    font: var(--weight-label-regular) var(--size-label)/var(--leading-label) var(--font-sans);
+    letter-spacing: .08em;
+  }
+
+  .curated-index [data-work-index] { overflow-anchor: none; }
+}
+
+@media (min-width: 1760px) {
+  .work-header-controls { inset-block-end: auto; }
+}

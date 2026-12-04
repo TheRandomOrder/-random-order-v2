@@ -30,7 +30,11 @@ const defaultView = bento && hideGrid ? 'bento' : 'visual';
   setView(saved && available.includes(saved) ? saved : settings?.defaultView ?? 'visual');
   buttons.forEach(button=>button.addEventListener('click',()=>{
     const view=button.dataset.workView!;
+    if (index?.dataset.view === view) return;
+    const inHeader = Boolean(button.closest('.work-header-controls'));
+    const scrollTop = window.scrollY;
     setView(view);
+    if (inHeader) window.scrollTo({ top: scrollTop, behavior: 'instant' });
     try { localStorage.setItem(key,view); } catch {}
   }));
 </script>

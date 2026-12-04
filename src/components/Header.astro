@@ -6,4 +6,4 @@ interface Props { siteNav?: SiteNavigation }
 const {siteNav} = Astro.props;
 const links = siteNav?.links ?? navigation;
 ---
-<header class="site-header"><a class="logo" href={siteNav?.home ?? "/"} aria-label="Random Order home">Random Order</a><nav class="nav-primary" aria-label="Primary">{links.map(({label,href})=>href?<a href={href}>{label}</a>:<span class="pending-link" aria-disabled="true">{label}</span>)}<LanguageSelector /></nav><button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">MENU +</button></header>
+<header class="site-header"><a class="logo" href={siteNav?.home ?? "/"} aria-label="Random Order home">Random Order</a><nav class="nav-primary" aria-label="Primary">{links.map(({label,href})=>href?<a href={href}>{label}</a>:<span class="pending-link" aria-disabled="true">{label}</span>)}<LanguageSelector /></nav><button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">MENU +</button><slot name="controls" /></header>

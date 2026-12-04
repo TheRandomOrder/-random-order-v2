@@ -18,6 +18,9 @@ const collection = [
 const intro = 'A selection of work spanning brand identity, product design, creative direction, visual systems and experimentation. Different disciplines, approaches and scales, connected by a shared commitment to original thinking, thoughtful execution and the craft of making.';
 ---
 <Base title="Selected Work — Random Order" description={intro}>
+  <div slot="header-controls" class="work-header-controls wrap">
+    <WorkViewSwitch controls="work-v2-visual" bento hideGrid />
+  </div>
   <script is:inline define:vars={{ discoveryFilters }}>
     (() => {
       const root = document.documentElement;
