@@ -37,7 +37,7 @@
 .release .site-footer .footer-pitch em {
   margin: 0;
   font: italic 400 2rem/1.25 var(--font-accent);
-  text-transform: none;
+  text-transform: uppercase;
 }
 .release .site-footer .footer-pitch .text-link,
 .release .site-footer .footer-column {
@@ -131,6 +131,35 @@
 .release .type-label,
 .release.home .selected .section-stack > .eyebrow:first-child {
   --label-weight: var(--weight-label-extrabold);
+}
+
+.home :is(.selected, .services, .testimonial) > .rule {
+  border-top: 0;
+  padding-block-start: 0;
+}
+.release.home :is(.selected, .services, .process, .testimonial) > .section-stack > .eyebrow:first-child {
+  color: var(--color-accent-soft);
+}
+.release.home .services {
+  padding-block: var(--space-96) var(--space-136);
+}
+.release.home .services .display {
+  margin-block-end: 0;
+}
+.release.home .process {
+  margin-block: 0;
+  padding-block: var(--space-155);
+}
+.release.home .process-grid {
+  margin-block-start: 0;
+}
+.release.home .testimonial {
+  padding-block: var(--space-96);
+}
+@media (max-width: 767px) {
+  .release.home .services { padding-block: var(--space-48) var(--space-56); }
+  .release.home .process { padding-block: var(--space-56); }
+  .release.home .testimonial { padding-block: var(--space-48); }
 }
 
 .release .type-editorial,

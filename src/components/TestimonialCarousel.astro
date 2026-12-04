@@ -14,9 +14,9 @@ const testimonials = [
    <blockquote>{item.quote}</blockquote>
   </figure>)}
  </div>
- <div class="testimonial-navigation"><button class="testimonial-arrow" type="button" data-testimonial-previous aria-label="Previous testimonial">←</button><div class="testimonial-dots" role="group" aria-label="Choose a testimonial">
+ <div class="testimonial-navigation"><div class="testimonial-dots" role="group" aria-label="Choose a testimonial">
   {testimonials.map((item,i)=><button type="button" class:list={['testimonial-dot',{'is-active':i===0}]} data-testimonial-index={i} aria-label={`Show testimonial from ${item.name}`} aria-pressed={i===0?'true':'false'}><span></span></button>)}
- </div><button class="testimonial-arrow" type="button" data-testimonial-next aria-label="Next testimonial">→</button></div>
+ </div></div>
  <span class="testimonial-cursor" aria-hidden="true">NEXT →</span>
 </div>
 <script>
@@ -30,8 +30,6 @@ const testimonials = [
    dots.forEach((button,i)=>{button.classList.toggle('is-active',i===current);button.setAttribute('aria-pressed',String(i===current));});
   };
   dots.forEach((dot,index)=>dot.addEventListener('click',()=>show(index)));
-  carousel.querySelector<HTMLButtonElement>('[data-testimonial-previous]')?.addEventListener('click',()=>show(current-1));
-  carousel.querySelector<HTMLButtonElement>('[data-testimonial-next]')?.addEventListener('click',()=>show(current+1));
   carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();show(current+(event.key==='ArrowRight'?1:-1));}});
   const surface=carousel.querySelector<HTMLElement>('.testimonial-slides')!;
   const cue=carousel.querySelector<HTMLElement>('.testimonial-cursor')!;

@@ -406,16 +406,16 @@
     "ja": "最初から最後まで担当する人数",
     "ar": "شخص يرافقك من البداية إلى النهاية"
   },
-  "02 / What we do": {
-    "fr": "02 / Notre savoir-faire",
-    "de": "02 / Was wir tun",
-    "es": "02 / Qué hacemos",
-    "nl": "02 / Wat we doen",
-    "pt": "02 / O que fazemos",
-    "it": "02 / Cosa facciamo",
-    "zh": "02 / 我们的服务",
-    "ja": "02 / 私たちの仕事",
-    "ar": "02 / ما نقدمه"
+  "— What we do": {
+    "fr": "— Notre savoir-faire",
+    "de": "— Was wir tun",
+    "es": "— Qué hacemos",
+    "nl": "— Wat we doen",
+    "pt": "— O que fazemos",
+    "it": "— Cosa facciamo",
+    "zh": "— 我们的服务",
+    "ja": "— 私たちの仕事",
+    "ar": "— ما نقدمه"
   },
   "Everything a brand": {
     "fr": "Tout ce qu’une marque",
@@ -483,16 +483,16 @@
     "ja": "アートディレクション",
     "ar": "الإخراج الفني"
   },
-  "03 / How we work": {
-    "fr": "03 / Notre méthode",
-    "de": "03 / Wie wir arbeiten",
-    "es": "03 / Cómo trabajamos",
-    "nl": "03 / Hoe we werken",
-    "pt": "03 / Como trabalhamos",
-    "it": "03 / Come lavoriamo",
-    "zh": "03 / 我们的工作方式",
-    "ja": "03 / 仕事の進め方",
-    "ar": "03 / كيف نعمل"
+  "— How we work": {
+    "fr": "— Notre méthode",
+    "de": "— Wie wir arbeiten",
+    "es": "— Cómo trabajamos",
+    "nl": "— Hoe we werken",
+    "pt": "— Como trabalhamos",
+    "it": "— Come lavoriamo",
+    "zh": "— 我们的工作方式",
+    "ja": "— 仕事の進め方",
+    "ar": "— كيف نعمل"
   },
   "From chaos to clarity.": {
     "fr": "Du chaos à la clarté.",
@@ -549,16 +549,16 @@
     "ja": "引き継ぎ",
     "ar": "التسليم"
   },
-  "04 / What clients say": {
-    "fr": "04 / Paroles de clients",
-    "de": "04 / Was Kunden sagen",
-    "es": "04 / Qué dicen nuestros clientes",
-    "nl": "04 / Wat klanten zeggen",
-    "pt": "04 / O que dizem os clientes",
-    "it": "04 / Cosa dicono i clienti",
-    "zh": "04 / 客户评价",
-    "ja": "04 / お客様の声",
-    "ar": "04 / آراء عملائنا"
+  "— What clients say": {
+    "fr": "— Paroles de clients",
+    "de": "— Was Kunden sagen",
+    "es": "— Qué dicen nuestros clientes",
+    "nl": "— Wat klanten zeggen",
+    "pt": "— O que dizem os clientes",
+    "it": "— Cosa dicono i clienti",
+    "zh": "— 客户评价",
+    "ja": "— お客様の声",
+    "ar": "— آراء عملائنا"
   },
   "Words from": {
     "fr": "Les mots de",
