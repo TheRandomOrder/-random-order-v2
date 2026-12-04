@@ -78,6 +78,26 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   const toolbar = work?.querySelector<HTMLElement>('.work-discovery');
   const filterToggle = toolbar?.querySelector<HTMLButtonElement>('.work-discovery-toggle');
   const filterPanel = document.getElementById('work-industry-filters');
+  const headerControls = document.querySelector<HTMLElement>('.work-header-controls');
+  const header = headerControls?.closest('.site-header');
+  const wordmark = header?.querySelector('.logo');
+
+  if (headerControls && header && wordmark) {
+    const alignWorkControls = () => {
+      if (!headerControls.getClientRects().length) return;
+      const styles = getComputedStyle(headerControls);
+      const clearance = parseFloat(styles.getPropertyValue('--space-48'));
+      const grid = headerControls.getBoundingClientRect();
+      const logo = wordmark.getBoundingClientRect();
+      const gap = styles.direction === 'rtl' ? logo.left - grid.right : grid.left - logo.right;
+      headerControls.toggleAttribute('data-use-second-column', gap < clearance);
+    };
+    alignWorkControls();
+    const observer = new ResizeObserver(alignWorkControls);
+    observer.observe(header);
+    observer.observe(headerControls);
+    observer.observe(wordmark);
+  }
 
   function setFiltersOpen(open: boolean) {
     if (!filterToggle || filterToggle.hidden || !filterPanel) return;

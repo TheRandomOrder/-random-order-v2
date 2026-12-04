@@ -670,15 +670,21 @@ body:has(.work-discovery) .work-v2-card-cursor { z-index: 9; }
     position: absolute;
     inset-inline: 0;
     inset-block-end: 0;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--space-48);
     pointer-events: none;
   }
 
   .work-header-controls .work-v2-view-switch {
+    grid-column: 1;
+    justify-self: start;
     gap: var(--space-16);
     border: 0;
     pointer-events: auto;
   }
+
+  .work-header-controls[data-use-second-column] .work-v2-view-switch { grid-column: 2; }
 
   .work-header-controls .work-v2-view-switch button {
     min-height: var(--space-32);
@@ -688,6 +694,13 @@ body:has(.work-discovery) .work-v2-card-cursor { z-index: 9; }
   }
 
   .curated-index [data-work-index] { overflow-anchor: none; }
+}
+
+@media (768px <= width <= 1024px) {
+  .work-header-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-32);
+  }
 }
 
 @media (min-width: 1760px) {
