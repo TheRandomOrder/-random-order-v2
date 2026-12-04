@@ -128,9 +128,13 @@
   letter-spacing: .08em;
 }
 
-.release .type-label,
-.release.home .selected .section-stack > .eyebrow:first-child {
+.release .type-label {
   --label-weight: var(--weight-label-extrabold);
+}
+
+.release .meta,
+.release .work-v2-card-category {
+  --label-weight: var(--weight-label-regular);
 }
 
 .home :is(.selected, .services, .testimonial) > .rule {
@@ -138,6 +142,7 @@
   padding-block-start: 0;
 }
 .release.home :is(.selected, .services, .process, .testimonial) > .section-stack > .eyebrow:first-child {
+  --label-weight: var(--weight-label-extrabold);
   color: var(--color-accent-soft);
 }
 .release.home .services {
