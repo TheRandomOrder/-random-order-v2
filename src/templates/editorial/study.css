@@ -403,7 +403,6 @@
 }
 
 /* Adidas Production presentation. */
-.ed-study[data-project="adidas"] .ed-flow { --radius-media: 0; }
 .ed-study[data-project="adidas"] .project-header-body > .eyebrow { color: var(--color-accent-soft); }
 .ed-study[data-project="adidas"] .project-header-body > .eyebrow::before { content: "— "; }
 .ed-study[data-project="adidas"] .ed-flow > * + * {
@@ -435,7 +434,6 @@
 }
 
 /* Publicis Machine Production. Group boundaries follow the approved flat sequence. */
-.ed-study[data-project="publicis-machine"] .ed-flow { --radius-media: 0; }
 .ed-study[data-project="publicis-machine"] .ed-flow > * + * {
   margin-block-start: var(--composition-between);
 }
@@ -494,7 +492,6 @@
 .ed-study[data-project="muso"] .project-header-body > .eyebrow::before { content: "— "; }
 .ed-study[data-project="muso"] .project-intro { max-width: 800px; }
 .ed-study[data-project="muso"] .project-metadata { margin-block-start: 0; }
-.ed-study[data-project="muso"] .ed-flow { --radius-media: 0; }
 .ed-study[data-project="muso"] .ed-flow > * + * { margin-block-start: var(--composition-between); }
 .ed-study[data-project="muso"] .ed-stack { gap: var(--composition-internal); }
 .ed-study[data-project="muso"] .ed-quote blockquote {

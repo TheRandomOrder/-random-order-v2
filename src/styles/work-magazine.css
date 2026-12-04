@@ -311,12 +311,16 @@ a.magazine-v2-feature:hover>span{text-decoration:underline;text-underline-offset
 }
 
 .curated-index [data-view="bento"] .work-v2-card-category {
-  display: block;
-  font-size: 12px;
-  font-weight: 400;
-  text-align: right;
-  letter-spacing: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   text-transform: none;
+}
+
+.release .curated-index [data-view="bento"] .work-v2-card-category {
+  --label-weight: var(--weight-label-regular);
+  letter-spacing: 0;
 }
 
 .curated-index [data-view="bento"] .work-v2-card-copy {
@@ -329,8 +333,9 @@ a.magazine-v2-feature:hover>span{text-decoration:underline;text-underline-offset
 }
 
 .curated-index [data-view="bento"] .work-v2-card-category {
-  white-space: nowrap;
-  flex-shrink: 0;
+  min-inline-size: 0;
+  max-inline-size: 50%;
+  overflow-wrap: anywhere;
   margin: 0;
   text-align: right;
 }
@@ -367,7 +372,24 @@ a.magazine-v2-feature:hover>span{text-decoration:underline;text-underline-offset
 @media (max-width: 767px) {
   .curated-index [data-view="bento"] {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: var(--space-24);
+  }
+
+  .curated-index [data-view="list"] .work-v2-card-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .release .curated-index [data-view="list"] .work-v2-card-category {
+    grid-column: 1;
+    grid-row: 2;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: var(--weight-label-regular) var(--size-label)/var(--leading-label) var(--font-sans);
+    letter-spacing: .08em;
+    text-transform: uppercase;
   }
 
   .curated-index [data-view="bento"] .work-v2-card:nth-child(5n+1 of .work-v2-card:not([hidden])) {
@@ -562,9 +584,14 @@ body:has(.work-discovery) .work-v2-card-cursor { z-index: 9; }
 .work-discovery-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: var(--space-8) var(--space-16);
+}
+.work-discovery-actions:has(.work-discovery-toggle:not([hidden])) { justify-content: space-between; }
+.curated-index .work-v2-view-switch button {
+  font: var(--weight-label-regular) var(--size-label)/var(--leading-label) var(--font-sans);
+  letter-spacing: .08em;
 }
 .work-industry-switch {
   display: flex;

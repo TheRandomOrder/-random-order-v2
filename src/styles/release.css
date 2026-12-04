@@ -6,6 +6,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('/fonts/hanken-extrabold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
   font-family: 'Geist Mono';
   src: url('/fonts/geist-mono.ttf') format('truetype');
   font-weight: 100 900;
@@ -23,6 +29,32 @@
 .release .logo { white-space: nowrap; flex-shrink: 0; }
 .release .footer-pitch .text-link { border-color: currentColor; }
 .release .footer-bottom, .release .footer-pitch { border-color: var(--color-border); }
+
+.release .site-footer .footer-pitch p {
+  font: 700 2rem/1.125 var(--font-display);
+  text-transform: uppercase;
+}
+.release .site-footer .footer-pitch em {
+  margin: 0;
+  font: italic 400 2rem/1.25 var(--font-accent);
+  text-transform: none;
+}
+.release .site-footer .footer-pitch .text-link,
+.release .site-footer .footer-column {
+  font: 400 var(--size-body-small)/1.6 var(--font-sans);
+  letter-spacing: 0;
+}
+.release .site-footer :is(.footer-column h2, .footer-bottom p) {
+  font: var(--weight-label-regular) var(--size-label)/var(--leading-label) var(--font-sans);
+  letter-spacing: .08em;
+}
+@media (min-width: 1025px) {
+  .release .footer-grid { gap: var(--grid-gutter); }
+}
+@media (max-width: 767px) {
+  .release .site-footer .footer-pitch em { white-space: nowrap; }
+  .release .site-footer .footer-contact { grid-column: 1 / -1; order: 1; }
+}
 
 .release .type-display,
 .release.home .hero h1,
@@ -92,8 +124,13 @@
 .release .eyebrow,
 .release .work-v2-eyebrow,
 .release .meta {
-  font: 700 var(--size-label)/var(--leading-label) var(--font-sans);
+  font: var(--label-weight, 700) var(--size-label)/var(--leading-label) var(--font-sans);
   letter-spacing: .08em;
+}
+
+.release .type-label,
+.release.home .selected .section-stack > .eyebrow:first-child {
+  --label-weight: var(--weight-label-extrabold);
 }
 
 .release .type-editorial,
@@ -313,11 +350,8 @@ html:is([lang="zh-Hans"], [lang="ja"]) .curated-word { white-space: normal; }
 
 /* Global media radius */
 
-:root {
-  --radius-media: 8px;
-}
-
 .media-container,
+.work-v2-card-media,
 .work-v2-card img,
 .work-v2-further-grid img,
 .ed-study-image,

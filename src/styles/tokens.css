@@ -39,6 +39,9 @@
   --size-body-small: 1rem;
   --size-label: 0.75rem;
   --leading-label: 1.2rem;
+  --weight-label-regular: 400;
+  --weight-label-extrabold: 800;
+  --radius-media: 8px;
   --size-editorial: calc(2rem + 16 * var(--viewport-step));
   --size-numerical: 5.5rem;
   --size-editorial-display: var(--size-display);

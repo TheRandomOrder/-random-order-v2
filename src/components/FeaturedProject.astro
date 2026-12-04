@@ -8,7 +8,7 @@ const p=Astro.props;
 ---
 <article class:list={['featured-project', `project-${p.id}`, { 'has-card-video': !!p.cover?.motion || !!p.cover?.hoverImage }]} aria-labelledby={`project-${p.id}`}>
  {p.cover ? <MediaContainer cover={p.cover} /> : <div class="media-container" aria-hidden="true"></div>}
- <ProjectCardText variant="home" id={p.id} number={p.number} tags={p.tags} title={p.title} href={null} summary={p.summary} />
+ <ProjectCardText variant="home" id={p.id} tags={p.tags} title={p.title} href={null} summary={p.summary} />
  {p.href && <a class="card-full-link" href={p.href} aria-label={`View ${p.title} project`}></a>}
 </article>
 

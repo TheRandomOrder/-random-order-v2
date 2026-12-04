@@ -263,6 +263,17 @@
     "ja": "01 / 主な制作実績",
     "ar": "01 / أعمال مختارة"
   },
+  "— Selected Work": {
+    "fr": "— Projets choisis",
+    "de": "— Ausgewählte Arbeiten",
+    "es": "— Proyectos seleccionados",
+    "nl": "— Geselecteerd werk",
+    "pt": "— Projetos selecionados",
+    "it": "— Progetti selezionati",
+    "zh": "— 精选作品",
+    "ja": "— 主な制作実績",
+    "ar": "— أعمال مختارة"
+  },
   "A few things": {
     "fr": "Quelques projets",
     "de": "Ein paar Dinge,",
@@ -4840,6 +4851,17 @@
     "zh": "探索字体、透明与感知，让玻璃与字形融为一体。",
     "ja": "タイポグラフィ、透明性、知覚の探求。ガラスと文字がひとつになります。",
     "ar": "استكشاف للطباعة والشفافية والإدراك، يندمج فيه الزجاج والحروف."
+  },
+  "A gin label designed to be read through the bottle.": {
+    "fr": "Une étiquette de gin conçue pour être lue à travers la bouteille.",
+    "de": "Ein Gin-Etikett, das durch die Flasche hindurch gelesen werden soll.",
+    "es": "Una etiqueta de ginebra diseñada para leerse a través de la botella.",
+    "nl": "Een ginetiket dat is ontworpen om door de fles heen te lezen.",
+    "pt": "Um rótulo de gin concebido para ser lido através da garrafa.",
+    "it": "Un’etichetta per il gin progettata per essere letta attraverso la bottiglia.",
+    "zh": "一款专为透过瓶身阅读而设计的杜松子酒标签。",
+    "ja": "ボトル越しに読めるようにデザインされたジンのラベル。",
+    "ar": "ملصق لزجاجة جن صُمّم ليُقرأ عبر الزجاجة."
   },
   "A gin label for Publicis Machine, exploring how typography, liquid and glass could become one visual idea.": {
     "fr": "Une étiquette de gin pour Publicis Machine, explorant comment typographie, liquide et verre peuvent former une seule idée visuelle.",

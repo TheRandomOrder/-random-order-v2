@@ -9,6 +9,7 @@ import WorkIndexCard from '../../components/WorkIndexCard.astro';
 import '../../styles/work-magazine.css';
 
 const featuredIds = ['superbalist', 'bagme'];
+const discoveryFilters = false;
 const collection = [
   ...featuredIds.flatMap(id => workCards.filter(card => card.id === id)),
   ...workCards.filter(card => !featuredIds.includes(card.id)),
@@ -17,7 +18,7 @@ const collection = [
 const intro = 'A selection of work spanning brand identity, product design, creative direction, visual systems and experimentation. Different disciplines, approaches and scales, connected by a shared commitment to original thinking, thoughtful execution and the craft of making.';
 ---
 <Base title="Selected Work — Random Order" description={intro}>
-  <script is:inline>
+  <script is:inline define:vars={{ discoveryFilters }}>
     (() => {
       const root = document.documentElement;
       try {
@@ -26,8 +27,8 @@ const intro = 'A selection of work spanning brand identity, product design, crea
         if (returning) root.dataset.workRestoring = '';
         const view = (returning && saved.view) || localStorage.getItem('ro-work-view');
         const industry = (returning && saved.industry) || localStorage.getItem('ro-work-industry');
-        if (industry) root.dataset.workIndustry = industry;
-        if (['visual', 'list', 'bento'].includes(view)) root.dataset.workView = view;
+        if (discoveryFilters && industry) root.dataset.workIndustry = industry;
+        if (view === 'list' || view === 'bento') root.dataset.workView = view;
       } catch {}
     })();
   </script>
@@ -35,8 +36,8 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   <section id="all" class="work-v2-selected wrap curated-index" aria-label="Selected projects">
     <div class="work-v2-index-header work-discovery">
       <div class="work-discovery-actions">
-        <button class="work-discovery-toggle" type="button" aria-expanded="false" aria-controls="work-industry-filters">Filter</button>
-        <WorkViewSwitch controls="work-v2-visual" bento />
+        <button class="work-discovery-toggle" type="button" aria-expanded="false" aria-controls="work-industry-filters" hidden={!discoveryFilters}>Filter</button>
+        <WorkViewSwitch controls="work-v2-visual" bento hideGrid />
       </div>
       <div id="work-industry-filters" class="work-industry-switch" role="group" aria-label="Industry filters" hidden>
         {workIndustries.map(({id, label}) => (
@@ -44,7 +45,7 @@ const intro = 'A selection of work spanning brand identity, product design, crea
         ))}
       </div>
     </div>
-    <div class="work-v2-cards" id="work-v2-visual" data-work-index data-view="visual">
+    <div class="work-v2-cards" id="work-v2-visual" data-work-index data-view="bento">
       <script is:inline>
         const workIndex = document.currentScript.parentElement;
         const savedView = document.documentElement.dataset.workView;
@@ -52,12 +53,12 @@ const intro = 'A selection of work spanning brand identity, product design, crea
         document.currentScript.remove();
       </script>
       {collection.map(card => (
-        <WorkIndexCard card={card} cover={getCover(card.id)} industry={workIndustries.find(item => item.projects?.includes(card.id))?.id ?? ""} level="h2" />
+        <WorkIndexCard card={card} cover={getCover(card.id)} industry={workIndustries.find(item => item.projects?.includes(card.id))?.id ?? ""} level="h2" showAction={false} />
       ))}
     </div>
   </section>
 
-  <section class="work-v2-further wrap" aria-labelledby="work-v2-further-title">
+  <section class="work-v2-further wrap" aria-labelledby="work-v2-further-title" hidden>
     <h2 id="work-v2-further-title" class="work-v2-eyebrow">Creative Practice</h2>
     <div class="work-v2-further-grid">
       <figure><MediaContainer class="work-v2-card-media" cover={getCover("radar")} /><figcaption>Radar</figcaption></figure>
@@ -76,7 +77,7 @@ const intro = 'A selection of work spanning brand identity, product design, crea
   const filterPanel = document.getElementById('work-industry-filters');
 
   function setFiltersOpen(open: boolean) {
-    if (!filterToggle || !filterPanel) return;
+    if (!filterToggle || filterToggle.hidden || !filterPanel) return;
     filterPanel.hidden = !open;
     filterToggle.setAttribute('aria-expanded', String(open));
   }

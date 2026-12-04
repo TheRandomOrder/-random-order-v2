@@ -4,11 +4,12 @@ import { getCover } from './covers';
 export const navigation = [{label:'Work',href:'/work/'},{label:'About',href:'/about/'},{label:'Contact',href:'/contact/'}];
 
 const homepageOrder = ['hallys', 'superbalist', 'publicis-machine', 'earnt'];
-export const projects = homepageOrder.map((id, index) => {
+export const projects = homepageOrder.map(id => {
  const project = projectCollection.find(item => item.id === id)!;
  return {
-  id, number: String(index + 1).padStart(2, '0'), title: project.title,
-  tags: project.disciplines.join(' · '), summary: project.intro ?? '',
+  id, title: project.title,
+  tags: project.disciplines.join(' · '),
+  summary: id === 'publicis-machine' ? 'A gin label designed to be read through the bottle.' : (project.intro ?? ''),
   href: projectHref(project) ?? null, cover: getCover(id),
  };
 });

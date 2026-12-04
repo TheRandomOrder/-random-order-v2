@@ -9,8 +9,9 @@ interface Props {
   level?: 'h2' | 'h3' | 'h4';
   number?: number;
   featured?: boolean;
+  showAction?: boolean;
 }
-const { card, cover, industry, level: Heading = 'h4', number, featured = false } = Astro.props;
+const { card, cover, industry, level: Heading = 'h4', number, featured = false, showAction = true } = Astro.props;
 const Tag = card.href ? 'a' : 'article';
 
 ---
@@ -21,6 +22,6 @@ const Tag = card.href ? 'a' : 'article';
     <span class="work-v2-eyebrow work-v2-card-category">{card.category}</span>
     <Heading class={Heading === "h2" ? "type-h3" : undefined}>{card.title}</Heading>
     {card.description && <span class="work-v2-card-intro">{card.description}</span>}
-    {card.href ? <span class="work-card-action">See the work</span> : card.unavailable && <span class="card-status">{card.unavailable}</span>}
+    {card.href ? showAction && <span class="work-card-action">See the work</span> : card.unavailable && <span class="card-status">{card.unavailable}</span>}
   </div>
 </Tag>

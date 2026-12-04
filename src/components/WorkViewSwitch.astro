@@ -1,17 +1,19 @@
 ---
-interface Props { controls: string; storageKey?: string; bento?: boolean }
-const { controls, storageKey = 'ro-work-view', bento = false } = Astro.props;
+interface Props { controls: string; storageKey?: string; bento?: boolean; hideGrid?: boolean }
+const { controls, storageKey = 'ro-work-view', bento = false, hideGrid = false } = Astro.props;
+const defaultView = bento && hideGrid ? 'bento' : 'visual';
 ---
-<div class="work-v2-view-switch" role="group" aria-label="Work view" data-storage-key={storageKey}>
-  <button type="button" class="is-active" data-work-view="visual" aria-pressed="true" aria-controls={controls}>{bento ? 'Grid' : 'Grid view'}</button>
+<div class="work-v2-view-switch" role="group" aria-label="Work view" data-storage-key={storageKey} data-default-view={defaultView}>
+  <button type="button" class:list={{ 'is-active': defaultView === 'visual' }} data-work-view="visual" aria-pressed={defaultView === 'visual'} aria-controls={controls} hidden={hideGrid}>{bento ? 'Grid' : 'Grid view'}</button>
+  {bento && <button type="button" class:list={{ 'is-active': defaultView === 'bento' }} data-work-view="bento" aria-pressed={defaultView === 'bento'} aria-controls={controls}>Bento</button>}
   <button type="button" data-work-view="list" aria-pressed="false" aria-controls={controls}>{bento ? 'List' : 'List view'}</button>
-  {bento && <button type="button" data-work-view="bento" aria-pressed="false" aria-controls={controls}>Bento</button>}
 </div>
 <script>
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.work-v2-view-switch button[data-work-view]')];
 
   const index = document.querySelector<HTMLElement>('[data-work-index]');
-  const key = buttons[0]?.parentElement?.dataset.storageKey ?? 'ro-work-view';
+  const settings = buttons[0]?.parentElement?.dataset;
+  const key = settings?.storageKey ?? 'ro-work-view';
   function setView(view:string){
     if(index) index.dataset.view=view;
     buttons.forEach(button=>{
@@ -20,12 +22,12 @@ const { controls, storageKey = 'ro-work-view', bento = false } = Astro.props;
       button.setAttribute('aria-pressed',String(active));
     });
   }
-  const available = buttons.map(button => button.dataset.workView);
+  const available = buttons.filter(button => !button.hidden).map(button => button.dataset.workView);
   let saved = index?.dataset.view;
   if (key !== 'ro-work-view') {
     try { saved = localStorage.getItem(key) ?? undefined; } catch {}
   }
-  setView(saved && available.includes(saved) ? saved : 'visual');
+  setView(saved && available.includes(saved) ? saved : settings?.defaultView ?? 'visual');
   buttons.forEach(button=>button.addEventListener('click',()=>{
     const view=button.dataset.workView!;
     setView(view);
