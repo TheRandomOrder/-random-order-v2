@@ -55,6 +55,7 @@ const { font, sample, alphabet, quote } = Astro.props;
   font-family: var(--font-mono);
   text-transform: uppercase;
   font-size: var(--size-label);
+  line-height: var(--leading-label);
   letter-spacing: 0.06em;
   color: var(--color-accent);
   margin-bottom: 1.75rem;
@@ -82,7 +83,7 @@ const { font, sample, alphabet, quote } = Astro.props;
   font-family: var(--specimen-font);
   font-style: italic;
   font-size: var(--size-body-large);
-  line-height: 1.5;
+  line-height: var(--leading-body-large);
   color: var(--color-ink-soft);
   max-width: 36rem;
 }
